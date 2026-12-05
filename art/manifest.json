@@ -5,8 +5,13 @@
       "title": "3D Christmas Tree",
       "date": "2026-12-05",
       "anim": true,
-      "tags": ["animated", "interactive", "christmas", "3d"],
-      "description": "Snow, trunk, then a rotating cone of glowing code-glyphs grows up, gets ornaments and a gold star — and blows apart into letters. Drag to spin it; tap to set it off."
+      "tags": [
+        "animated",
+        "interactive",
+        "christmas",
+        "3d"
+      ],
+      "description": "Snow, trunk, then a rotating cone of glowing code-glyphs grows up, gets ornaments and a gold star \u2014 and blows apart into letters. Drag to spin it; tap to set it off."
     },
     {
       "slug": "creation-banner",
@@ -14,15 +19,25 @@
       "date": "2026-12-05",
       "anim": true,
       "wide": true,
-      "tags": ["animated", "interactive", "banner", "3d"],
-      "description": "Two reaching hands with a chrome star flipping between them — a real extruded 3D solid, ray-cast per character. Grab the star and spin it yourself."
+      "tags": [
+        "animated",
+        "interactive",
+        "banner",
+        "3d"
+      ],
+      "description": "Two reaching hands with a chrome star flipping between them \u2014 a real extruded 3D solid, ray-cast per character. Grab the star and spin it yourself."
     },
     {
       "slug": "crimson-eye",
       "title": "Crimson Eye",
       "date": "2026-12-05",
       "anim": true,
-      "tags": ["animated", "interactive", "eye", "horror"],
+      "tags": [
+        "animated",
+        "interactive",
+        "eye",
+        "horror"
+      ],
       "description": "A bloodshot 3D eyeball in crimson smoke. It follows your pointer, its pupil constricts as you approach, and it blinks when you tap."
     },
     {
@@ -30,15 +45,25 @@
       "title": "Into the Eye",
       "date": "2026-12-05",
       "anim": true,
-      "tags": ["animated", "interactive", "eye", "space"],
-      "description": "An amber eye opens and tracks your pointer — tap to dive through the pupil into a starfield with a glowing pink orb. Tap again out there for bursts."
+      "tags": [
+        "animated",
+        "interactive",
+        "eye",
+        "space"
+      ],
+      "description": "An amber eye opens and tracks your pointer \u2014 tap to dive through the pupil into a starfield with a glowing pink orb. Tap again out there for bursts."
     },
     {
       "slug": "donut",
       "title": "Donut",
       "date": "2026-12-05",
       "anim": true,
-      "tags": ["animated", "interactive", "3d", "classic"],
+      "tags": [
+        "animated",
+        "interactive",
+        "3d",
+        "classic"
+      ],
       "description": "The classic spinning ASCII torus, in warm gold. Drag to tumble it with momentum; move the pointer to rake the light across its surface."
     },
     {
@@ -47,15 +72,24 @@
       "date": "2026-12-05",
       "anim": true,
       "wide": true,
-      "tags": ["animated", "interactive", "fire", "classic"],
-      "description": "The PSX DOOM fire routine, by hand — heat climbing and cooling into smoke. Drag to pour fire where you point; tap to blast embers."
+      "tags": [
+        "animated",
+        "interactive",
+        "fire",
+        "classic"
+      ],
+      "description": "The PSX DOOM fire routine, by hand \u2014 heat climbing and cooling into smoke. Drag to pour fire where you point; tap to blast embers."
     },
     {
       "slug": "matrix-rain",
       "title": "Rain",
       "date": "2026-12-05",
       "anim": true,
-      "tags": ["animated", "interactive", "classic"],
+      "tags": [
+        "animated",
+        "interactive",
+        "classic"
+      ],
       "description": "Glyphs falling in bright-headed streams. Move the pointer to part and slow the rain around it; tap for a shockwave that lights up everything it passes."
     },
     {
@@ -64,7 +98,11 @@
       "date": "2026-12-05",
       "anim": true,
       "wide": true,
-      "tags": ["animated", "interactive", "neon"],
+      "tags": [
+        "animated",
+        "interactive",
+        "neon"
+      ],
       "description": "An endless neon shaft rushing toward you. Move to steer where it's heading; press and hold to punch into hyperspace."
     },
     {
@@ -73,7 +111,11 @@
       "date": "2026-12-05",
       "anim": true,
       "wide": true,
-      "tags": ["animated", "interactive", "water"],
+      "tags": [
+        "animated",
+        "interactive",
+        "water"
+      ],
       "description": "A sheet of water, simulated with a real wave equation. Drag to trail wakes across it; tap to drop a stone and watch the rings spread and bounce."
     },
     {
@@ -82,7 +124,11 @@
       "date": "2026-12-05",
       "anim": true,
       "wide": true,
-      "tags": ["animated", "interactive", "space"],
+      "tags": [
+        "animated",
+        "interactive",
+        "space"
+      ],
       "description": "A spiral of stars wheeling around a bright core. Move the pointer to drop a gravity well and bend their orbits; tap for a supernova."
     },
     {
@@ -90,8 +136,12 @@
       "title": "Lava",
       "date": "2026-12-05",
       "anim": true,
-      "tags": ["animated", "interactive", "retro"],
-      "description": "Fat blobs of wax drifting and merging in a warm lamp — real metaballs. Move the pointer to push the wax; tap to pinch off a new blob."
+      "tags": [
+        "animated",
+        "interactive",
+        "retro"
+      ],
+      "description": "Fat blobs of wax drifting and merging in a warm lamp \u2014 real metaballs. Move the pointer to push the wax; tap to pinch off a new blob."
     },
     {
       "slug": "game-of-life",
@@ -99,7 +149,11 @@
       "date": "2026-12-05",
       "anim": true,
       "wide": true,
-      "tags": ["animated", "interactive", "classic"],
+      "tags": [
+        "animated",
+        "interactive",
+        "classic"
+      ],
       "description": "Conway's Game of Life, running live and reseeding itself when it stalls. Drag to paint cells; tap to drop a glider. Cells are tinted by how long they survive."
     },
     {
@@ -108,8 +162,137 @@
       "date": "2026-12-05",
       "anim": true,
       "wide": true,
-      "tags": ["animated", "interactive", "space", "3d"],
-      "description": "A Schwarzschild black hole with real gravitational lensing — light traced as geodesics, so the far side of the accretion disk bends up and over the shadow, a photon ring circles the horizon, and stars smear into an Einstein ring. Drag to orbit it; tap to feed it a flare."
+      "tags": [
+        "animated",
+        "interactive",
+        "space",
+        "3d"
+      ],
+      "description": "A Schwarzschild black hole with real gravitational lensing \u2014 light traced as geodesics, so the far side of the accretion disk bends up and over the shadow, a photon ring circles the horizon, and stars smear into an Einstein ring. Drag to orbit it; tap to feed it a flare."
+    },
+    {
+      "slug": "solar-system",
+      "title": "Solar System",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "space",
+        "3d"
+      ],
+      "description": "The Sun and eight planets wheeling on their orbits, with motion trails and Saturn's rings. Drag to tilt and spin your view; tap to fling in a comet."
+    },
+    {
+      "slug": "fireworks",
+      "title": "Fireworks",
+      "date": "2026-12-05",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive"
+      ],
+      "description": "Rockets climb and burst into showers of colored sparks that arc and fade under gravity. Tap anywhere to launch one; it keeps firing on its own."
+    },
+    {
+      "slug": "warp",
+      "title": "Warp",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "space"
+      ],
+      "description": "Flying through a starfield at relativistic speed. Move to steer; press and hold to jump to light speed and streak the stars."
+    },
+    {
+      "slug": "boids",
+      "title": "Flock",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive"
+      ],
+      "description": "A swarm that steers itself by three rules \u2014 separate, align, cohere. Move the pointer and the flock chases it; hold to scatter them."
+    },
+    {
+      "slug": "wireframe",
+      "title": "Wireframe",
+      "date": "2026-12-05",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "3d"
+      ],
+      "description": "Rotating Platonic solids drawn as glowing edges, shaded by depth. Drag to rotate with momentum; tap to morph cube \u2192 octahedron \u2192 icosahedron."
+    },
+    {
+      "slug": "dna",
+      "title": "DNA",
+      "date": "2026-12-05",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "3d"
+      ],
+      "description": "A double helix turning in space, its base pairs color-coded A\u00b7T and G\u00b7C. Drag to spin and tip it; tap to resequence."
+    },
+    {
+      "slug": "plasma",
+      "title": "Plasma",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "retro"
+      ],
+      "description": "The demoscene classic: interfering sine fields in a cycling palette. Move the pointer to push a ripple through it; hold to churn the colors faster."
+    },
+    {
+      "slug": "mandelbrot",
+      "title": "Mandelbrot",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "fractal"
+      ],
+      "description": "An endless colored dive into the fractal. It zooms on its own; drag to steer, hold to dive faster, tap to pull back out."
+    },
+    {
+      "slug": "lightning",
+      "title": "Storm",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive"
+      ],
+      "description": "A dark sky of churning cloud and rain, split by forked lightning. Tap anywhere to call down a bolt; storms strike on their own too."
+    },
+    {
+      "slug": "aurora",
+      "title": "Aurora",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive"
+      ],
+      "description": "Curtains of northern lights rippling over a dark ridge and a field of stars \u2014 green fading to a magenta crown. Move across the sky to stir them."
     }
   ]
 }
