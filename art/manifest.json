@@ -6,7 +6,32 @@
       "date": "2026-12-05",
       "anim": true,
       "tags": ["animated", "christmas", "3d"],
-      "description": "A rotating cone of glowing code-glyphs that builds itself, then gets ornaments, garland lights and a gold star."
+      "description": "Snow, trunk, then a rotating cone of glowing code-glyphs grows up, gets ornaments and a gold star — and blows apart into letters."
+    },
+    {
+      "slug": "creation-banner",
+      "title": "Creation Banner",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": ["animated", "banner", "3d"],
+      "description": "Two reaching hands with a chrome star flipping between them — the star is a real extruded 3D solid, ray-cast per character."
+    },
+    {
+      "slug": "crimson-eye",
+      "title": "Crimson Eye",
+      "date": "2026-12-05",
+      "anim": true,
+      "tags": ["animated", "eye", "horror"],
+      "description": "A bloodshot 3D eyeball in crimson smoke. It glances around, dilates and blinks."
+    },
+    {
+      "slug": "into-the-eye",
+      "title": "Into the Eye",
+      "date": "2026-12-05",
+      "anim": true,
+      "tags": ["animated", "eye", "space"],
+      "description": "An amber eye opens and looks around — then the camera dives through the pupil into a starfield with a glowing pink orb. 28-second loop."
     }
   ]
 }

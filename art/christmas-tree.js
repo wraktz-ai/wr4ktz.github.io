@@ -1,109 +1,198 @@
-/* 3D ASCII Christmas tree: a rotating cone of code-glyphs that builds top-down,
-   then fills with ornaments, garland lights and a falling gold star. */
+/* 3D ASCII Christmas tree — remake of the "tree.py" TikTok.
+   Snow disc + trunk -> cone grows up out of it -> ornaments pop in -> gold star drops on
+   -> everything turns into letters and blows apart -> loop. Rendered with heavy bloom. */
 ASCII.register('christmas-tree', (() => {
-  const { rng, hash, clamp, ease } = ASCII.util;
-  const COLS = 72, ROWS = 46, CX = 36;
-  const TOP = 9, H = 31, R = 25, TIERS = 6;
-  const GLYPHS = '01{}[]<>/\\*+=#%&@$;:ixzkqvXZ';
-  const GREENS = Array.from({ length: 14 }, (_, i) => `hsl(${130 - i * 1.6} ${68 + i * 2}% ${20 + i * 4.2}%)`);
-  const BUILD = 2.6; // seconds for the tree to draw itself
+  const { rng, hash2, h01, clamp, mix, smooth, ease, easeInOut } = ASCII.util;
+  const gi = ASCII.gi, idx = ASCII.idx;
 
-  const r = rng(1225);
-  const stars = Array.from({ length: 110 }, () => ({ x: r() * COLS, y: r() * ROWS, p: r() * 6.28, s: 0.6 + r() * 2.2, c: '.·+*'[(r() * 4) | 0] }));
-  const snow = Array.from({ length: 34 }, () => ({ x: r() * COLS, y: r() * ROWS, v: 1.2 + r() * 2.4, p: r() * 6.28 }));
-  const ORN = ['#ff3b4e', '#ffd23f', '#3fa9ff', '#ff5ad8', '#ff8a2b', '#f4f4ff', '#9b6bff'];
-  const ornaments = Array.from({ length: 34 }, (_, i) => ({ h: 0.16 + r() * 0.8, a: r() * 6.283, c: ORN[i % ORN.length], g: r() < 0.5 ? 'o' : 'O', p: r() * 6.28 }));
-  const STAR = ['    *', '   ***', '*********', ' *******', '  *****', ' *** ***', ' *     *'];
-  const STAR_W = 9;
+  const COLS = 116, ROWS = 54, A = 0.52;            // A = cell width / cell height
+  const CX = COLS / 2;
+  const APEX = 13, BASE = 53, HT = BASE - APEX;      // final apex row / base row
+  const RB = 0.45 * HT;                              // base radius (row units)
+  const RIBS = 13, TIERS = 5;
+  const LOOP = 10.4;
+  const T = { ground: 0, trunk: 0.25, tip: 0.55, grown: 2.3, orn: 2.6, star: 4.5, dissolve: 8.3, end: 9.9 };
 
-  const radiusAt = (h) => { const f = (h * TIERS) % 1; return 1 + R * h * (0.74 + 0.26 * f); };
+  const WORDS = idx('merry christmas ho ho ho happy holidays merry christmas ');
+  const SYM = idx('*%x+=o#*x%+=*o');
+  const DIM = idx('-:.=-+:');
+  const LETTERS = idx('happyholidaysmerrychristmas');
+  const SNOW = idx('=-~[]#$=-=');
+  const TRUNK = idx('&8$#[]&%');
+  const STARF = idx('#%*@$&%#');
+
+  const r = rng(2412);
+  const stars = Array.from({ length: 260 }, () => ({ x: (r() * COLS) | 0, y: (r() * ROWS) | 0, p: r() * 6.28, s: 0.4 + r() * 1.8, b: 0.25 + r() * 0.75 }));
+  const ORN = [[255, 40, 60], [40, 120, 255], [255, 215, 40], [255, 60, 230], [50, 220, 255], [255, 130, 30], [255, 40, 60], [140, 90, 255]];
+  const orns = Array.from({ length: 46 }, (_, i) => ({ h: 0.12 + Math.pow(r(), 0.8) * 0.85, a: r() * 6.2832, c: ORN[i % ORN.length], d: T.orn + r() * 1.6, p: r() * 6.28 }));
+  // blocky gold star, drawn with the tree's own glyph style
+  const STAR = [
+    "      /\\      ",
+    "/---.'  '.---\\ ",
+    " \\ |#%**%#| / ",
+    "  \\#%*@@*%#/  ",
+    "   |#%##%#|   ",
+    "   /#%/\\%#\\   ",
+    "  /.'    '.\\  ",
+  ];
+  const STAR_W = Math.max(...STAR.map((s) => s.length));
+
+  // per-frame scratch for the dissolve
+  const N = COLS * ROWS;
+  const bufC = new Uint8Array(N), bufRGB = new Uint8ClampedArray(N * 3);
 
   function frame(t, g) {
-    const rot = t * 0.85;
-    const build = clamp(t / BUILD);
+    t %= LOOP;
+    const rot = t * 0.55;
+    const ch = bufC, rgb = bufRGB;
+    ch.fill(0);
+    const set = (x, y, c, R, G, B) => {
+      if (x < 0 || y < 0 || x >= COLS || y >= ROWS) return;
+      const i = y * COLS + x; ch[i] = c; rgb[i * 3] = R; rgb[i * 3 + 1] = G; rgb[i * 3 + 2] = B;
+    };
 
-    // starfield + snow, far behind the tree
-    for (const s of stars) {
-      const b = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.s + s.p));
-      const l = Math.round(25 + b * 60);
-      g.put(s.x, s.y, b > 0.85 ? s.c : '.', `hsl(220 30% ${l}%)`, -999);
+    /* ---- growth state ---- */
+    const grow = easeInOut((t - T.tip) / (T.grown - T.tip));
+    const curHt = HT * (0.12 + 0.88 * grow);
+    const apexY = BASE - curHt;
+    const fill = t < T.tip ? 0 : clamp((t - T.tip) / (T.grown - T.tip - 0.25) * 1.08);
+    const treeOn = t >= T.tip;
+
+    /* ---- snow disc + trunk (intro) ---- */
+    const groundA = clamp(t / 0.35) * (1 - smooth(T.tip + 0.3, T.tip + 1.3, t));
+    if (groundA > 0.01) {
+      const gy = BASE - 1, rx = RB * 1.25 / A * ease(t / 0.45), ry = 2.6;
+      for (let y = Math.floor(gy - ry); y <= gy + ry; y++) for (let x = Math.floor(CX - rx); x <= CX + rx; x++) {
+        const dx = (x - CX) / rx, dy = (y - gy) / ry, d = dx * dx + dy * dy;
+        if (d > 1 || h01(x, y + 7) > groundA * 1.1) continue;
+        const v = (0.55 + 0.45 * (1 - d)) * groundA * (0.75 + 0.25 * h01(x, y));
+        set(x, y, SNOW[hash2(x, y) % SNOW.length], 190 * v, 205 * v, 235 * v);
+      }
     }
-    for (const f of snow) {
-      const y = (f.y + t * f.v) % ROWS, x = (f.x + Math.sin(t * 0.8 + f.p) * 1.5 + COLS) % COLS;
-      g.put(x, y, f.v > 2.6 ? '*' : '.', '#cfe6ff', -998);
+    const trunkH = 6 * ease((t - T.trunk) / 0.4);
+    if (t > T.trunk && t < T.dissolve) for (let k = 0; k < trunkH; k++) for (let x = -2; x <= 2; x++) {
+      const y = BASE - 2 - k;
+      const v = 0.7 + 0.3 * h01(x, k);
+      set(Math.round(CX + x), y, TRUNK[hash2(x, k) % TRUNK.length], 200 * v, 110 * v, 40 * v);
     }
 
-    // cone surface
-    for (let y = 0; y <= H; y++) {
-      const h = y / H;
-      if (h > build * 1.08) break;
-      const edge = build < 1 && h > build * 1.08 - 0.12; // freshly drawn rows glow white
-      const rad = radiusAt(h), f = (h * TIERS) % 1;
-      const n = Math.max(10, Math.ceil(2 * Math.PI * rad * 1.7));
-      for (let k = 0; k < n; k++) {
-        const th = (k / n) * 6.2832;
-        const a = th + rot, x = Math.cos(a) * rad, z = Math.sin(a) * rad;
-        const front = z / rad;                                  // -1 back .. 1 front
-        let light = 0.55 + 0.38 * front + 0.32 * f - 0.18 * (1 - f) + 0.12 * Math.sin(th * 9 + h * 22);
-        light += 0.15 * Math.cos(a + 0.9);                     // key light from front-left
-        const li = Math.round(clamp(light) * (GREENS.length - 1));
-        const flick = Math.floor(t * 3 + (hash(k * 97 + y) % 7));
-        const ch = GLYPHS[hash(k * 131 + y * 7919 + flick * 17) % GLYPHS.length];
-        g.put(CX + x, TOP + y, ch, edge ? '#eaffe8' : GREENS[li], z);
+    /* ---- the cone ---- */
+    if (treeOn) {
+      const L = [-0.42, -0.35, 0.84]; // light from front, upper-left
+      const flick = Math.floor(t * 4);
+      for (let y = Math.max(0, Math.ceil(apexY)); y < ROWS; y++) {
+        const h = (y - apexY) / curHt;
+        if (h < 0 || h > 1) continue;
+        if (h > fill + 0.02) continue;
+        const front = h > fill - 0.16 && fill < 1;   // growth front glows white
+        const tierF = (h * TIERS) % 1;
+        const rad = Math.max(0.35, RB * (curHt / HT) * h * (0.93 + 0.07 * tierF));
+        const halfC = rad / A;
+        const circ = Math.max(6, Math.round(6.2832 * rad / A));
+        for (let x = Math.floor(CX - halfC); x <= Math.ceil(CX + halfC); x++) {
+          const X = (x + 0.5 - CX) * A;
+          if (Math.abs(X) > rad) continue;
+          const s = X / rad, phi = Math.asin(s), cphi = Math.cos(phi);
+          const th = phi + rot;
+          if (front && h01(x * 3 + flick, y) > 0.55 + (fill - h) * 3) continue;
+          // shading
+          const nx = s, ny = -0.42, nz = cphi;
+          const nl = Math.hypot(nx, ny, nz);
+          const diff = clamp((nx * L[0] + ny * L[1] + nz * L[2]) / nl);
+          const rib = 0.5 + 0.5 * Math.cos(th * RIBS);
+          const tierL = smooth(0.25, 1, (h * TIERS + 0.12 * Math.sin(th * RIBS * 0.5)) % 1);
+          let lum = (0.25 + 0.75 * diff) * (0.1 + 0.9 * rib * rib) * (0.72 + 0.4 * tierL);
+          lum = clamp(lum * 1.45 + 0.04);
+          const edge = halfC - Math.abs(x + 0.5 - CX) < 1.1;
+          const u = Math.floor((((th / 6.2832) % 1) + 1) % 1 * circ);
+          let c, R, G, B;
+          if (edge) { c = gi(X < 0 ? '/' : '\\'); lum = Math.max(lum, 0.55); }
+          else if (lum > 0.62) c = WORDS[(u + y * 5) % WORDS.length] || SYM[0];
+          else if (lum > 0.3) c = SYM[(hash2(u, y) + (h01(u, y + flick) > 0.93 ? flick : 0)) % SYM.length];
+          else c = DIM[hash2(u, y) % DIM.length];
+          if (c === 0) c = SYM[hash2(u, y) % SYM.length]; // space in the word stream
+          const white = front ? 1 : smooth(0.78, 1.0, lum) * 0.8 + (tierL > 0.92 && rib > 0.85 ? 0.6 : 0);
+          R = mix(25 + 70 * lum, 225, clamp(white)); G = mix(70 + 185 * lum, 255, clamp(white)); B = mix(30 + 60 * lum, 215, clamp(white));
+          if (front) { const f = 0.6 + 0.4 * h01(x, y + flick); R *= f; G *= f; B *= f; }
+          set(x, y, c, R, G, B);
+        }
+      }
+
+      /* ornaments */
+      for (const o of orns) {
+        if (t < o.d || o.h > fill) continue;
+        const phi = ((o.a - rot) % 6.2832 + 9.4248) % 6.2832 - 3.1416;
+        const cp = Math.cos(phi);
+        if (cp < 0.12) continue;
+        const rad = RB * o.h * (curHt / HT);
+        const x = Math.round(CX + (rad * Math.sin(phi)) / A), y = Math.round(apexY + o.h * curHt);
+        const pop = clamp((t - o.d) / 0.15);
+        const tw = 0.75 + 0.25 * Math.sin(t * 5 + o.p);
+        const k = (pop < 1 ? 1.4 : 1) * tw * (0.55 + 0.45 * cp);
+        const [R, G, B] = o.c;
+        const w = cp > 0.55 ? 3 : 2, hgt = cp > 0.45 ? 2 : 1;
+        for (let dy = 0; dy < hgt; dy++) for (let dx = 0; dx < w; dx++) {
+          const c = STARF[hash2(dx + x, dy + y) % STARF.length];
+          set(x + dx - (w >> 1), y + dy, c, R * k + (pop < 1 ? 120 : 0), G * k + (pop < 1 ? 120 : 0), B * k + (pop < 1 ? 120 : 0));
+        }
       }
     }
 
-    // garland: a warm spiral of blinking lights
-    if (build >= 1) {
-      for (let s = 0.06; s < 0.98; s += 0.012) {
-        const th = s * 6.2832 * 4.2, a = th + rot, rad = radiusAt(s) + 0.4;
-        const z = Math.sin(a) * rad;
-        if (z < 0) continue;
-        const on = Math.sin(t * 4 - s * 30) > 0.1;
-        g.put(CX + Math.cos(a) * rad, TOP + s * H, on ? '*' : '.', on ? '#ffe9a8' : '#9a7a3a', z + 0.5);
-      }
-    }
-
-    // ornaments pop in one by one after the build
-    ornaments.forEach((o, i) => {
-      const appear = BUILD + 0.15 + i * 0.045;
-      if (t < appear) return;
-      const a = o.a + rot, rad = radiusAt(o.h) + 0.6;
-      const z = Math.sin(a) * rad;
-      if (z < -rad * 0.2) return;
-      const tw = 0.6 + 0.4 * Math.sin(t * 3 + o.p);
-      const pop = t - appear < 0.12 ? '#ffffff' : o.c;
-      g.put(CX + Math.cos(a) * rad, TOP + o.h * H, tw > 0.35 ? o.g : 'o', pop, z + 1);
-    });
-
-    // trunk
-    if (build >= 1) {
-      for (let y = 1; y <= 3; y++) {
-        const s = ']####[';
-        for (let i = 0; i < s.length; i++) g.put(CX - 3 + i, TOP + H + y, s[i], y === 1 ? '#6b4423' : '#8b5a2b', 1);
-      }
-    }
-
-    // gold star drops onto the top
-    const starT = BUILD + 1.4;
-    if (t >= starT) {
-      const p = ease((t - starT) / 0.7);
-      const yOff = Math.round((1 - p) * -10);
-      const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
-      const gold = `hsl(${46 + pulse * 6} 100% ${58 + pulse * 18}%)`;
+    /* ---- star ---- */
+    if (t >= T.star) {
+      const p = ease((t - T.star) / 0.65);
+      const yOff = Math.round((1 - p) * -12);
+      const pulse = 0.85 + 0.15 * Math.sin(t * 3);
+      const top = APEX - STAR.length + 1 + yOff;
       STAR.forEach((line, ry) => {
-        for (let i = 0; i < line.length; i++) if (line[i] !== ' ') {
-          g.put(CX - (STAR_W >> 1) + i, TOP - STAR.length + 1 + ry + yOff, line[i], ry === 2 && i === 4 ? '#fffbe6' : gold, 50);
+        for (let i = 0; i < line.length; i++) {
+          let c = line[i];
+          if (c === ' ') continue;
+          if (c === '#' || c === '%' || c === '*' || c === '@') c = ASCII.GLYPHS[STARF[(i + ry * 3 + Math.floor(t * 6)) % STARF.length]];
+          const core = (c !== '/' && c !== '\\' && c !== '|' && c !== '-' && c !== "'" && c !== '.');
+          const v = (core ? 1 : 0.85) * pulse * (0.4 + 0.6 * p);
+          set(Math.round(CX - STAR_W / 2 + i), top + ry, gi(c), 255 * v, (core ? 220 : 190) * v, (core ? 70 : 40) * v);
         }
       });
-      if (p >= 1) { // sparkles around the star
-        for (let k = 0; k < 6; k++) {
-          const ang = k * 1.047 + t * 0.6, d = 6 + 1.5 * Math.sin(t * 3 + k);
-          if (Math.sin(t * 5 + k * 2) > 0.2) g.put(CX + Math.cos(ang) * d * 1.6, TOP - 3 + Math.sin(ang) * d * 0.7, k % 2 ? '+' : '·', '#fff2b0', 40);
-        }
-      }
+    }
+
+    /* ---- background stars ---- */
+    for (const s of stars) {
+      const tw = 0.55 + 0.45 * Math.sin(t * s.s + s.p);
+      const v = s.b * tw;
+      const i = s.y * COLS + s.x;
+      if (ch[i]) continue;
+      g.set(s.x, s.y, v > 0.88 ? '+' : '.', 150 * v + 30, 155 * v + 30, 170 * v + 35, -10);
+    }
+
+    /* ---- compose (with the letter-storm dissolve) ---- */
+    if (t < T.dissolve) {
+      for (let i = 0; i < N; i++) if (ch[i]) g.setI(i, ch[i], rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]), g.z[i] = 0;
+      return;
+    }
+    const dt = t - T.dissolve, span = T.end - T.dissolve;
+    const wave = -14 + dt / (span * 0.55) * (ROWS + 16);     // wave front row, top -> bottom
+    const cy = APEX + HT * 0.35;
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+      const i = y * COLS + x;
+      if (!ch[i]) continue;
+      let R = rgb[i * 3], G = rgb[i * 3 + 1], B = rgb[i * 3 + 2];
+      if (y > wave) { g.set(x, y, ch[i], R, G, B, 0); continue; }
+      const age = (wave - y) / (ROWS * 0.55) * span * 0.55 + (wave - y) * 0.004; // seconds since the wave passed
+      const isStar = y < APEX + 1;
+      const k = h01(x, y);
+      if (k < smooth(0.15, 1.1, age) * 1.05) continue;           // particle dropout
+      const dx = x - CX, dy = y - cy;
+      const spread = isStar ? 7 : 3.2;
+      const nx = x + dx * age * 0.35 * spread * 0.2 + (k - 0.5) * age * spread * 2;
+      const ny = y + dy * age * 0.25 + (h01(y, x) - 0.5) * age * spread * 1.5 - (isStar ? age * 3 : 0);
+      const fade = 1 - smooth(0.1, 1.25, age);
+      const gold = isStar ? 1 : 0.35;
+      R = mix(R, 255, 0.55 * gold + 0.2) * fade; G = mix(G, 210, 0.55 * gold + 0.15) * fade; B = mix(B, 80, 0.4 * gold) * fade;
+      g.set(nx, ny, LETTERS[hash2(x, y) % LETTERS.length], R, G, B, 1);
     }
   }
 
-  return { cols: COLS, rows: ROWS, still: 9.3, frame };
+  return { cols: COLS, rows: ROWS, loop: LOOP, still: 6.4, frame, weight: 'bold',
+    bloom: { strength: 1.9, knee: 0.0, weights: [1.0, 1.0, 0.95, 0.8], exposure: 1.1, spread: 1.3 } };
 })());

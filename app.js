@@ -169,10 +169,10 @@
     const list = sorted();
     const newestSlug = [...pieces].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.order - a.order)[0]?.slug;
     grid.innerHTML = pieces.length && !list.length ? '<p class="no-results">no pieces match that search</p>' : list.map((p, i) => `
-      <article class="card" data-slug="${esc(p.slug)}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" style="transition-delay:${Math.min(i, 8) * 60}ms">
+      <article class="card${p.wide ? ' wide' : ''}" data-slug="${esc(p.slug)}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" style="transition-delay:${Math.min(i, 8) * 60}ms">
         <div class="card-in">
           ${p.slug === newestSlug && pieces.length > 1 ? '<span class="badge">NEW</span>' : ''}
-          <div class="frame">${p.def ? '<canvas aria-hidden="true"></canvas><span class="live">● LIVE</span>' : `<pre aria-hidden="true">${esc(p.art)}</pre>`}</div>
+          <div class="frame${p.def ? ' anim' : ''}">${p.def ? '<canvas aria-hidden="true"></canvas><span class="live">● LIVE</span>' : `<pre aria-hidden="true">${esc(p.art)}</pre>`}</div>
           <div class="meta"><h3>${esc(p.title)}</h3><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time></div>
           ${p.tags?.length ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
         </div>
@@ -181,7 +181,7 @@
       const frame = $('.frame', card);
       const piece = pieces.find((x) => x.slug === card.dataset.slug);
       if (piece?.def) {
-        const pl = new ASCII.Player($('canvas', frame), piece.def, { fps: 24 });
+        const pl = new ASCII.Player($('canvas', frame), piece.def, { fps: matchMedia('(hover: none)').matches ? 20 : 24, maxPixels: 9e5 });
         frame._player = card._player = pl; players.push(pl);
         animIO.observe(frame);
       }
@@ -231,6 +231,7 @@
     $('#v-meta').textContent = [fmtDate(p.date), `${Math.max(...lines.map((l) => l.length))}×${lines.length}`, p.description].filter(Boolean).join(' · ');
     vPlayer?.stop(); vPlayer = null;
     vArt.hidden = !!p.def; vCanvas.hidden = !p.def;
+    $('.v-stage').classList.toggle('anim', !!p.def);
     if (p.def) { vPlayer = new ASCII.Player(vCanvas, p.def, { fps: 30 }); vArt.textContent = ''; }
     else vArt.textContent = p.art;
     setDownload();

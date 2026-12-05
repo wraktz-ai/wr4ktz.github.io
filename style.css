@@ -93,6 +93,8 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--bg2);border:
   opacity:0;transform:translateY(24px) scale(.98);transition:opacity .8s var(--ease),transform .8s var(--ease);
   --mx:50%;--my:50%}
 .card.in{opacity:1;transform:none}
+.card.wide{grid-column:span 2}
+@media (max-width:700px){.card.wide{grid-column:auto}}
 .card:not(.in) .frame pre{visibility:hidden}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;opacity:0;transition:opacity .3s;
   background:radial-gradient(400px circle at var(--mx) var(--my),var(--c2),var(--c1) 30%,transparent 60%);
@@ -106,9 +108,10 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--bg2);border:
   background:radial-gradient(ellipse at 50% 120%,#818cf81a,transparent 60%),repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 3px)}
 .frame pre{margin:0;font:12px/1.15 var(--mono);color:#d6dbe6;white-space:pre;transform-origin:center;
   transition:transform .6s var(--ease),color .3s,text-shadow .3s}
+.frame.anim,.v-stage.anim{background:#000}
 .frame canvas{display:block;transition:transform .6s var(--ease)}
 .card:hover .frame canvas{transform:scale(1.04)}
-.live{position:absolute;top:12px;right:12px;font:600 10px/1 var(--mono);letter-spacing:.12em;color:#ff5a6e;background:#ff5a6e1a;border:1px solid #ff5a6e44;padding:5px 8px;border-radius:999px;animation:blink 1.6s ease-in-out infinite}
+.live{position:absolute;top:12px;right:12px;font:600 10px/1 var(--mono);letter-spacing:.12em;color:#ff5a6e;background:#12060acc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #ff5a6e55;z-index:1;padding:5px 8px;border-radius:999px;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.45}}
 .card:hover .frame pre{color:#fff;text-shadow:0 0 12px #818cf866}
 .meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
