@@ -212,9 +212,14 @@
   }
   function sizeViewer() {
     const stage = $('.v-stage');
-    if (vPlayer) { vPlayer.resize(stage.clientWidth - 56, Math.max(240, innerHeight * 0.64)); return; }
+    const phone = matchMedia('(max-width: 640px)').matches;
+    if (vPlayer) {
+      phone ? vPlayer.resize(stage.clientWidth - 24, stage.clientHeight - 24)
+            : vPlayer.resize(stage.clientWidth - 56, Math.max(240, innerHeight * 0.64));
+      return;
+    }
     vArt.style.fontSize = '14px';
-    const s = Math.min(1.6, (stage.clientWidth - 56) / vArt.scrollWidth);
+    const s = Math.min(1.6, (stage.clientWidth - (phone ? 24 : 56)) / vArt.scrollWidth);
     vArt.style.fontSize = `${Math.max(6, 14 * s)}px`;
   }
   function openViewer(slug) {
@@ -245,6 +250,24 @@
   dlg.addEventListener('close', () => { vPlayer?.stop(); if (location.hash.startsWith('#art/')) history.replaceState(null, '', location.pathname + location.search); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) closeViewer(); });
   $('#v-close').onclick = closeViewer;
+  (() => { // phones: drag the header down to dismiss
+    let y0 = null;
+    const head = $('.v-head');
+    head.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; dlg.style.transition = 'none'; }, { passive: true });
+    head.addEventListener('touchmove', (e) => {
+      if (y0 == null) return;
+      const dy = Math.max(0, e.touches[0].clientY - y0);
+      dlg.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    head.addEventListener('touchend', (e) => {
+      if (y0 == null) return;
+      const dy = e.changedTouches[0].clientY - y0; y0 = null;
+      dlg.style.transition = 'transform .25s ease';
+      if (dy > 90) { dlg.style.transform = 'translateY(100%)'; setTimeout(() => { closeViewer(); dlg.style.transform = ''; dlg.style.transition = ''; }, 230); }
+      else dlg.style.transform = '';
+    });
+  })();
+  let rz; addEventListener('orientationchange', () => { clearTimeout(rz); rz = setTimeout(() => dlg.open && sizeViewer(), 250); });
   $('#v-replay').onclick = play;
   addEventListener('resize', () => dlg.open && sizeViewer());
 
@@ -254,7 +277,12 @@
     catch { toast('Copy failed — select and copy manually'); }
   }
   $('#v-copy').onclick = () => copy(currentText(), vPlayer ? 'Current frame copied' : 'Art copied to clipboard');
-  $('#v-link').onclick = () => copy(location.href, 'Link copied');
+  $('#v-link').onclick = async () => {
+    if (navigator.share && matchMedia('(hover: none)').matches) {
+      try { await navigator.share({ title: `${current.title} · wr4ktz`, url: location.href }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    copy(location.href, 'Link copied');
+  };
 
   function openFromHash() {
     const m = location.hash.match(/^#art\/(.+)$/);
