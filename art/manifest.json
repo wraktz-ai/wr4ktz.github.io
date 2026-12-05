@@ -101,6 +101,15 @@
       "wide": true,
       "tags": ["animated", "interactive", "classic"],
       "description": "Conway's Game of Life, running live and reseeding itself when it stalls. Drag to paint cells; tap to drop a glider. Cells are tinted by how long they survive."
+    },
+    {
+      "slug": "black-hole",
+      "title": "Black Hole",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": ["animated", "interactive", "space", "3d"],
+      "description": "A Schwarzschild black hole with real gravitational lensing — light traced as geodesics, so the far side of the accretion disk bends up and over the shadow, a photon ring circles the horizon, and stars smear into an Einstein ring. Drag to orbit it; tap to feed it a flare."
     }
   ]
 }
