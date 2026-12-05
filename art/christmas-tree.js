@@ -41,9 +41,19 @@ ASCII.register('christmas-tree', (() => {
   const N = COLS * ROWS;
   const bufC = new Uint8Array(N), bufRGB = new Uint8ClampedArray(N * 3);
 
-  function frame(t, g) {
-    t %= LOOP;
-    const rot = t * 0.55;
+  function frame(t0, g, I = ASCII.newInput(), S = {}) {
+    // --- interaction: drag spins (with momentum), tap blows it apart / finishes the build
+    S.rot ??= 0; S.vel ??= 0; S.off ??= 0;
+    if (I.down) { const v = I.dx * 0.06; S.rot += v; S.vel = v / I.dt; }
+    else { S.rot += S.vel * I.dt; S.vel *= Math.pow(0.12, I.dt); }
+    let t = (t0 + S.off) % LOOP;
+    for (const _ of I.taps) {
+      if (t < T.star + 0.7) S.off += T.star + 0.7 - t;            // still building: finish it
+      else if (t < T.dissolve) S.off += T.dissolve - t;           // built: blow it apart
+      t = (t0 + S.off) % LOOP;
+    }
+    const rot = t0 * 0.55 + S.rot;
+    const spot = I.over && I.x >= 0;
     const ch = bufC, rgb = bufRGB;
     ch.fill(0);
     const set = (x, y, c, R, G, B) => {
@@ -103,6 +113,7 @@ ASCII.register('christmas-tree', (() => {
           const tierL = smooth(0.25, 1, (h * TIERS + 0.12 * Math.sin(th * RIBS * 0.5)) % 1);
           let lum = (0.25 + 0.75 * diff) * (0.1 + 0.9 * rib * rib) * (0.72 + 0.4 * tierL);
           lum = clamp(lum * 1.45 + 0.04);
+          if (spot) { const dx = (x - I.x) * A, dy = y - I.y; lum = clamp(lum + Math.exp(-(dx * dx + dy * dy) / 14) * 0.55); }
           const edge = halfC - Math.abs(x + 0.5 - CX) < 1.1;
           const u = Math.floor((((th / 6.2832) % 1) + 1) % 1 * circ);
           let c, R, G, B;
@@ -193,6 +204,6 @@ ASCII.register('christmas-tree', (() => {
     }
   }
 
-  return { cols: COLS, rows: ROWS, loop: LOOP, still: 6.4, frame, weight: 'bold',
+  return { cols: COLS, rows: ROWS, loop: LOOP, still: 6.4, frame, weight: 'bold', hint: 'drag to spin · tap to blow it apart',
     bloom: { strength: 1.9, knee: 0.0, weights: [1.0, 1.0, 0.95, 0.8], exposure: 1.1, spread: 1.3 } };
 })());

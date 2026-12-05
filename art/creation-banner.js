@@ -36,11 +36,23 @@ ASCII.register('creation-banner', (() => {
     return Math.PI * (n + e);
   }
 
-  function frame(t, g) {
+  function frame(t, g, I = ASCII.newInput(), S = {}) {
     t %= LOOP;
-    for (let k = 0; k < hands.length; k += 5) g.setI(hands[k], hands[k + 1], hands[k + 2], hands[k + 3], hands[k + 4]);
+    // --- interaction: drag spins the star (momentum), tap flicks it, spring settles flat
+    S.off ??= 0; S.vel ??= 0;
+    if (I.down) { const w = I.dx * 0.05; S.off += w; S.vel = w / I.dt; }
+    else {
+      for (const _ of I.taps) S.vel += 11;
+      S.off += S.vel * I.dt; S.vel *= Math.pow(0.1, I.dt);
+      if (Math.abs(S.vel) < 1.2) {                       // settle toward nearest flat (multiple of PI)
+        const target = Math.round(S.off / Math.PI) * Math.PI;
+        S.off += (target - S.off) * (1 - Math.pow(0.0002, I.dt)); S.vel *= 0.6;
+      }
+    }
+    const hl = I.over ? 1.28 : 1.0;                       // hover lights the hands
+    for (let k = 0; k < hands.length; k += 5) g.setI(hands[k], hands[k + 1], hands[k + 2] * hl, hands[k + 3] * hl, hands[k + 4] * hl);
 
-    const th = angle(t), c = Math.cos(th), s = Math.sin(th);
+    const th = angle(t) + S.off, c = Math.cos(th), s = Math.sin(th);
     const x0 = Math.floor(SCX - (WR * 0.62) / A), x1 = Math.ceil(SCX + (WR * 0.62) / A);
     const y0 = Math.floor(SCY - HR * 0.6), y1 = Math.ceil(SCY + HR * 0.6);
     const STEPS = 28, half = DEP / 2;
@@ -83,6 +95,6 @@ ASCII.register('creation-banner', (() => {
     }
   }
 
-  return { cols: COLS, rows: ROWS, loop: LOOP, still: 0.1, frame, weight: 'bold',
+  return { cols: COLS, rows: ROWS, loop: LOOP, still: 0.1, frame, weight: 'bold', hint: 'drag to spin the star · tap to flick it',
     bloom: { strength: 1.5, knee: 0.3, weights: [0.7, 1.0, 1.0, 0.8], exposure: 1.0, spread: 1.4 } };
 })());

@@ -146,7 +146,11 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--bg2);border:
 .v-head p{margin:4px 0 0;font-size:13px}
 .v-stage{position:relative;flex:1;min-height:200px;overflow:auto;display:grid;place-items:center;padding:28px;
   background:radial-gradient(ellipse at 50% 100%,#818cf81f,transparent 60%),repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px)}
-#v-canvas{display:block;max-width:100%}
+#v-canvas{display:block;max-width:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.v-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;pointer-events:none;white-space:nowrap;
+  font:500 12px/1 var(--mono);letter-spacing:.04em;color:#cfd6e6;background:#0b0d12cc;border:1px solid var(--line2);padding:7px 12px;border-radius:999px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:hintIn .6s .4s var(--ease) both}
+@keyframes hintIn{from{opacity:0;transform:translate(-50%,8px)}}
 #v-art{margin:0;font:14px/1.15 var(--mono);color:#eef1f7;white-space:pre;text-shadow:0 0 18px #818cf855}
 .scan{position:absolute;left:0;right:0;height:80px;top:-80px;pointer-events:none;
   background:linear-gradient(transparent,#5eead41f 70%,#5eead466 98%,transparent)}
