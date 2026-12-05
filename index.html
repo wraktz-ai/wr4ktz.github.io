@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080b">
+<meta name="description" content="wr4ktz — a gallery of hand-made ASCII art.">
+<title>wr4ktz · ASCII Gallery</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="noise" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="wr4ktz home">
+    <span class="brand-mark">▓</span><span>wr4ktz</span><span class="brand-sub">/ascii</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow reveal"><span class="dot"></span> ASCII ART STUDIO</p>
+    <pre class="banner" id="banner" aria-label="WR4KTZ">██╗    ██╗██████╗ ██╗  ██╗██╗  ██╗████████╗███████╗
+██║    ██║██╔══██╗██║  ██║██║ ██╔╝╚══██╔══╝╚══███╔╝
+██║ █╗ ██║██████╔╝███████║█████╔╝    ██║     ███╔╝
+██║███╗██║██╔══██╗╚════██║██╔═██╗    ██║    ███╔╝
+╚███╔███╔╝██║  ██║     ██║██║  ██╗   ██║   ███████╗
+ ╚══╝╚══╝ ╚═╝  ╚═╝     ╚═╝╚═╝  ╚═╝   ╚═╝   ╚══════╝</pre>
+    <h1 class="tagline reveal">Pictures made of <span class="grad">characters</span>.</h1>
+    <p class="lede reveal">A growing collection of ASCII art — every piece drawn one glyph at a time.</p>
+    <div class="cta reveal">
+      <a class="btn primary" href="#gallery">Browse the gallery <span aria-hidden="true">↓</span></a>
+    </div>
+    <dl class="stats reveal">
+      <div><dt>Pieces</dt><dd id="stat-pieces">0</dd></div>
+      <div><dt>Characters</dt><dd id="stat-chars">0</dd></div>
+      <div><dt>Latest</dt><dd id="stat-latest">—</dd></div>
+    </dl>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Collection</p>
+        <h2>Gallery</h2>
+      </div>
+      <div class="controls">
+        <label class="search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg>
+          <input id="search" type="search" placeholder="Search pieces…" autocomplete="off" aria-label="Search pieces">
+        </label>
+        <select id="sort" aria-label="Sort">
+          <option value="new">Newest</option>
+          <option value="old">Oldest</option>
+          <option value="az">A → Z</option>
+        </select>
+      </div>
+    </div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <div id="empty" class="empty" hidden>
+      <pre class="empty-art">   _____
+  |     |
+  | ._. |   nothing here yet
+  |_____|
+   _|_|_    the first piece is on its way</pre>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <p class="eyebrow">About</p>
+    <h2>Made of text, nothing else.</h2>
+    <p>Each piece here is plain text — no images, no fonts doing the work. Open one to watch it render, copy it into a chat, or download the raw <code>.txt</code>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year"></span> wr4ktz</span>
+  <span class="muted">Built with ░▒▓█ and a monospace font.</span>
+</footer>
+
+<dialog id="viewer" class="viewer" aria-labelledby="v-title">
+  <div class="v-inner">
+    <header class="v-head">
+      <div>
+        <h3 id="v-title"></h3>
+        <p id="v-meta" class="muted"></p>
+      </div>
+      <button class="icon-btn" id="v-close" aria-label="Close">✕</button>
+    </header>
+    <div class="v-stage">
+      <div class="scan" aria-hidden="true"></div>
+      <pre id="v-art"></pre>
+    </div>
+    <footer class="v-actions">
+      <button class="btn" id="v-replay">↻ Replay</button>
+      <button class="btn" id="v-copy">Copy</button>
+      <a class="btn" id="v-download" download>Download .txt</a>
+      <button class="btn" id="v-link">Copy link</button>
+    </footer>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
