@@ -105,8 +105,14 @@
       const list = m.pieces || [];
       const texts = await Promise.all(list.map((p) =>
         fetch(`art/${encodeURIComponent(p.slug)}.txt`, { cache: 'no-cache' }).then((r) => r.ok ? r.text() : '').catch(() => '')));
-      pieces = list.map((p, i) => ({ ...p, order: i, art: texts[i].replace(/\r/g, '').replace(/^\n+|\s+$/g, '') }))
-                  .filter((p) => p.art);
+      const defs = await Promise.all(list.map((p) => p.anim
+        ? ASCII.load(p.slug, `art/${encodeURIComponent(p.slug)}.js`).catch((e) => { console.error(e); return null; })
+        : null));
+      pieces = list.map((p, i) => {
+        const def = defs[i];
+        const art = (texts[i] || (def ? ASCII.snapshot(def) : '')).replace(/\r/g, '').replace(/^\n+|\s+$/g, '');
+        return { ...p, order: i, def, art };
+      }).filter((p) => p.art);
     } catch (e) { console.error(e); pieces = []; }
 
     countUp($('#stat-pieces'), pieces.length);
@@ -131,11 +137,24 @@
     const card = e.target; io.unobserve(card);
     card.classList.add('in');
     const p = pieces.find((x) => x.slug === card.dataset.slug);
-    if (p) decode($('pre', card), p.art, { duration: 1100 });
+    const pre = $('pre', card);
+    if (p && pre) decode(pre, p.art, { duration: 1100 });
+    else if (card._player) card._player.restart();
   }), { threshold: 0.15 });
+
+  // animated pieces only run while on screen
+  let players = [];
+  const animIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const pl = e.target._player;
+    if (!pl) return;
+    pl.visible = e.isIntersecting;
+    pl.visible ? pl.start() : pl.stop();
+  }), { rootMargin: '100px' });
+  document.addEventListener('visibilitychange', () => players.forEach((pl) => document.hidden ? pl.stop() : pl.visible && pl.start()));
 
   const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)));
   function fit(frame) {
+    if (frame._player) { frame._player.resize(frame.clientWidth - 16, frame.clientHeight - 16); return; }
     const pre = $('pre', frame);
     pre.style.transform = 'none';
     if (!pre.scrollWidth) return;
@@ -144,7 +163,8 @@
   }
 
   function render() {
-    io.disconnect(); ro.disconnect();
+    io.disconnect(); ro.disconnect(); animIO.disconnect();
+    players.forEach((pl) => pl.stop()); players = [];
     empty.hidden = pieces.length > 0;
     const list = sorted();
     const newestSlug = [...pieces].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.order - a.order)[0]?.slug;
@@ -152,13 +172,20 @@
       <article class="card" data-slug="${esc(p.slug)}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" style="transition-delay:${Math.min(i, 8) * 60}ms">
         <div class="card-in">
           ${p.slug === newestSlug && pieces.length > 1 ? '<span class="badge">NEW</span>' : ''}
-          <div class="frame"><pre aria-hidden="true">${esc(p.art)}</pre></div>
+          <div class="frame">${p.def ? '<canvas aria-hidden="true"></canvas><span class="live">● LIVE</span>' : `<pre aria-hidden="true">${esc(p.art)}</pre>`}</div>
           <div class="meta"><h3>${esc(p.title)}</h3><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time></div>
           ${p.tags?.length ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
         </div>
       </article>`).join('');
     grid.querySelectorAll('.card').forEach((card) => {
-      const frame = $('.frame', card); fit(frame); ro.observe(frame);
+      const frame = $('.frame', card);
+      const piece = pieces.find((x) => x.slug === card.dataset.slug);
+      if (piece?.def) {
+        const pl = new ASCII.Player($('canvas', frame), piece.def, { fps: 24 });
+        frame._player = card._player = pl; players.push(pl);
+        animIO.observe(frame);
+      }
+      fit(frame); ro.observe(frame);
       io.observe(card);
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
@@ -174,16 +201,19 @@
   $('#sort').addEventListener('change', render);
 
   /* ---------- viewer ---------- */
-  const dlg = $('#viewer'), vArt = $('#v-art'), scan = $('.scan');
-  let current = null, dlUrl = null;
+  const dlg = $('#viewer'), vArt = $('#v-art'), vCanvas = $('#v-canvas'), scan = $('.scan');
+  let current = null, dlUrl = null, vPlayer = null;
+  const currentText = () => vPlayer ? vPlayer.grid.text() : current.art;
 
   function play() {
     scan.classList.remove('go'); void scan.offsetWidth; scan.classList.add('go');
-    decode(vArt, current.art, { duration: 1400, sweep: 0.85 });
+    if (vPlayer) vPlayer.restart();
+    else decode(vArt, current.art, { duration: 1400, sweep: 0.85 });
   }
   function sizeViewer() {
-    vArt.style.fontSize = '14px';
     const stage = $('.v-stage');
+    if (vPlayer) { vPlayer.resize(stage.clientWidth - 56, Math.max(240, innerHeight * 0.64)); return; }
+    vArt.style.fontSize = '14px';
     const s = Math.min(1.6, (stage.clientWidth - 56) / vArt.scrollWidth);
     vArt.style.fontSize = `${Math.max(6, 14 * s)}px`;
   }
@@ -194,17 +224,25 @@
     $('#v-title').textContent = p.title;
     const lines = p.art.split('\n');
     $('#v-meta').textContent = [fmtDate(p.date), `${Math.max(...lines.map((l) => l.length))}×${lines.length}`, p.description].filter(Boolean).join(' · ');
-    if (dlUrl) URL.revokeObjectURL(dlUrl);
-    dlUrl = URL.createObjectURL(new Blob([p.art + '\n'], { type: 'text/plain' }));
-    Object.assign($('#v-download'), { href: dlUrl, download: `${p.slug}.txt` });
-    vArt.textContent = p.art;
+    vPlayer?.stop(); vPlayer = null;
+    vArt.hidden = !!p.def; vCanvas.hidden = !p.def;
+    if (p.def) { vPlayer = new ASCII.Player(vCanvas, p.def, { fps: 30 }); vArt.textContent = ''; }
+    else vArt.textContent = p.art;
+    setDownload();
     if (!dlg.open) dlg.showModal();
+    vPlayer?.start();
     sizeViewer();
     play();
     history.replaceState(null, '', `#art/${p.slug}`);
   }
+  function setDownload() {
+    if (dlUrl) URL.revokeObjectURL(dlUrl);
+    dlUrl = URL.createObjectURL(new Blob([currentText() + '\n'], { type: 'text/plain' }));
+    Object.assign($('#v-download'), { href: dlUrl, download: `${current.slug}.txt` });
+  }
+  $('#v-download').addEventListener('click', setDownload); // animated: grab the frame on screen
   function closeViewer() { dlg.close(); }
-  dlg.addEventListener('close', () => { if (location.hash.startsWith('#art/')) history.replaceState(null, '', location.pathname + location.search); });
+  dlg.addEventListener('close', () => { vPlayer?.stop(); if (location.hash.startsWith('#art/')) history.replaceState(null, '', location.pathname + location.search); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) closeViewer(); });
   $('#v-close').onclick = closeViewer;
   $('#v-replay').onclick = play;
@@ -215,7 +253,7 @@
     try { await navigator.clipboard.writeText(text); toast(msg); }
     catch { toast('Copy failed — select and copy manually'); }
   }
-  $('#v-copy').onclick = () => copy(current.art, 'Art copied to clipboard');
+  $('#v-copy').onclick = () => copy(currentText(), vPlayer ? 'Current frame copied' : 'Art copied to clipboard');
   $('#v-link').onclick = () => copy(location.href, 'Link copied');
 
   function openFromHash() {

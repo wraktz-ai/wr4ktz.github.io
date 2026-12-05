@@ -10,3 +10,9 @@ To add a piece:
 5. Commit and push.
 
 Don't edit index.html/app.js/style.css when adding art; the gallery reads the manifest.
+
+## Animated pieces
+If the request is for something that moves (or a video/TikTok of animated ASCII), make an animated piece:
+- `art/<slug>.js` calls `ASCII.register('<slug>', { cols, rows, still, frame(t, g) })`; draw with `g.put(x, y, ch, color, z)` (see `art/christmas-tree.js`, helpers in `ASCII.util`).
+- Manifest entry gets `"anim": true`.
+- Generate the plain-text snapshot: `node <script that sets global.window=global, matchMedia stub, requires anim.js + the piece, prints ASCII.snapshot(def)> > art/<slug>.txt`.

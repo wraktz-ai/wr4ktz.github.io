@@ -106,6 +106,10 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--bg2);border:
   background:radial-gradient(ellipse at 50% 120%,#818cf81a,transparent 60%),repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 3px)}
 .frame pre{margin:0;font:12px/1.15 var(--mono);color:#d6dbe6;white-space:pre;transform-origin:center;
   transition:transform .6s var(--ease),color .3s,text-shadow .3s}
+.frame canvas{display:block;transition:transform .6s var(--ease)}
+.card:hover .frame canvas{transform:scale(1.04)}
+.live{position:absolute;top:12px;right:12px;font:600 10px/1 var(--mono);letter-spacing:.12em;color:#ff5a6e;background:#ff5a6e1a;border:1px solid #ff5a6e44;padding:5px 8px;border-radius:999px;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
 .card:hover .frame pre{color:#fff;text-shadow:0 0 12px #818cf866}
 .meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
 .meta h3{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -139,6 +143,7 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--bg2);border:
 .v-head p{margin:4px 0 0;font-size:13px}
 .v-stage{position:relative;flex:1;min-height:200px;overflow:auto;display:grid;place-items:center;padding:28px;
   background:radial-gradient(ellipse at 50% 100%,#818cf81f,transparent 60%),repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px)}
+#v-canvas{display:block;max-width:100%}
 #v-art{margin:0;font:14px/1.15 var(--mono);color:#eef1f7;white-space:pre;text-shadow:0 0 18px #818cf855}
 .scan{position:absolute;left:0;right:0;height:80px;top:-80px;pointer-events:none;
   background:linear-gradient(transparent,#5eead41f 70%,#5eead466 98%,transparent)}
