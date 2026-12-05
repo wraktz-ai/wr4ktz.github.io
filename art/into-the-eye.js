@@ -30,8 +30,8 @@ ASCII.register('into-the-eye', (() => {
 
   // space layer: cross sparkles + dots
   const r = rng(909);
-  const spark = Array.from({ length: 70 }, () => ({ x: (r() * 2 - 1) * 1.6, y: (r() * 2 - 1) * 1.1, d: 0.3 + r() * 0.9, len: 1 + ((r() * 4) | 0), p: r() * 6.28, big: r() < 0.35 }));
-  const dots = Array.from({ length: 160 }, () => ({ x: (r() * 2 - 1) * 1.7, y: (r() * 2 - 1) * 1.15, d: 0.2 + r(), p: r() * 6.28 }));
+  const spark = Array.from({ length: 150 }, () => ({ x: (r() * 2 - 1) * 1.6, y: (r() * 2 - 1) * 1.1, d: 0.3 + r() * 0.9, len: 1 + ((r() * 4) | 0), p: r() * 6.28, big: r() < 0.35 }));
+  const dots = Array.from({ length: 320 }, () => ({ x: (r() * 2 - 1) * 1.7, y: (r() * 2 - 1) * 1.15, d: 0.2 + r(), p: r() * 6.28 }));
   const ORB = ASCII.idx('{}[]()<>|\\/?!jfteaQ0OZmwqpdbkho');
 
   function eyeColor(X, Y, t, gx, gy, pr, op) {
@@ -119,7 +119,7 @@ ASCII.register('into-the-eye', (() => {
               const band = 0.9 + 0.1 * Math.sin(oy / orbR * 9 + t);
               R = mix(225, 255, s) * band; G = mix(30, 190, s * s) * band; B = mix(150, 255, s) * band;
             } else {
-              const k = Math.exp(-(od - 1) * 3.2) * 0.75;
+              const k = Math.exp(-(od - 1) * 4.5) * 0.6;
               R = 230 * k; G = 25 * k; B = 150 * k;
             }
             R *= orbOn; G *= orbOn; B *= orbOn;
@@ -153,24 +153,24 @@ ASCII.register('into-the-eye', (() => {
         const sx = pcx + d.x * warp * (0.6 + 0.4 * d.d), sy = pcy + d.y * warp * (0.6 + 0.4 * d.d);
         if (!inP(sx, sy)) continue;
         const [cx, cy] = toCell(sx, sy);
-        const v = (0.45 + 0.55 * Math.abs(Math.sin(t * 1.5 + d.p))) * space * fade;
-        g.set(cx, cy, '.', 150 * v, 190 * v, 255 * v, 1);
+        const v = (0.6 + 0.4 * Math.abs(Math.sin(t * 1.5 + d.p))) * space * fade;
+        g.set(cx, cy, d.d > 0.85 ? '*' : '.', 190 * v + 40, 215 * v + 30, 255 * v, 1);
       }
       for (const s of spark) {
         const sx = pcx + s.x * warp * (0.55 + 0.45 * s.d), sy = pcy + s.y * warp * (0.55 + 0.45 * s.d);
         if (!inP(sx, sy)) continue;
         const [cx, cy] = toCell(sx, sy);
-        const tw = 0.55 + 0.45 * Math.sin(t * 2.2 + s.p);
+        const tw = 0.75 + 0.25 * Math.sin(t * 2.2 + s.p);
         const v = tw * space * fade;
         g.set(cx, cy, s.big ? '+' : '*', 245 * v, 248 * v, 255 * v, 3);
         const L = s.big ? s.len + 1 : s.len;
         for (let k = 1; k <= L; k++) {
           const a = v * (1 - k / (L + 1));
-          g.set(cx - k, cy, '-', 120 * a, 170 * a, 255 * a, 2); g.set(cx + k, cy, '-', 120 * a, 170 * a, 255 * a, 2);
+          g.set(cx - k, cy, '-', 150 * a + 30, 195 * a + 25, 255 * a, 2); g.set(cx + k, cy, '-', 150 * a + 30, 195 * a + 25, 255 * a, 2);
         }
         for (let k = 1; k <= Math.ceil(L / 2); k++) {
           const a = v * (1 - k / (L / 2 + 1));
-          g.set(cx, cy - k, '|', 120 * a, 170 * a, 255 * a, 2); g.set(cx, cy + k, '|', 120 * a, 170 * a, 255 * a, 2);
+          g.set(cx, cy - k, '|', 150 * a + 30, 195 * a + 25, 255 * a, 2); g.set(cx, cy + k, '|', 150 * a + 30, 195 * a + 25, 255 * a, 2);
         }
       }
     }
