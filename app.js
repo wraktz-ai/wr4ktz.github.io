@@ -143,19 +143,36 @@
   }), { threshold: 0.15 });
 
   // animated pieces only run while on screen
-  let players = [];
-  const animIO = new IntersectionObserver((entries) => entries.forEach((e) => {
-    const pl = e.target._player;
+  // renderers are created when a card nears the screen and released when it leaves (browsers cap WebGL contexts)
+  const players = new Set();
+  const touch = matchMedia('(hover: none)').matches;
+  function dropPlayer(frame) {
+    const pl = frame._player;
     if (!pl) return;
-    pl.visible = e.isIntersecting;
-    pl.visible ? pl.start() : pl.stop();
-  }), { rootMargin: '100px' });
-  document.addEventListener('visibilitychange', () => players.forEach((pl) => document.hidden ? pl.stop() : pl.visible && pl.start()));
+    pl.dispose(); players.delete(pl);
+    frame._player = null; const card = frame.closest('.card'); if (card) card._player = null;
+    const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true');
+    $('canvas', frame).replaceWith(c);
+  }
+  const animIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const frame = e.target;
+    if (e.isIntersecting) {
+      if (!frame._player) {
+        const pl = new ASCII.Player($('canvas', frame), frame._piece.def, { fps: touch ? 20 : 24, maxPixels: 9e5, interact: 'hover' });
+        frame._player = frame.closest('.card')._player = pl; players.add(pl);
+        fit(frame);
+      }
+      frame._player.visible = true;
+      if (!dlg.open && !document.hidden) frame._player.start();
+    } else dropPlayer(frame);
+  }), { rootMargin: '150px' });
+  document.addEventListener('visibilitychange', () => players.forEach((pl) => document.hidden ? pl.stop() : pl.visible && !dlg.open && pl.start()));
 
   const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)));
   function fit(frame) {
     if (frame._player) { frame._player.resize(frame.clientWidth - 16, frame.clientHeight - 16); return; }
     const pre = $('pre', frame);
+    if (!pre) return;                       // animated frame whose player isn't up yet
     pre.style.transform = 'none';
     if (!pre.scrollWidth) return;
     const s = Math.min((frame.clientWidth - 32) / pre.scrollWidth, (frame.clientHeight - 32) / pre.scrollHeight, 1.6);
@@ -164,7 +181,7 @@
 
   function render() {
     io.disconnect(); ro.disconnect(); animIO.disconnect();
-    players.forEach((pl) => pl.stop()); players = [];
+    players.forEach((pl) => pl.dispose()); players.clear();
     empty.hidden = pieces.length > 0;
     const list = sorted();
     const newestSlug = [...pieces].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.order - a.order)[0]?.slug;
@@ -180,11 +197,7 @@
     grid.querySelectorAll('.card').forEach((card) => {
       const frame = $('.frame', card);
       const piece = pieces.find((x) => x.slug === card.dataset.slug);
-      if (piece?.def) {
-        const pl = new ASCII.Player($('canvas', frame), piece.def, { fps: matchMedia('(hover: none)').matches ? 20 : 24, maxPixels: 9e5 });
-        frame._player = card._player = pl; players.push(pl);
-        animIO.observe(frame);
-      }
+      if (piece?.def) { frame._piece = piece; animIO.observe(frame); }
       fit(frame); ro.observe(frame);
       io.observe(card);
       card.addEventListener('pointermove', (e) => {
@@ -201,7 +214,8 @@
   $('#sort').addEventListener('change', render);
 
   /* ---------- viewer ---------- */
-  const dlg = $('#viewer'), vArt = $('#v-art'), vCanvas = $('#v-canvas'), scan = $('.scan');
+  const dlg = $('#viewer'), vArt = $('#v-art'), scan = $('.scan');
+  let vCanvas = $('#v-canvas');
   let current = null, dlUrl = null, vPlayer = null;
   const currentText = () => vPlayer ? vPlayer.grid.text() : current.art;
 
@@ -229,10 +243,13 @@
     $('#v-title').textContent = p.title;
     const lines = p.art.split('\n');
     $('#v-meta').textContent = [fmtDate(p.date), `${Math.max(...lines.map((l) => l.length))}×${lines.length}`, p.description].filter(Boolean).join(' · ');
-    vPlayer?.stop(); vPlayer = null;
+    if (vPlayer) { vPlayer.dispose(); vPlayer = null; }
+    { const c = document.createElement('canvas'); c.id = 'v-canvas'; vCanvas.replaceWith(c); vCanvas = c; }
     vArt.hidden = !!p.def; vCanvas.hidden = !p.def;
+    $('#v-hint').hidden = !p.def?.hint; $('#v-hint').textContent = p.def?.hint || '';
+    players.forEach((pl) => pl.stop());
     $('.v-stage').classList.toggle('anim', !!p.def);
-    if (p.def) { vPlayer = new ASCII.Player(vCanvas, p.def, { fps: 30 }); vArt.textContent = ''; }
+    if (p.def) { vPlayer = new ASCII.Player(vCanvas, p.def, { fps: 30, interact: 'full' }); vArt.textContent = ''; }
     else vArt.textContent = p.art;
     setDownload();
     if (!dlg.open) dlg.showModal();
@@ -248,7 +265,7 @@
   }
   $('#v-download').addEventListener('click', setDownload); // animated: grab the frame on screen
   function closeViewer() { dlg.close(); }
-  dlg.addEventListener('close', () => { vPlayer?.stop(); if (location.hash.startsWith('#art/')) history.replaceState(null, '', location.pathname + location.search); });
+  dlg.addEventListener('close', () => { if (vPlayer) { vPlayer.dispose(); vPlayer = null; } players.forEach((pl) => pl.visible && !document.hidden && pl.start()); if (location.hash.startsWith('#art/')) history.replaceState(null, '', location.pathname + location.search); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) closeViewer(); });
   $('#v-close').onclick = closeViewer;
   (() => { // phones: drag the header down to dismiss

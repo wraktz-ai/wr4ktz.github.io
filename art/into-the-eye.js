@@ -85,11 +85,25 @@ ASCII.register('into-the-eye', (() => {
     return [R, G, B, -1];
   }
 
-  function frame(t, g) {
-    t %= LOOP;
+  function frame(t0, g, I = ASCII.newInput(), S = {}) {
+    S.off ??= 0; S.gx ??= 0; S.gy ??= 0; S.bursts ??= [];
+    let t = (t0 + S.off) % LOOP;
+    // --- interaction: tap dives through / bursts; the eye tracks the pointer; pointer parallaxes the stars
+    for (const tp of I.taps) {
+      if (t > T_OPEN1 && t < T_ZOOM - 0.4) { S.off += (T_ZOOM - t); t = (t0 + S.off) % LOOP; }
+      else { S.bursts.push({ x: tp.x, y: tp.y, t0 }); if (S.bursts.length > 7) S.bursts.shift(); }
+    }
     if (t < T_ON) return;                                       // empty terminal
     const op = openness(t);
     let [gx, gy] = gaze(t);
+    const parX = I.over ? (I.nx - 0.5) : 0, parY = I.over ? (I.ny - 0.5) : 0;
+    if (I.over && t > T_OPEN1 && t < T_ZOOM && I.x >= 0) {       // track the pointer during the open-eye phase
+      const px = (((I.x + 0.5) / COLS) * 2 - 1) * ASP, py = ((I.y + 0.5) / ROWS) * 2 - 1;
+      const ty = clamp(px * 0.34, -0.36, 0.36), tp = clamp((py - EC[1]) * 0.3, -0.12, 0.12);
+      const k = 1 - Math.pow(0.004, I.dt);
+      S.gx += (ty - S.gx) * k; S.gy += (tp - S.gy) * k;
+      gx += S.gx; gy += S.gy;
+    } else { S.gx *= 0.9; S.gy *= 0.9; }
     const z = zoomAt(t);
     const pr = PR0 * (1 + 0.07 * Math.sin(t * 1.3)) * (t > T_ZOOM ? 1 + 0.15 * smooth(T_ZOOM, T_ZOOM + 4, t) : 1);
     // camera drifts onto the pupil while zooming
@@ -150,14 +164,14 @@ ASCII.register('into-the-eye', (() => {
       const toCell = (sx, sy) => [Math.round(((sx / ASP) + 1) / 2 * COLS - 0.5), Math.round((sy + 1) / 2 * ROWS - 0.5)];
       const warp = Math.max(1, pR * 0.9);
       for (const d of dots) {
-        const sx = pcx + d.x * warp * (0.6 + 0.4 * d.d), sy = pcy + d.y * warp * (0.6 + 0.4 * d.d);
+        const sx = pcx + d.x * warp * (0.6 + 0.4 * d.d) + parX * warp * 0.5 * d.d, sy = pcy + d.y * warp * (0.6 + 0.4 * d.d) + parY * warp * 0.35 * d.d;
         if (!inP(sx, sy)) continue;
         const [cx, cy] = toCell(sx, sy);
         const v = (0.6 + 0.4 * Math.abs(Math.sin(t * 1.5 + d.p))) * space * fade;
         g.set(cx, cy, d.d > 0.85 ? '*' : '.', 190 * v + 40, 215 * v + 30, 255 * v, 1);
       }
       for (const s of spark) {
-        const sx = pcx + s.x * warp * (0.55 + 0.45 * s.d), sy = pcy + s.y * warp * (0.55 + 0.45 * s.d);
+        const sx = pcx + s.x * warp * (0.55 + 0.45 * s.d) + parX * warp * 0.6 * s.d, sy = pcy + s.y * warp * (0.55 + 0.45 * s.d) + parY * warp * 0.42 * s.d;
         if (!inP(sx, sy)) continue;
         const [cx, cy] = toCell(sx, sy);
         const tw = 0.75 + 0.25 * Math.sin(t * 2.2 + s.p);
@@ -173,9 +187,18 @@ ASCII.register('into-the-eye', (() => {
           g.set(cx, cy - k, '|', 150 * a + 30, 195 * a + 25, 255 * a, 2); g.set(cx, cy + k, '|', 150 * a + 30, 195 * a + 25, 255 * a, 2);
         }
       }
+      // tap bursts: expanding sparkle rings
+      for (const b of S.bursts) {
+        const age = t0 - b.t0; if (age < 0 || age > 1.1) continue;
+        const rad = age * 26, aa = (1 - age / 1.1) * fade;
+        for (let a = 0; a < 6.283; a += 0.5) {
+          const cx = Math.round(b.x + Math.cos(a) * rad / A), cy = Math.round(b.y + Math.sin(a) * rad);
+          g.set(cx, cy, '*', 255 * aa, 200 * aa, 255 * aa, 4);
+        }
+      }
     }
   }
 
-  return { cols: COLS, rows: ROWS, loop: LOOP, still: 6.0, lineHeight: LH, frame, weight: 'bold',
+  return { cols: COLS, rows: ROWS, loop: LOOP, still: 6.0, lineHeight: LH, frame, weight: 'bold', hint: 'tap to dive in · move to look around',
     bloom: { strength: 1.25, knee: 0.25, weights: [0.8, 0.8, 0.7, 0.5], exposure: 1.0, spread: 1.1 } };
 })());

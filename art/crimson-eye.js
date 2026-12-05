@@ -52,16 +52,31 @@ ASCII.register('crimson-eye', (() => {
     }
   }
 
-  function frame(t, g) {
+  function frame(t, g, I = ASCII.newInput(), S = {}) {
     t %= LOOP;
     if (!bgN) cache();
-    const [yaw, pitch] = gaze(t);
+    let [yaw, pitch] = gaze(t);
+    // --- interaction: the eye tracks the pointer; pupil constricts near it; tap to blink
+    S.fy ??= yaw; S.fp ??= pitch; S.con ??= 0; S.blink ??= -1e9;
+    for (const _ of I.taps) S.blink = t;
+    const live = I.over && I.idle < 2 && I.x >= 0;
+    if (live) {
+      const px = (I.x + 0.5 - COLS / 2) * A / HALF, py = (I.y + 0.5 - HALF) / HALF;
+      const ty = clamp(px * 0.72, -0.8, 0.38), tp = clamp((py - 0.17) * 0.6, -0.26, 0.2);
+      const k = 1 - Math.pow(0.0008, I.dt);
+      S.fy += (ty - S.fy) * k; S.fp += (tp - S.fp) * k;
+      yaw = S.fy; pitch = S.fp;
+    } else { S.fy = yaw; S.fp = pitch; }
     const gx = Math.sin(yaw) * Math.cos(pitch), gy = Math.sin(pitch), gz = Math.cos(yaw) * Math.cos(pitch);
     // iris basis
     let rx = gz, rz = -gx; const rl = Math.hypot(rx, rz); rx /= rl; rz /= rl;   // right = up x g
     const ux = -gy * rz, uy = gz * rx - gx * rz, uz = gy * rx;                 // up' = g x right (approx)
-    const AP = AP0 * (1 + 0.06 * Math.sin(t * 1.7));
-    const op = openness(t);
+    const pupDist = live ? Math.hypot((I.x + 0.5 - COLS / 2) * A / HALF - (SC[0] + RS * Math.sin(yaw)), (I.y + 0.5 - HALF) / HALF - (SC[1] + RS * Math.sin(pitch))) : 9;
+    const conT = clamp(1 - pupDist / 0.6);
+    S.con += (conT - S.con) * (1 - Math.pow(0.02, I.dt));
+    const AP = AP0 * (1 + 0.06 * Math.sin(t * 1.7)) * (1 - 0.4 * S.con);
+    let op = openness(t);
+    { const d = t - S.blink; if (d >= 0 && d < 0.34) op *= clamp(1 - 0.85 * Math.max(0, 1 - Math.abs(d - 0.16) / 0.16)); }
     const pcx = SC[0] + RS * gx, pcy = SC[1] + RS * gy;                       // pupil center on screen
     const rp = RS * Math.sin(AP);
     const drift = t * 0.04;
@@ -142,6 +157,6 @@ ASCII.register('crimson-eye', (() => {
     }
   }
 
-  return { cols: COLS, rows: ROWS, loop: LOOP, still: 0.4, frame, weight: 'bold',
+  return { cols: COLS, rows: ROWS, loop: LOOP, still: 0.4, frame, weight: 'bold', hint: 'move to meet its gaze · tap to blink',
     bloom: { strength: 0.9, knee: 0.25, weights: [0.7, 0.8, 0.7, 0.5], exposure: 1.05, spread: 1.2 } };
 })());

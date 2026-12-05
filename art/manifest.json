@@ -5,8 +5,8 @@
       "title": "3D Christmas Tree",
       "date": "2026-12-05",
       "anim": true,
-      "tags": ["animated", "christmas", "3d"],
-      "description": "Snow, trunk, then a rotating cone of glowing code-glyphs grows up, gets ornaments and a gold star — and blows apart into letters."
+      "tags": ["animated", "interactive", "christmas", "3d"],
+      "description": "Snow, trunk, then a rotating cone of glowing code-glyphs grows up, gets ornaments and a gold star — and blows apart into letters. Drag to spin it; tap to set it off."
     },
     {
       "slug": "creation-banner",
@@ -14,24 +14,93 @@
       "date": "2026-12-05",
       "anim": true,
       "wide": true,
-      "tags": ["animated", "banner", "3d"],
-      "description": "Two reaching hands with a chrome star flipping between them — the star is a real extruded 3D solid, ray-cast per character."
+      "tags": ["animated", "interactive", "banner", "3d"],
+      "description": "Two reaching hands with a chrome star flipping between them — a real extruded 3D solid, ray-cast per character. Grab the star and spin it yourself."
     },
     {
       "slug": "crimson-eye",
       "title": "Crimson Eye",
       "date": "2026-12-05",
       "anim": true,
-      "tags": ["animated", "eye", "horror"],
-      "description": "A bloodshot 3D eyeball in crimson smoke. It glances around, dilates and blinks."
+      "tags": ["animated", "interactive", "eye", "horror"],
+      "description": "A bloodshot 3D eyeball in crimson smoke. It follows your pointer, its pupil constricts as you approach, and it blinks when you tap."
     },
     {
       "slug": "into-the-eye",
       "title": "Into the Eye",
       "date": "2026-12-05",
       "anim": true,
-      "tags": ["animated", "eye", "space"],
-      "description": "An amber eye opens and looks around — then the camera dives through the pupil into a starfield with a glowing pink orb. 28-second loop."
+      "tags": ["animated", "interactive", "eye", "space"],
+      "description": "An amber eye opens and tracks your pointer — tap to dive through the pupil into a starfield with a glowing pink orb. Tap again out there for bursts."
+    },
+    {
+      "slug": "donut",
+      "title": "Donut",
+      "date": "2026-12-05",
+      "anim": true,
+      "tags": ["animated", "interactive", "3d", "classic"],
+      "description": "The classic spinning ASCII torus, in warm gold. Drag to tumble it with momentum; move the pointer to rake the light across its surface."
+    },
+    {
+      "slug": "doom-fire",
+      "title": "Fire",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": ["animated", "interactive", "fire", "classic"],
+      "description": "The PSX DOOM fire routine, by hand — heat climbing and cooling into smoke. Drag to pour fire where you point; tap to blast embers."
+    },
+    {
+      "slug": "matrix-rain",
+      "title": "Rain",
+      "date": "2026-12-05",
+      "anim": true,
+      "tags": ["animated", "interactive", "classic"],
+      "description": "Glyphs falling in bright-headed streams. Move the pointer to part and slow the rain around it; tap for a shockwave that lights up everything it passes."
+    },
+    {
+      "slug": "tunnel",
+      "title": "Tunnel",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": ["animated", "interactive", "neon"],
+      "description": "An endless neon shaft rushing toward you. Move to steer where it's heading; press and hold to punch into hyperspace."
+    },
+    {
+      "slug": "ripple",
+      "title": "Pond",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": ["animated", "interactive", "water"],
+      "description": "A sheet of water, simulated with a real wave equation. Drag to trail wakes across it; tap to drop a stone and watch the rings spread and bounce."
+    },
+    {
+      "slug": "galaxy",
+      "title": "Galaxy",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": ["animated", "interactive", "space"],
+      "description": "A spiral of stars wheeling around a bright core. Move the pointer to drop a gravity well and bend their orbits; tap for a supernova."
+    },
+    {
+      "slug": "lava-lamp",
+      "title": "Lava",
+      "date": "2026-12-05",
+      "anim": true,
+      "tags": ["animated", "interactive", "retro"],
+      "description": "Fat blobs of wax drifting and merging in a warm lamp — real metaballs. Move the pointer to push the wax; tap to pinch off a new blob."
+    },
+    {
+      "slug": "game-of-life",
+      "title": "Life",
+      "date": "2026-12-05",
+      "anim": true,
+      "wide": true,
+      "tags": ["animated", "interactive", "classic"],
+      "description": "Conway's Game of Life, running live and reseeding itself when it stalls. Drag to paint cells; tap to drop a glider. Cells are tinted by how long they survive."
     }
   ]
 }

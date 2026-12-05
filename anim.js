@@ -291,13 +291,55 @@
   }
 
   /* ---------- player ---------- */
+  /* ---------- input ----------
+     Every frame gets (t, grid, input, state):
+       input.x/.y   pointer in grid cells (fractional); input.nx/.ny in 0..1
+       input.over   pointer is over the canvas;  input.down  button/finger held
+       input.dx/.dy drag movement (cells) since the last frame
+       input.taps   [{x, y}] taps since the last frame
+       input.idle   seconds since the pointer last moved;  input.dt  seconds since the last frame
+     state is a per-player object for simulations (a card and the viewer never share it). */
+  const newInput = () => ({ x: -1, y: -1, nx: 0.5, ny: 0.5, over: false, down: false, dx: 0, dy: 0, taps: [], idle: 1e9, dt: 1 / 30, lastMove: -1e12 });
+
   class Player {
-    constructor(canvas, def, { fps = 30, maxPixels = 2.4e6 } = {}) {
+    constructor(canvas, def, { fps = 30, maxPixels = 2.4e6, interact = 'full' } = {}) {
       this.c = canvas; this.def = def; this.fps = fps; this.maxPixels = maxPixels;
       this.grid = new Grid(def.cols, def.rows);
       this.r = GLRenderer.create(canvas, def) || new C2DRenderer(canvas, def);
-      this.t0 = performance.now(); this.running = false; this.last = 0;
+      this.t0 = performance.now(); this.running = false; this.last = 0; this.lastDraw = 0;
+      this.input = newInput(); this.state = {};
       this.loop = this.loop.bind(this);
+      if (interact) this.bind(interact);
+    }
+    bind(mode) {
+      const c = this.c, I = this.input, { cols, rows } = this.def;
+      const pos = (e) => {
+        const r = c.getBoundingClientRect();
+        I.x = ((e.clientX - r.left) / r.width) * cols; I.y = ((e.clientY - r.top) / r.height) * rows;
+        I.nx = I.x / cols; I.ny = I.y / rows;
+      };
+      const on = (type, fn) => { c.addEventListener(type, fn); (this.off ||= []).push(() => c.removeEventListener(type, fn)); };
+      on('pointermove', (e) => {
+        if (mode === 'hover' && e.pointerType !== 'mouse') return;
+        const px = I.x, py = I.y; pos(e);
+        if (I.down && px >= 0) { I.dx += I.x - px; I.dy += I.y - py; }
+        I.over = true; I.lastMove = performance.now();
+        if (!this.running) this.draw();
+      });
+      on('pointerleave', () => { I.over = false; if (mode === 'hover') I.down = false; });
+      if (mode !== 'full') return;
+      on('pointerdown', (e) => {
+        pos(e); I.down = true; I.over = true; I.lastMove = performance.now();
+        this.downAt = { x: I.x, y: I.y, t: performance.now() };
+        try { c.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+      });
+      on('pointerup', (e) => {
+        pos(e); I.down = false;
+        const d = this.downAt; this.downAt = null;
+        if (d && Math.hypot(I.x - d.x, (I.y - d.y) * 2) < 3 && performance.now() - d.t < 450) I.taps.push({ x: I.x, y: I.y });
+        if (e.pointerType !== 'mouse') I.over = false;
+      });
+      on('pointercancel', () => { I.down = false; this.downAt = null; });
     }
     resize(maxW, maxH) {
       const { cols, rows } = this.def, lh = this.def.lineHeight || 1, a = this.r.aspect;
@@ -316,9 +358,13 @@
       const t = reduced ? (this.def.still ?? 0) : (performance.now() - this.t0) / 1000;
       return this.def.loop ? t % this.def.loop : t;
     }
-    restart() { this.t0 = performance.now(); this.draw(); }
+    restart() { this.t0 = performance.now(); this.state = {}; this.draw(); }
     start() { if (reduced) { this.draw(); return; } if (this.running) return; this.running = true; requestAnimationFrame(this.loop); }
     stop() { this.running = false; }
+    dispose() {
+      this.stop(); (this.off || []).forEach((f) => f());
+      const gl = this.r.gl; if (gl) { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    }
     loop(now) {
       if (!this.running) return;
       if (now - this.last >= 1000 / this.fps - 3) { this.last = now; this.draw(); }
@@ -326,15 +372,25 @@
     }
     draw() {
       if (!this.sized) return;
+      const now = performance.now(), I = this.input;
+      I.dt = this.lastDraw ? Math.min(0.1, Math.max(0.001, (now - this.lastDraw) / 1000)) : 1 / 30;
+      this.lastDraw = now;
+      I.idle = (now - I.lastMove) / 1000;
       this.grid.clear();
-      this.def.frame(this.t, this.grid);
+      this.def.frame(this.t, this.grid, I, this.state);
+      I.taps.length = 0; I.dx = 0; I.dy = 0;
       this.r.render(this.grid);
     }
   }
 
+  /* text still of a piece; simulations are stepped up to t so they look settled */
   function snapshot(def, t = def.still ?? 0) {
-    const g = new Grid(def.cols, def.rows);
-    def.frame(t, g);
+    const g = new Grid(def.cols, def.rows), I = newInput(), S = {};
+    if (def.sim) {
+      I.dt = 1 / 30;
+      for (let k = 0, n = Math.round(t * 30); k < n; k++) { g.clear(); def.frame(k / 30, g, I, S); }
+    }
+    g.clear(); def.frame(t, g, I, S);
     return g.text();
   }
 
@@ -380,7 +436,7 @@
   };
 
   root.ASCII = {
-    register, load, defs, Grid, Player, snapshot, GLYPHS, gi, idx, ramp, RAMP,
+    register, load, defs, Grid, Player, snapshot, newInput, GLYPHS, gi, idx, ramp, RAMP,
     util: { rng, hash, hash2, h01, clamp, mix, smooth, ease, easeInOut, noise, fbm, b64 },
   };
   if (typeof module !== 'undefined') module.exports = root.ASCII;
