@@ -17,6 +17,16 @@ ASCII.register('black-hole', (() => {
   const FOV = 0.62;                            // half-fov tangent
   const MAXS = 90;
 
+  // accretion-disk color modes (inner = hot, outer = cool), cycled by tapping
+  const PALS = [
+    { name: 'Gargantua', inner: [255, 240, 230], outer: [255, 120, 30], ring: [255, 225, 170] },
+    { name: 'Blue Quasar', inner: [235, 245, 255], outer: [40, 110, 255], ring: [180, 220, 255] },
+    { name: 'Inferno', inner: [255, 245, 190], outer: [220, 24, 20], ring: [255, 180, 90] },
+    { name: 'Emerald', inner: [235, 255, 245], outer: [20, 210, 150], ring: [150, 255, 210] },
+    { name: 'Amethyst', inner: [255, 235, 255], outer: [150, 40, 230], ring: [230, 170, 255] },
+  ];
+  let PAL = PALS[0];
+
   // cache of the per-pixel geodesic trace (rebuilt only when the camera moves)
   const STR = 9;
   let cache = new Float32Array(COLS * ROWS * STR);
@@ -104,9 +114,9 @@ ASCII.register('black-hole', (() => {
     }
     const hot = clamp((1 - u) * 1.15 + (beam - 1) * 0.7);   // temperature
     const B = bright;
-    out[0] += B * mix(255, 255, hot) + flare * 255;
-    out[1] += B * mix(120, 225, hot) + flare * 245;
-    out[2] += B * mix(30, 255, hot * hot) + flare * 255;
+    out[0] += B * mix(PAL.outer[0], PAL.inner[0], hot) + flare * 255;
+    out[1] += B * mix(PAL.outer[1], PAL.inner[1], hot) + flare * 245;
+    out[2] += B * mix(PAL.outer[2], PAL.inner[2], hot) + flare * 255;
   }
 
   function stars(dx, dy, dz, out) {
@@ -122,13 +132,18 @@ ASCII.register('black-hole', (() => {
 
   const col = [0, 0, 0];
   function frame(t0, g, I = ASCII.newInput(), S = {}) {
-    S.incl ??= 0.19; S.az ??= 0; S.flares ??= [];
+    S.incl ??= 0.19; S.az ??= 0; S.flares ??= []; S.pidx ??= 0;
     // drag orbits the camera
     if (I.down && (I.dx || I.dy)) {
       S.az += I.dx * 0.012;
       S.incl = clamp(S.incl - I.dy * 0.008, 0.04, 1.35);
     }
-    for (const tp of I.taps) { S.flares.push({ ph: Math.atan2(tp.y - ROWS / 2, (tp.x - COLS / 2) * A), t: t0 }); if (S.flares.length > 6) S.flares.shift(); }
+    // tap cycles the disk's color mode and feeds it a flare
+    for (const _ of I.taps) {
+      S.pidx = (S.pidx + 1) % PALS.length;
+      S.flares.push({ ph: Math.random() * 6.283, t: t0 }); if (S.flares.length > 6) S.flares.shift();
+    }
+    PAL = PALS[S.pidx];
 
     const key = Math.round(S.incl * 60) + '_' + Math.round(S.az * 60);
     if (!haveCache || key !== cacheKey) { trace(S.incl, S.az); cacheKey = key; }
@@ -143,7 +158,7 @@ ASCII.register('black-hole', (() => {
         if (r2c > 0) disk(r2c, cache[i + 4], t0, cam, flares, col);
         // photon ring hugging the shadow
         const ring = Math.exp(-((minR - 1.5 * RS) * (minR - 1.5 * RS)) / 0.05);
-        if (ring > 0.01) { col[0] += ring * 255; col[1] += ring * 225; col[2] += ring * 170; }
+        if (ring > 0.01) { col[0] += ring * PAL.ring[0]; col[1] += ring * PAL.ring[1]; col[2] += ring * PAL.ring[2]; }
         if (!horizon) stars(cache[i + 6], cache[i + 7], cache[i + 8], col);
         const m = Math.max(col[0], col[1], col[2]);
         if (m < 7) continue;                               // event-horizon shadow stays black
@@ -152,6 +167,6 @@ ASCII.register('black-hole', (() => {
     }
   }
 
-  return { cols: COLS, rows: ROWS, loop: 30, still: 1.5, frame, weight: 'bold', hint: 'drag to orbit · tap to feed it a flare',
+  return { cols: COLS, rows: ROWS, loop: 30, still: 1.5, frame, weight: 'bold', hint: 'drag to orbit · tap to change the disk',
     bloom: { strength: 1.5, knee: 0.3, weights: [0.7, 1.0, 0.95, 0.75], exposure: 1.1, spread: 1.35 } };
 })());
