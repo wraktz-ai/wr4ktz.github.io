@@ -947,6 +947,135 @@
         "abstract"
       ],
       "description": "The looping roulette curves a pen traces through a gear rolling inside a ring, drawn in a glowing rainbow and morphing from one ratio to the next. Move to change the pen's reach; tap for a new ratio."
+    },
+    {
+      "slug": "raster-bars",
+      "title": "Raster Bars",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "retro"
+      ],
+      "categories": [
+        "retro"
+      ],
+      "description": "The copper bars of an 8-bit demo — glossy colour bands sliding up and down over a field of stars. Move to spread them; tap to recolour."
+    },
+    {
+      "slug": "rotozoom",
+      "title": "Rotozoom",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "retro"
+      ],
+      "categories": [
+        "retro",
+        "abstract"
+      ],
+      "description": "The old-school trick of spinning and zooming a flat texture, here a chequer of flowing colour wheeling endlessly past. Move to steer the zoom; tap to shift the palette."
+    },
+    {
+      "slug": "twister",
+      "title": "Twister",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "retro"
+      ],
+      "categories": [
+        "retro"
+      ],
+      "description": "A demoscene favourite: a square column endlessly twisting about its axis, its four faces catching the light in turn. Move to change the twist; tap to recolour."
+    },
+    {
+      "slug": "metaballs",
+      "title": "Metaballs",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "retro"
+      ],
+      "categories": [
+        "retro",
+        "abstract"
+      ],
+      "description": "Soft blobs of energy that bulge and merge like lava, the classic demoscene goo. Move to drag a blob along; tap to shake them up."
+    },
+    {
+      "slug": "voxel",
+      "title": "Voxel Terrain",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "retro"
+      ],
+      "categories": [
+        "retro",
+        "3d"
+      ],
+      "description": "The Comanche trick — a height-map ray-cast into rolling hills you fly over forever, water in the valleys and snow on the peaks. Move to bank; tap to change the light."
+    },
+    {
+      "slug": "scroller",
+      "title": "Scroller",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "retro"
+      ],
+      "categories": [
+        "retro"
+      ],
+      "description": "The bottom-border sine-scroller every demo signed off with, the wordmark and its greetings waving past in cycling colour. Move to change the wave; tap to recolour."
+    },
+    {
+      "slug": "shadebobs",
+      "title": "Shade Bobs",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "retro"
+      ],
+      "categories": [
+        "retro",
+        "abstract"
+      ],
+      "description": "Soft blobs drift on looping paths, each adding its glow to the last until the screen fills with banded, palette-cycled contours — an Amiga classic. Move to lead a bob; tap to reseed."
+    },
+    {
+      "slug": "bounce",
+      "title": "Bounce",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "retro"
+      ],
+      "categories": [
+        "retro"
+      ],
+      "description": "The wordmark ricochets around the screen like the old screensaver, flipping colour on every wall and flaring when it nails a corner. Move to shove it; tap to kick it off."
     }
   ]
 }
