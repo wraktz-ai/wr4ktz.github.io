@@ -30,12 +30,13 @@ code{font-family:var(--mono);font-size:.9em;background:#ffffff0f;padding:.1em .4
 .deco-baubles{position:absolute;top:-8px;right:clamp(-10px,2vw,40px);width:150px;height:260px;opacity:.92;z-index:2}
 .deco-globe{position:absolute;left:clamp(-6px,2vw,36px);bottom:-6px;width:150px;height:236px;opacity:.9;z-index:0}
 .deco-candles{display:block;width:min(680px,88%);height:140px;margin:30px auto -24px}
+/* hero is too cramped for a corner globe on narrow screens — garland + baubles carry it there */
+@media (max-width:1024px){.deco-globe{display:none}}
 @media (max-width:640px){
   body{padding-top:48px}
   .nav{top:48px}
   .deco-garland{height:48px}
   .deco-baubles{width:96px;height:168px;top:-4px;opacity:.85}
-  .deco-globe{width:92px;height:150px;opacity:.8}
   .deco-candles{height:108px;width:94%}
 }
 
