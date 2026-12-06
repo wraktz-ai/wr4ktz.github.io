@@ -11,7 +11,11 @@
         "christmas",
         "3d"
       ],
-      "description": "Snow, trunk, then a rotating cone of glowing code-glyphs grows up, gets ornaments and a gold star \u2014 and blows apart into letters. Drag to spin it; tap to set it off."
+      "categories": [
+        "holiday",
+        "3d"
+      ],
+      "description": "Snow, trunk, then a rotating cone of glowing code-glyphs grows up, gets ornaments and a gold star — and blows apart into letters. Drag to spin it; tap to set it off."
     },
     {
       "slug": "creation-banner",
@@ -25,7 +29,11 @@
         "banner",
         "3d"
       ],
-      "description": "Two reaching hands with a chrome star flipping between them \u2014 a real extruded 3D solid, ray-cast per character. Grab the star and spin it yourself."
+      "categories": [
+        "3d",
+        "abstract"
+      ],
+      "description": "Two reaching hands with a chrome star flipping between them — a real extruded 3D solid, ray-cast per character. Grab the star and spin it yourself."
     },
     {
       "slug": "crimson-eye",
@@ -37,6 +45,9 @@
         "interactive",
         "eye",
         "horror"
+      ],
+      "categories": [
+        "abstract"
       ],
       "description": "A bloodshot 3D eyeball in crimson smoke. It follows your pointer, its pupil constricts as you approach, and it blinks when you tap."
     },
@@ -51,7 +62,11 @@
         "eye",
         "space"
       ],
-      "description": "An amber eye opens and tracks your pointer \u2014 tap to dive through the pupil into a starfield with a glowing pink orb. Tap again out there for bursts."
+      "categories": [
+        "space",
+        "abstract"
+      ],
+      "description": "An amber eye opens and tracks your pointer — tap to dive through the pupil into a starfield with a glowing pink orb. Tap again out there for bursts."
     },
     {
       "slug": "donut",
@@ -61,6 +76,10 @@
       "tags": [
         "animated",
         "interactive",
+        "3d",
+        "classic"
+      ],
+      "categories": [
         "3d",
         "classic"
       ],
@@ -78,7 +97,11 @@
         "fire",
         "classic"
       ],
-      "description": "The PSX DOOM fire routine, by hand \u2014 heat climbing and cooling into smoke. Drag to pour fire where you point; tap to blast embers."
+      "categories": [
+        "nature",
+        "classic"
+      ],
+      "description": "The PSX DOOM fire routine, by hand — heat climbing and cooling into smoke. Drag to pour fire where you point; tap to blast embers."
     },
     {
       "slug": "matrix-rain",
@@ -88,6 +111,10 @@
       "tags": [
         "animated",
         "interactive",
+        "classic"
+      ],
+      "categories": [
+        "scifi",
         "classic"
       ],
       "description": "Glyphs falling in bright-headed streams. Move the pointer to part and slow the rain around it; tap for a shockwave that lights up everything it passes."
@@ -103,6 +130,10 @@
         "interactive",
         "neon"
       ],
+      "categories": [
+        "scifi",
+        "retro"
+      ],
       "description": "An endless neon shaft rushing toward you. Move to steer where it's heading; press and hold to punch into hyperspace."
     },
     {
@@ -115,6 +146,9 @@
         "animated",
         "interactive",
         "water"
+      ],
+      "categories": [
+        "nature"
       ],
       "description": "A sheet of water, simulated with a real wave equation. Drag to trail wakes across it; tap to drop a stone and watch the rings spread and bounce."
     },
@@ -129,6 +163,9 @@
         "interactive",
         "space"
       ],
+      "categories": [
+        "space"
+      ],
       "description": "A spiral of stars wheeling around a bright core. Move the pointer to drop a gravity well and bend their orbits; tap for a supernova."
     },
     {
@@ -141,7 +178,10 @@
         "interactive",
         "retro"
       ],
-      "description": "Fat blobs of wax drifting and merging in a warm lamp \u2014 real metaballs. Move the pointer to push the wax; tap to pinch off a new blob."
+      "categories": [
+        "retro"
+      ],
+      "description": "Fat blobs of wax drifting and merging in a warm lamp — real metaballs. Move the pointer to push the wax; tap to pinch off a new blob."
     },
     {
       "slug": "game-of-life",
@@ -153,6 +193,10 @@
         "animated",
         "interactive",
         "classic"
+      ],
+      "categories": [
+        "classic",
+        "abstract"
       ],
       "description": "Conway's Game of Life, running live and reseeding itself when it stalls. Drag to paint cells; tap to drop a glider. Cells are tinted by how long they survive."
     },
@@ -168,7 +212,11 @@
         "space",
         "3d"
       ],
-      "description": "A Schwarzschild black hole with real gravitational lensing \u2014 light traced as geodesics, so the far side of the accretion disk bends up and over the shadow, a photon ring circles the horizon, and stars smear into an Einstein ring. Drag to orbit it; tap to feed it a flare."
+      "categories": [
+        "space",
+        "3d"
+      ],
+      "description": "A Schwarzschild black hole with real gravitational lensing — light traced as geodesics, so the far side of the accretion disk bends up and over the shadow, a photon ring circles the horizon, and stars smear into an Einstein ring. Drag to orbit it; tap to feed it a flare."
     },
     {
       "slug": "solar-system",
@@ -179,6 +227,10 @@
       "tags": [
         "animated",
         "interactive",
+        "space",
+        "3d"
+      ],
+      "categories": [
         "space",
         "3d"
       ],
@@ -193,6 +245,9 @@
         "animated",
         "interactive"
       ],
+      "categories": [
+        "holiday"
+      ],
       "description": "Rockets climb and burst into showers of colored sparks that arc and fade under gravity. Tap anywhere to launch one; it keeps firing on its own."
     },
     {
@@ -206,6 +261,10 @@
         "interactive",
         "space"
       ],
+      "categories": [
+        "space",
+        "scifi"
+      ],
       "description": "Flying through a starfield at relativistic speed. Move to steer; press and hold to jump to light speed and streak the stars."
     },
     {
@@ -218,7 +277,11 @@
         "animated",
         "interactive"
       ],
-      "description": "A swarm that steers itself by three rules \u2014 separate, align, cohere. Move the pointer and the flock chases it; hold to scatter them."
+      "categories": [
+        "nature",
+        "abstract"
+      ],
+      "description": "A swarm that steers itself by three rules — separate, align, cohere. Move the pointer and the flock chases it; hold to scatter them."
     },
     {
       "slug": "wireframe",
@@ -230,7 +293,10 @@
         "interactive",
         "3d"
       ],
-      "description": "Rotating Platonic solids drawn as glowing edges, shaded by depth. Drag to rotate with momentum; tap to morph cube \u2192 octahedron \u2192 icosahedron."
+      "categories": [
+        "3d"
+      ],
+      "description": "Rotating Platonic solids drawn as glowing edges, shaded by depth. Drag to rotate with momentum; tap to morph cube → octahedron → icosahedron."
     },
     {
       "slug": "dna",
@@ -242,7 +308,11 @@
         "interactive",
         "3d"
       ],
-      "description": "A double helix turning in space, its base pairs color-coded A\u00b7T and G\u00b7C. Drag to spin and tip it; tap to resequence."
+      "categories": [
+        "3d",
+        "nature"
+      ],
+      "description": "A double helix turning in space, its base pairs color-coded A·T and G·C. Drag to spin and tip it; tap to resequence."
     },
     {
       "slug": "plasma",
@@ -254,6 +324,11 @@
         "animated",
         "interactive",
         "retro"
+      ],
+      "categories": [
+        "retro",
+        "abstract",
+        "classic"
       ],
       "description": "The demoscene classic: interfering sine fields in a cycling palette. Move the pointer to push a ripple through it; hold to churn the colors faster."
     },
@@ -268,6 +343,10 @@
         "interactive",
         "fractal"
       ],
+      "categories": [
+        "abstract",
+        "classic"
+      ],
       "description": "An endless colored dive into the fractal. It zooms on its own; drag to steer, hold to dive faster, tap to pull back out."
     },
     {
@@ -279,6 +358,9 @@
       "tags": [
         "animated",
         "interactive"
+      ],
+      "categories": [
+        "nature"
       ],
       "description": "A dark sky of churning cloud and rain, split by forked lightning. Tap anywhere to call down a bolt; storms strike on their own too."
     },
@@ -292,7 +374,122 @@
         "animated",
         "interactive"
       ],
-      "description": "Curtains of northern lights rippling over a dark ridge and a field of stars \u2014 green fading to a magenta crown. Move across the sky to stir them."
+      "categories": [
+        "nature",
+        "space"
+      ],
+      "description": "Curtains of northern lights rippling over a dark ridge and a field of stars — green fading to a magenta crown. Move across the sky to stir them."
+    },
+    {
+      "slug": "ocean",
+      "title": "Ocean",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "water",
+        "nature"
+      ],
+      "categories": [
+        "nature"
+      ],
+      "description": "Rolling swells run to the horizon under a low sun, foam breaking on the crests and the light scattering in a glittering path across the water. Drag to push a swell through it; tap to drop a splash."
+    },
+    {
+      "slug": "snowfall",
+      "title": "Snowfall",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "snow",
+        "winter"
+      ],
+      "categories": [
+        "nature"
+      ],
+      "description": "Snow drifting down through three layers of depth on a shifting night wind, settling into soft drifts along the ground. Move the pointer to send a gust through the storm; tap to shake more loose."
+    },
+    {
+      "slug": "campfire",
+      "title": "Campfire",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "fire"
+      ],
+      "categories": [
+        "nature"
+      ],
+      "description": "Logs, a climbing flame that leans and flickers, sparks spiralling up and a warm glow on the dark ground. Move to fan the fire toward you; tap to stoke it."
+    },
+    {
+      "slug": "fireflies",
+      "title": "Fireflies",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "night"
+      ],
+      "categories": [
+        "nature"
+      ],
+      "description": "A meadow at dusk, fireflies wandering and blinking over the grass under a scatter of stars. Move the pointer and they drift toward your light; tap to make them all flash at once."
+    },
+    {
+      "slug": "koi",
+      "title": "Koi Pond",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "water"
+      ],
+      "categories": [
+        "nature"
+      ],
+      "description": "Koi gliding beneath a green pond, lily pads floating above and light rippling on the surface. Drag to trail ripples across the water; tap to drop food and watch them swarm."
+    },
+    {
+      "slug": "jellyfish",
+      "title": "Jellyfish",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "ocean"
+      ],
+      "categories": [
+        "nature"
+      ],
+      "description": "Bioluminescent jellyfish pulsing up through the deep, long tentacles trailing behind and plankton drifting in the dark. Move to push them away; tap to send a pulse of light through the bloom."
+    },
+    {
+      "slug": "meadow",
+      "title": "Meadow",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "flowers"
+      ],
+      "categories": [
+        "nature"
+      ],
+      "description": "A sunlit field of swaying grass and wildflowers under drifting clouds, butterflies flitting above the blades. Move to part the grass and lead the butterflies; tap for a puff of pollen."
     }
   ]
 }

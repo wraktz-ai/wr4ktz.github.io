@@ -95,8 +95,11 @@
   })();
 
   /* ---------- gallery ---------- */
-  const grid = $('#grid'), empty = $('#empty');
+  const grid = $('#grid'), empty = $('#empty'), catsEl = $('#cats');
   let pieces = [];
+  const CATS = [['nature', 'Nature'], ['space', 'Space'], ['3d', '3D'], ['scifi', 'Sci-Fi'], ['abstract', 'Abstract'], ['retro', 'Retro'], ['classic', 'Classics'], ['holiday', 'Holiday']];
+  const CAT_LABEL = Object.fromEntries(CATS);
+  let activeCat = new URLSearchParams(location.search).get('c') || 'all';
 
   async function load() {
     try {
@@ -119,6 +122,7 @@
     countUp($('#stat-chars'), pieces.reduce((n, p) => n + p.art.replace(/\s/g, '').length, 0));
     const newest = [...pieces].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.order - a.order)[0];
     $('#stat-latest').textContent = newest ? newest.title : '—';
+    renderCats();
     render();
     openFromHash();
   }
@@ -126,10 +130,29 @@
   function sorted() {
     const q = $('#search').value.trim().toLowerCase();
     const by = $('#sort').value;
-    let l = pieces.filter((p) => !q || [p.title, p.description, ...(p.tags || [])].join(' ').toLowerCase().includes(q));
+    let l = pieces.filter((p) => activeCat === 'all' || (p.categories || []).includes(activeCat));
+    if (q) l = l.filter((p) => [p.title, p.description, ...(p.tags || []), ...(p.categories || []).map((c) => CAT_LABEL[c] || c)].join(' ').toLowerCase().includes(q));
     const newer = (a, b) => (b.date || '').localeCompare(a.date || '') || b.order - a.order;
     l.sort(by === 'az' ? (a, b) => a.title.localeCompare(b.title) : by === 'old' ? (a, b) => -newer(a, b) : newer);
     return l;
+  }
+
+  function renderCats() {
+    const counts = {};
+    for (const p of pieces) for (const c of (p.categories || [])) counts[c] = (counts[c] || 0) + 1;
+    if (activeCat !== 'all' && !counts[activeCat]) activeCat = 'all';
+    const chip = (slug, label, n) => `<button class="chip" type="button" data-cat="${esc(slug)}" aria-pressed="${activeCat === slug}">${esc(label)}<span class="n">${n}</span></button>`;
+    catsEl.innerHTML = chip('all', 'All', pieces.length) + CATS.filter(([s]) => counts[s]).map(([s, l]) => chip(s, l, counts[s])).join('');
+    catsEl.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => setCat(b.dataset.cat)));
+  }
+  function setCat(slug) {
+    if (slug === activeCat) return;
+    activeCat = slug;
+    catsEl.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === slug));
+    const u = new URL(location.href);
+    slug === 'all' ? u.searchParams.delete('c') : u.searchParams.set('c', slug);
+    history.replaceState(null, '', u);
+    render();
   }
 
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {

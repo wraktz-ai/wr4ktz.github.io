@@ -16,7 +16,13 @@
   /* ---------- glyphs ---------- */
   const GLYPHS = [' '];
   for (let c = 33; c < 127; c++) GLYPHS.push(String.fromCharCode(c));
-  GLYPHS.push('·', '░', '▒', '▓', '█', '●', '★', '♥', '•', '—', '▀', '▄');
+  GLYPHS.push('\u00B7', '\u2591', '\u2592', '\u2593', '\u2588', '\u25CF', '\u2605', '\u2665', '\u2022', '\u2014', '\u2580', '\u2584');
+  // half-width katakana (digital rain), box drawing (UIs), and a handful of symbols.
+  // Appended only — existing indices never move. Max 255 glyphs (indices are bytes).
+  const KANA = Array.from({ length: 0xFF9D - 0xFF66 + 1 }, (_, i) => String.fromCharCode(0xFF66 + i)).join('');
+  GLYPHS.push(...KANA);
+  GLYPHS.push(...'\u2500\u2502\u250C\u2510\u2514\u2518\u251C\u2524\u252C\u2534\u253C\u2550\u2551\u2554\u2557\u255A\u255D\u258C\u2590');
+  GLYPHS.push(...'\u00B0\u00D7\u00F7\u00B1\u2248\u221E\u25CB\u25C6\u25C7\u25A0\u25A1\u25B2\u25BC\u25C4\u25BA\u2666\u2663\u2660\u263C\u2726\u2727\u2217\u00A4\u00A7\u00B6\u00B5\u03A9\u0394\u03C0\u03A3\u03BB\u03C6\u03B8');
   const GI = new Map(GLYPHS.map((c, i) => [c, i]));
   const gi = (c) => GI.get(c) ?? 31; // '?'
   const RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
@@ -90,8 +96,12 @@
     GLYPHS.forEach((g, i) => {
       if (i === 0) return;
       const sx = (i % cols) * sw, sy = ((i / cols) | 0) * sh;
-      if (g === '█') { x.fillRect(sx + pad, sy + pad, cw, gh); return; }
-      x.fillText(g, sx + pad + cw / 2, sy + pad + gh / 2 + F * 0.04);
+      if (g === '\u2588') { x.fillRect(sx + pad, sy + pad, cw, gh); return; }
+      const px = sx + pad + cw / 2, py = sy + pad + gh / 2 + F * 0.04;
+      const w = x.measureText(g).width;
+      if (w > cw * 1.02) {                       // fallback-font glyph wider than a cell: squeeze it to fit
+        x.save(); x.translate(px, py); x.scale(cw / w, 1); x.fillText(g, 0, 0); x.restore();
+      } else x.fillText(g, px, py);
     });
     const a = { canvas: c, cols, rows, pad: [pad / sw, pad / sh], inner: [cw / sw, gh / sh], aspect: cw / gh, weight };
     atlases.set(weight, a);
@@ -436,7 +446,7 @@
   };
 
   root.ASCII = {
-    register, load, defs, Grid, Player, snapshot, newInput, GLYPHS, gi, idx, ramp, RAMP,
+    register, load, defs, Grid, Player, snapshot, newInput, GLYPHS, KANA, gi, idx, ramp, RAMP,
     util: { rng, hash, hash2, h01, clamp, mix, smooth, ease, easeInOut, noise, fbm, b64 },
   };
   if (typeof module !== 'undefined') module.exports = root.ASCII;
