@@ -265,7 +265,7 @@
       levels.forEach(([a], i) => tex(1 + i, a.t, C.u['uB' + i]));
       const w = bl.weights || [0.9, 0.8, 0.7, 0.6];
       gl.uniform4f(C.u.uW, w[0], w[1], w[2], w[3]);
-      gl.uniform1f(C.u.uStr, bl.strength ?? 1.0);
+      gl.uniform1f(C.u.uStr, (bl.strength ?? 1.0) * 0.82);  // softer glow
       gl.uniform1f(C.u.uExp, bl.exposure ?? 1.0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -368,7 +368,7 @@
       this.draw();
     }
     get t() {
-      const t = reduced ? (this.def.still ?? 0) : (performance.now() - this.t0) / 1000;
+      const t = reduced ? (this.def.still ?? 0) : (performance.now() - this.t0) / 1000 * 0.72;  // calmer pace
       return this.def.loop ? t % this.def.loop : t;
     }
     restart() { this.t0 = performance.now(); this.state = {}; this.draw(); }
@@ -386,7 +386,7 @@
     draw() {
       if (!this.sized) return;
       const now = performance.now(), I = this.input;
-      I.dt = this.lastDraw ? Math.min(0.1, Math.max(0.001, (now - this.lastDraw) / 1000)) : 1 / 30;
+      I.dt = (this.lastDraw ? Math.min(0.1, Math.max(0.001, (now - this.lastDraw) / 1000)) : 1 / 30) * 0.72;  // calmer pace
       this.lastDraw = now;
       I.idle = (now - I.lastMove) / 1000;
       this.grid.clear();
