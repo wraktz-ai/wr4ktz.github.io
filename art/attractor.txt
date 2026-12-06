@@ -1,0 +1,65 @@
+           c  z
+     v  c        z
+   v                 X
+                        X
+ u                         X
+                               Y
+
+                                  Y
+                    b b              Y
+                d b     b k
+              dd            k k         Y
+             d         BB B     k
+            p      %B BWWW W@@ @  h        U
+                  %  MM       && @  h        U
+            p     %MM            &@&@ h
+            p    % M      qqqpppp   & $ h       U
+                 %#     qq       p pp &$ $h
+            p    8#    wq            pp  &$ h     U
+                 8#    w     mmmmwwww  pd & $h      U
+            p    8 #   w    mm       www  dd $ h                   $ $$ $$
+x            q    8#   ww   m           www d 8$ h    U       $$$ $        $ $
+                        w   mm             w dd8$$h     U $$ $                @
+              q    8#    w   Z              wwwdd $ h   $$                      @
+  x                 8#   w   ZZ               ww dd$$hh$  U                       @
+                q    8#   w   ZZ        $$$$$   wwdd8$$h   U                        @
+                       #   w   ZZ           $$$$$wwwdd$8h    U      00000Q QQ
+     x           q    8 #   w    ZZ                wwdd$$h    U  OO0         QL      B
+                   q    8    ww    Z                wwdd8$hh  ZOO               LL
+                         8#    w   ZZZ                wdd $ hZ  U                 L    B
+                     q     #     w    mm               wwpm$$hh  U     oooWoaa     L
+        x              q     #    ww    mmm               pp$$hh  U ***&WW WWWMa     C  B
+                             8 #     ww    mmmm            p &$ h #UU&    @BB  MMh
+           x              q    8#8#    w w     mmmmw       pp &$hh#8 U@@@@LLCCBB M#   C   B
+                            q      8#     ww w      wwwwwqqq   &@hh  $UQLL    CCC% #   C
+                              q     8 # #     qqqq              W@hh $UU aahhhhkkJJ%#h     %
+              x                  q    8 8# #       qqqqqqq        @ h 0 Ua  JJJ kkkJ%#  C
+                                   p      8 8## M         ppppppdd  kk0 UUCCJbbbUUkkJ8#
+                  x                  p        %% M MMM M         dddbk$ o Ukk YYbdd bJ8#  C  %
+                                        p p        %%% %MMMMWWWW      $$o CUUUY YXXdYbJ8#  C
+                      x                     p p           %BBBBBWWWWW& $$*LhU XXzzXXdYbJ #
+                                                p p p p            BB&&&$$$LUUXcv zcXdbbU#  C %
+                          x                            d dd ddd dddd   @&&$$$YYcvv ccXdbU8k
+                                                                    ddbbbb&Z$$YYzv  ccXdbU#  C
+                              x                                           b@Z$$YYz   ccdY U#   %
+                                 n                                           8$$YY    cXdbU8  C
+                                     n                                       u8Z$$Yz  ccXYbUk   %
+                                         n  n                             uuuu  Z$$Yz  cXdbJ# C
+                                               n  n  n            u uu uuu       Z$$YzzcXdYJ8#
+                                                        n u  u u u                Z$$JYzXdYbJ# C %
+                                                                                    $$JbXdUbJ8#
+                                                                                     $#aJbUkJ%# C
+                                                                                      $#hUUk J# C B
+                                                                                       $*Lhh J#h
+                                                                                        $$@LCC M C B
+                                                                                         $$&BB M C
+                                                                                          $Z* MM L  B
+                                                                                           $$ooa
+                                                                                            $O    L B
+                                                                                             $O   L
+                                                                                              $$0QQ  @
+                                                                                               $00   @
+                                                                                                $$
+                                                                                                 $   @
+                                                                                                  $$ $$
+                                                                                                   $$$

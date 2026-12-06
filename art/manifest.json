@@ -820,6 +820,133 @@
         "3d"
       ],
       "description": "A faceted brilliant-cut gemstone turning under a light, its facets flashing into sparkles. Drag to rotate it; tap to change the stone."
+    },
+    {
+      "slug": "julia",
+      "title": "Julia Set",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "abstract"
+      ],
+      "categories": [
+        "abstract"
+      ],
+      "description": "An animated Julia-set fractal whose parameter drifts through lacy dendrites and spirals, forever blooming and dissolving in colour. Move the pointer to steer it; tap to change the palette."
+    },
+    {
+      "slug": "kaleidoscope",
+      "title": "Kaleidoscope",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "abstract"
+      ],
+      "categories": [
+        "abstract"
+      ],
+      "description": "A slowly turning pattern folded through mirror symmetry into a flower of coloured glass shards. Move to spin and zoom it; tap to change how many mirrors."
+    },
+    {
+      "slug": "moire",
+      "title": "Moiré",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "abstract"
+      ],
+      "categories": [
+        "abstract"
+      ],
+      "description": "Two fine patterns slide across each other and interfere, throwing up the rippling ghost-bands you see through layered mesh. Move to push one pattern around; tap to change them."
+    },
+    {
+      "slug": "voronoi",
+      "title": "Voronoi",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "abstract"
+      ],
+      "categories": [
+        "abstract"
+      ],
+      "description": "Drifting seed points carve the plane into cells like cooling cracks or stained glass, each border lit where two cells meet. Drag to pull a seed around; tap to scatter them."
+    },
+    {
+      "slug": "coral",
+      "title": "Coral",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "abstract"
+      ],
+      "categories": [
+        "abstract",
+        "nature"
+      ],
+      "description": "A Gray–Scott reaction–diffusion: two chemicals feed and starve each other until they grow coral, maze and cell-division patterns on their own. Drag to paint in more; tap to switch the recipe."
+    },
+    {
+      "slug": "flow",
+      "title": "Flow Field",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "abstract"
+      ],
+      "categories": [
+        "abstract"
+      ],
+      "description": "Hundreds of particles swept along an invisible field of noise, laying down glowing streamlines that curl and braid. Move to stir in a vortex; tap to redraw the field."
+    },
+    {
+      "slug": "attractor",
+      "title": "Strange Attractor",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "abstract"
+      ],
+      "categories": [
+        "abstract",
+        "3d"
+      ],
+      "description": "A point chases the equations of a strange attractor, never repeating, tracing the ghostly shells of Lorenz, Thomas, Halvorsen and Aizawa. Drag to rotate; tap to switch systems."
+    },
+    {
+      "slug": "spirograph",
+      "title": "Spirograph",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "abstract"
+      ],
+      "categories": [
+        "abstract"
+      ],
+      "description": "The looping roulette curves a pen traces through a gear rolling inside a ring, drawn in a glowing rainbow and morphing from one ratio to the next. Move to change the pen's reach; tap for a new ratio."
     }
   ]
 }
