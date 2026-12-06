@@ -181,7 +181,7 @@
     const frame = e.target;
     if (e.isIntersecting) {
       if (!frame._player) {
-        const pl = new ASCII.Player($('canvas', frame), frame._piece.def, { fps: touch ? 20 : 24, maxPixels: 9e5, interact: 'hover' });
+        const pl = new ASCII.Player($('canvas', frame), frame._piece.def, { fps: 60, maxPixels: touch ? 3e6 : 5e6, interact: 'hover' });
         frame._player = frame.closest('.card')._player = pl; players.add(pl);
         fit(frame);
       }
@@ -272,7 +272,7 @@
     $('#v-hint').hidden = !p.def?.hint; $('#v-hint').textContent = p.def?.hint || '';
     players.forEach((pl) => pl.stop());
     $('.v-stage').classList.toggle('anim', !!p.def);
-    if (p.def) { vPlayer = new ASCII.Player(vCanvas, p.def, { fps: 30, interact: 'full' }); vArt.textContent = ''; }
+    if (p.def) { vPlayer = new ASCII.Player(vCanvas, p.def, { fps: 60, maxPixels: 8.3e6, interact: 'full' }); vArt.textContent = ''; }
     else vArt.textContent = p.art;
     setDownload();
     if (!dlg.open) dlg.showModal();

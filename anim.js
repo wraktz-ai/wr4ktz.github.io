@@ -312,7 +312,7 @@
   const newInput = () => ({ x: -1, y: -1, nx: 0.5, ny: 0.5, over: false, down: false, dx: 0, dy: 0, taps: [], idle: 1e9, dt: 1 / 30, lastMove: -1e12 });
 
   class Player {
-    constructor(canvas, def, { fps = 30, maxPixels = 2.4e6, interact = 'full' } = {}) {
+    constructor(canvas, def, { fps = 60, maxPixels = 8.3e6, interact = 'full' } = {}) {
       this.c = canvas; this.def = def; this.fps = fps; this.maxPixels = maxPixels;
       this.grid = new Grid(def.cols, def.rows);
       this.r = GLRenderer.create(canvas, def) || new C2DRenderer(canvas, def);
@@ -356,8 +356,11 @@
       const cellW = Math.max(0.5, Math.min(maxW / cols, (maxH * a) / (rows * lh)));
       const w = cols * cellW, h = (rows * lh * cellW) / a;
       this.c.style.width = `${w}px`; this.c.style.height = `${h}px`;
-      let dpr = Math.min(2, devicePixelRatio || 1);
-      if (w * h * dpr * dpr > this.maxPixels) dpr = Math.sqrt(this.maxPixels / (w * h));
+      // render toward a 4K-class backing store: fill the pixel budget (up to 4x), never below the display
+      const budget = Math.sqrt(this.maxPixels / (w * h));
+      let dpr = Math.min(4, budget);
+      dpr = Math.max(dpr, Math.min(4, devicePixelRatio || 1));
+      dpr = Math.min(dpr, budget, 4);
       const W = Math.max(1, Math.round(w * dpr)), H = Math.max(1, Math.round(h * dpr));
       if (W !== this.c.width || H !== this.c.height || !this.sized) {
         this.c.width = W; this.c.height = H; this.r.resize(W, H); this.sized = true;
