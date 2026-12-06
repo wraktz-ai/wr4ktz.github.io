@@ -601,6 +601,115 @@
         "space"
       ],
       "description": "A turning night sky with the great star patterns drawn in light — Orion, the Big Dipper, Cassiopeia, Cygnus and Lyra. Drag to wheel the sky; tap to light up the next constellation by name."
+    },
+    {
+      "slug": "synthwave",
+      "title": "Synthwave",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "neon"
+      ],
+      "categories": [
+        "scifi",
+        "retro"
+      ],
+      "description": "A banded retro sun sinking to a neon grid that races toward you over a dark horizon, all scanlines and magenta-cyan glow. Move the pointer to steer the grid; tap to send a pulse down it."
+    },
+    {
+      "slug": "terminal",
+      "title": "Terminal",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "code"
+      ],
+      "categories": [
+        "scifi"
+      ],
+      "description": "A console alive with scrolling logs, hex dumps, filling progress bars and a blinking cursor typing the next command. Tap to run a command and watch it break through."
+    },
+    {
+      "slug": "radar",
+      "title": "Radar",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive"
+      ],
+      "categories": [
+        "scifi"
+      ],
+      "description": "A phosphor radar scope — range rings, bearing ticks and a sweep that lights up contacts as it passes and lets them fade. Tap the scope to drop a new contact."
+    },
+    {
+      "slug": "neon-city",
+      "title": "Neon City",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "city"
+      ],
+      "categories": [
+        "scifi"
+      ],
+      "description": "A rain-slick skyline at night: towers of lit windows, neon signs, drones streaking between buildings and the scene shivering in the reflection below. Move to pan the skyline; tap for a lightning flash."
+    },
+    {
+      "slug": "hologram",
+      "title": "Hologram",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "3d"
+      ],
+      "categories": [
+        "scifi",
+        "3d"
+      ],
+      "description": "A wireframe model turning in a projected cone of light, flickering with scanlines and the odd glitch, beamed up from an emitter base. Drag to rotate it; tap to switch the model."
+    },
+    {
+      "slug": "glitch",
+      "title": "Glitch",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive"
+      ],
+      "categories": [
+        "scifi",
+        "abstract"
+      ],
+      "description": "A corrupted signal: the WR4KTZ wordmark torn by datamosh, RGB-split fringes, displaced scanline blocks and bursts of static. Move the pointer to drive the corruption; tap to blow it out."
+    },
+    {
+      "slug": "circuit",
+      "title": "Circuit",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive"
+      ],
+      "categories": [
+        "scifi"
+      ],
+      "description": "A printed board of copper traces and solder pads with signal pulses racing along, lighting pads as they arrive and branching onward past a few chips. Tap near a pad to inject a pulse."
     }
   ]
 }
