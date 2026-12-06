@@ -62,36 +62,83 @@
     requestAnimationFrame(step);
   }
 
-  /* ---------- background: drifting glyph field ---------- */
-  (function rain() {
+  /* ---------- background: gentle falling snow ---------- */
+  (function snow() {
     const c = $('#rain'), ctx = c.getContext('2d');
-    let w, h, cols, drops, size = 16, last = 0;
+    let w, h, dpr = 1, flakes = [];
+    const mk = () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: (0.7 + Math.random() * 2) * dpr,
+      v: (8 + Math.random() * 20) * dpr,          // fall speed, px/sec
+      ph: Math.random() * 6.2832, amp: (5 + Math.random() * 13) * dpr,
+      a: 0.2 + Math.random() * 0.5,
+    });
     const resize = () => {
-      const dpr = Math.min(2, devicePixelRatio || 1);
+      dpr = Math.min(2, devicePixelRatio || 1);
       w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
-      size = 16 * dpr; cols = Math.ceil(w / size);
-      drops = Array.from({ length: cols }, () => ({ y: Math.random() * h, v: 0.3 + Math.random() * 0.9, a: Math.random() }));
-      ctx.font = `${size * 0.8}px ui-monospace, monospace`;
+      flakes = Array.from({ length: Math.round(innerWidth / 12) }, mk);
     };
     resize(); addEventListener('resize', resize);
+    let last = 0;
     const draw = (now) => {
-      if (now - last > 50) {
-        last = now;
-        ctx.fillStyle = 'rgba(7,8,11,0.18)'; ctx.fillRect(0, 0, w, h);
-        for (let i = 0; i < cols; i++) {
-          const d = drops[i];
-          if (d.a < 0.55) continue; // sparse columns
-          ctx.fillStyle = i % 3 ? 'rgba(129,140,248,0.22)' : 'rgba(94,234,212,0.22)';
-          ctx.fillText(rnd(), i * size, d.y);
-          d.y += size * d.v;
-          if (d.y > h + size) { d.y = -size; d.a = Math.random(); }
-        }
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.v * dt; f.ph += dt * 0.6;
+        if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(f.x + Math.sin(f.ph) * f.amp, f.y, f.r, 0, 6.2832);
+        ctx.fillStyle = `rgba(228,237,246,${f.a})`;
+        ctx.fill();
       }
       if (!document.hidden) requestAnimationFrame(draw);
     };
     if (reduced) return;
     requestAnimationFrame(draw);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(draw); });
+  })();
+
+  /* ---------- holiday decorations: live ASCII dressing the chrome ---------- */
+  (function decorations() {
+    if (!window.ASCII) return;
+    const touchDeco = matchMedia('(hover: none)').matches;
+    const DECO = [
+      ['deco-garland', 'garland',    1.4e6],
+      ['deco-baubles', 'baubles',    1.6e6],
+      ['deco-globe',   'snow-globe', 1.6e6],
+      ['deco-candles', 'candles',    1.6e6],
+    ];
+    // sizes come from the viewport, not the canvas (the Player rewrites the canvas box)
+    const box = (id) => {
+      const mob = matchMedia('(max-width:640px)').matches;
+      switch (id) {
+        case 'deco-garland': return [innerWidth, mob ? 48 : 62];
+        case 'deco-baubles': return mob ? [96, 168] : [150, 260];
+        case 'deco-globe':   return mob ? [92, 150] : [150, 236];
+        case 'deco-candles': return [Math.min(innerWidth * 0.88, 680), mob ? 108 : 140];
+        default:             return [150, 150];
+      }
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const pl = e.target._pl; if (!pl) return;
+      if (e.isIntersecting) { pl.visible = true; if (!document.hidden) pl.start(); }
+      else { pl.visible = false; pl.stop(); }
+    }), { rootMargin: '140px' });
+    DECO.forEach(([id, slug, max]) => {
+      const cv = document.getElementById(id); if (!cv) return;
+      ASCII.load(slug, `art/${encodeURIComponent(slug)}.js`).then((def) => {
+        const pl = new ASCII.Player(cv, def, { fps: 60, maxPixels: max * (touchDeco ? 0.6 : 1), interact: 'hover' });
+        cv._pl = pl; pl.resize(...box(id));
+        io.observe(cv);
+      }).catch((err) => console.error('deco', slug, err));
+    });
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => DECO.forEach(([id]) => {
+      const cv = document.getElementById(id); if (cv && cv._pl) cv._pl.resize(...box(id));
+    }), 180); });
+    document.addEventListener('visibilitychange', () => DECO.forEach(([id]) => {
+      const cv = document.getElementById(id), pl = cv && cv._pl; if (!pl) return;
+      document.hidden ? pl.stop() : (pl.visible && pl.start());
+    }));
   })();
 
   /* ---------- gallery ---------- */

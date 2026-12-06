@@ -1,6 +1,70 @@
 {
   "pieces": [
     {
+      "slug": "snow-globe",
+      "title": "Snow Globe",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "christmas",
+        "holiday"
+      ],
+      "categories": [
+        "holiday",
+        "nature"
+      ],
+      "description": "A little pine stands under a glass dome while snow settles around it. Tap to shake it up; move the pointer to stir the flurry."
+    },
+    {
+      "slug": "candles",
+      "title": "Candles",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "holiday"
+      ],
+      "categories": [
+        "holiday"
+      ],
+      "description": "A row of candles burning in the dark, flames guttering and leaning in the draught. Move the pointer to blow them sideways; tap to send a gust through."
+    },
+    {
+      "slug": "lights",
+      "title": "String Lights",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "holiday"
+      ],
+      "categories": [
+        "holiday"
+      ],
+      "description": "A strand of holiday bulbs drooping across the dark, blinking in chases, twinkles and waves. Move to swing the strand; tap to change the pattern."
+    },
+    {
+      "slug": "baubles",
+      "title": "Baubles",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "holiday"
+      ],
+      "categories": [
+        "holiday"
+      ],
+      "description": "Glossy ornaments hang from a sprig of pine, swinging gently and glinting. Move to sway them; tap to give them a push."
+    },
+    {
       "slug": "christmas-tree",
       "title": "3D Christmas Tree",
       "date": "2026-12-05",
