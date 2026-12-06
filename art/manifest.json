@@ -490,6 +490,117 @@
         "nature"
       ],
       "description": "A sunlit field of swaying grass and wildflowers under drifting clouds, butterflies flitting above the blades. Move to part the grass and lead the butterflies; tap for a puff of pollen."
+    },
+    {
+      "slug": "earth",
+      "title": "Earth",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "planet"
+      ],
+      "categories": [
+        "space",
+        "3d"
+      ],
+      "description": "The Earth turning in space — oceans and continents, polar ice, drifting cloud, a glowing atmosphere and city lights glittering across the night side. Drag to spin it; tap to clear or draw the clouds."
+    },
+    {
+      "slug": "moon",
+      "title": "Moon",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "planet"
+      ],
+      "categories": [
+        "space",
+        "3d"
+      ],
+      "description": "The cratered Moon in a field of stars, dark maria and bright crater rims catching a low sun along the terminator. Drag to turn it; tap to step it through its phases."
+    },
+    {
+      "slug": "saturn",
+      "title": "Saturn",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "planet"
+      ],
+      "categories": [
+        "space",
+        "3d"
+      ],
+      "description": "The ringed planet in banded gold, its rings tilted across it with the Cassini gap, the planet's shadow thrown over them and a couple of moons. Drag to tilt and spin it; tap to send a moon around."
+    },
+    {
+      "slug": "nebula",
+      "title": "Nebula",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "gas"
+      ],
+      "categories": [
+        "space"
+      ],
+      "description": "Great clouds of glowing gas and dust with young stars burning inside and dark lanes threading through, in five colourways. Move to stir the gas; tap to change the colourway."
+    },
+    {
+      "slug": "meteors",
+      "title": "Meteors",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "night"
+      ],
+      "categories": [
+        "space"
+      ],
+      "description": "A meteor shower raking across the sky over a dark mountain ridge, stars twinkling, the odd fireball flaring and breaking up. Tap to call down a meteor toward your pointer."
+    },
+    {
+      "slug": "rocket",
+      "title": "Rocket",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive"
+      ],
+      "categories": [
+        "space"
+      ],
+      "description": "A rocket climbing out of the blue into black space, flame and smoke roaring below, stars streaking past as it accelerates. Steer with the pointer; press and hold to fire the engines."
+    },
+    {
+      "slug": "constellations",
+      "title": "Constellations",
+      "date": "2026-12-06",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "stars"
+      ],
+      "categories": [
+        "space"
+      ],
+      "description": "A turning night sky with the great star patterns drawn in light — Orion, the Big Dipper, Cassiopeia, Cygnus and Lyra. Drag to wheel the sky; tap to light up the next constellation by name."
     }
   ]
 }
