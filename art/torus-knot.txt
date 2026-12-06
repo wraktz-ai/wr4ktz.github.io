@@ -1,0 +1,48 @@
+                                           JJJJJJJJJJJJJJJJJJJJ
+                                     JJJJJJ$$$$$$$$$$$$$$$$$$$$JJJJJJ      vvvv
+                                JJJJJ$$$$$$JJJJJJJJJJJJJJJJJJJJ$$$$$$JJJJvvMMMMvvvvvvvvv
+                             UUJ$$$$$JJJJJJ                    JJJJJJ$$$$JJUvvvMMMMM####vvvv
+                          UUU$$$$JJJJ                       cccWWWWccJJJJ$$$UUUvvvvvvvvv####vvv
+                       UUU$$$UUUJ                          cWWWcccc      JJU$$$UU       vvvv###vuu
+                      U$$$UUU                            cc&Wcc             UU$$$U          vvv###uu
+                    UU$$UU                              c&&cc                 UU$$UU           uuu##uu
+                   U$$UU                              zz&cc                     U$$$U             u#**u
+                  Y$$U                               z&&z                        UU$$U             uu**uu
+                 Y$YY                                z8z                           U$$Y              uu**u
+                Y@Y                                 z88z                            U$Y                u**u
+               Y@Y                                  z8z                             Y$Y                 u**u
+              XB@Y                                 z%%z                              Y@Y                 u**u
+              XBY                                  X%X                               Y@Y                  u**u
+              XBX                                  XBX                              Y@Y                    u*u
+              XBX                                 XBBX                             XXBX                    u**u
+              X%%X                                Y@Y                             X%BX                      u*u
+               X%z                              UU$@Y                           zX%%X                       u**u
+               z88z                            U$$$Y                         ccz88%X                         u*u
+                z88z                         UU$$UY                       vvc&&88zz                          u*u
+                 z88zc                     UU$$$U                        vMMWWczz                            u*u
+                  zz&&cc                  U$$$UU                         v#vcc                               u*u
+                    zc&&cccc            JJ$$UU                          u**u                                 u*u
+                      cc&WWWccc        J$$JU                            uou                                  u*u
+                        cccWWWWccccc JJ$JJ                              non                                 u**u
+                           ccccWWWWWJ$$Jcc                             naan                                 u#u
+                               cccJJ$JJWWWccccc                        nan                                 u##u
+                                 J$$JccccWWWWWWcccc                   naan                                 v#u
+                                J$$J     cccccc&&&&ccz                xhn                                 v#v
+                               J$JJ            cccc&&&zzz            xhhx                                v##v
+                              J$J                  ccz&&8zzz         xhx                                v#vv
+                             U$J                      zzz888zz      xhx                               vv##v
+                            U$U                          zz888zzz  xhx                              vvMMvv
+                           U$$U                            zzz888zzzx                             vvMMvv
+                           U$U                                zz8888zzz                        cvvMMvv
+                          U$U                                  xzzz8888zzzz                ccccWMMvv
+                          U$U                                 xhhx zzz88888zzzzzzccccccccccWWWWcvv
+                          Y$Y                               xxhhx     zzzzz88&&&&&&&&&&&WWWcccc
+                          Y$Y                             xxhhxx           zzzzzzcccccccccc
+                          Y@Y                            nhhxx
+                          Y@Y                         nnnahx
+                          XBBX                      nnaaanx
+                           X%%Xz                 nnnaaann
+                            X%88zcc        uuuuuuooonnn
+                             zz8&&Wccvvvvvu*****ounn
+                               zzccWWMMM####uuuuu
+                                   ccvvvvvuu
