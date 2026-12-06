@@ -710,6 +710,116 @@
         "scifi"
       ],
       "description": "A printed board of copper traces and solder pads with signal pulses racing along, lighting pads as they arrive and branching onward past a few chips. Tap near a pad to inject a pulse."
+    },
+    {
+      "slug": "torus-knot",
+      "title": "Torus Knot",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "3d"
+      ],
+      "categories": [
+        "3d",
+        "abstract"
+      ],
+      "description": "A glowing wire torus-knot winding endlessly through itself in space, its strands shaded by depth. Drag to rotate it; tap to tie a different knot."
+    },
+    {
+      "slug": "puzzle-cube",
+      "title": "Puzzle Cube",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "3d"
+      ],
+      "categories": [
+        "3d"
+      ],
+      "description": "A three-by-three colour cube turning under a light, its stickers catching the shading. Drag to rotate it; tap to scramble the colours."
+    },
+    {
+      "slug": "text3d",
+      "title": "3D Wordmark",
+      "date": "2026-12-06",
+      "wide": true,
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "3d"
+      ],
+      "categories": [
+        "3d",
+        "abstract"
+      ],
+      "description": "The WR4KTZ wordmark extruded into solid glowing blocks, tumbling slowly in space with a bright leading face. Drag to rotate it; tap to fling its spin."
+    },
+    {
+      "slug": "heart",
+      "title": "Heart",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "3d"
+      ],
+      "categories": [
+        "3d"
+      ],
+      "description": "A glossy three-dimensional heart beating in the dark, lit from above and shaded over its curves. Drag to rotate it; tap to make it thump."
+    },
+    {
+      "slug": "morph",
+      "title": "Morph",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "3d"
+      ],
+      "categories": [
+        "3d",
+        "abstract"
+      ],
+      "description": "A cloud of a thousand points flowing between a sphere, a cube, a torus and a star as it turns. Drag to rotate it; tap to morph to the next shape."
+    },
+    {
+      "slug": "mobius",
+      "title": "Möbius",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "3d"
+      ],
+      "categories": [
+        "3d",
+        "abstract"
+      ],
+      "description": "A Möbius strip turning in space, shaded across its single twisting surface, a bright spark running endlessly along its one edge. Drag to rotate it; tap to send a spark."
+    },
+    {
+      "slug": "gem",
+      "title": "Gem",
+      "date": "2026-12-06",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "3d"
+      ],
+      "categories": [
+        "3d"
+      ],
+      "description": "A faceted brilliant-cut gemstone turning under a light, its facets flashing into sparkles. Drag to rotate it; tap to change the stone."
     }
   ]
 }
