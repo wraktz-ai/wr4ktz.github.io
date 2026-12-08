@@ -279,3 +279,17 @@ body.egg-active .egg-slot{visibility:hidden}
   border-radius:999px;padding:13px 22px;box-shadow:0 0 28px #ff1f1f44}
 .egg-reset.show{opacity:1;transform:translate(-50%,0)}
 .egg-reset:hover{background:#2a080b;border-color:#ff6b6b}
+
+/* ---------- viewer download menu ---------- */
+.dl-wrap{position:relative;display:inline-flex}
+.dl-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;min-width:210px;display:flex;flex-direction:column;gap:2px;padding:6px;
+  border:1px solid var(--line2);border-radius:12px;background:#0d0f14f5;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 50px -10px #000}
+.dl-menu button{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:10px 12px;border:0;border-radius:8px;
+  background:none;color:var(--fg);font:500 14px/1.2 var(--ui);font-style:italic;text-align:left;cursor:pointer}
+.dl-menu button:hover,.dl-menu button:focus-visible{background:#ffffff12;outline:none}
+.dl-menu small{font:12px/1 var(--mono);font-style:normal;color:var(--muted)}
+.btn.rec{border-color:#ff3b3b99;color:#ffd0d0;background:#1a0507;font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  .v-actions .dl-wrap{display:grid}
+  .dl-menu{left:auto;right:0}
+}
