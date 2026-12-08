@@ -269,6 +269,7 @@
   }
 
   function render() {
+    document.body.dataset.cat = activeCat;   // lets CSS show category-only extras (the 3D easter egg)
     io.disconnect(); ro.disconnect(); animIO.disconnect();
     players.forEach((pl) => pl.dispose()); players.clear();
     empty.hidden = pieces.length > 0;
