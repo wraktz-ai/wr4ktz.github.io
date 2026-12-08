@@ -119,25 +119,44 @@
         default:             return [150, 150];
       }
     };
+    const META = Object.fromEntries(DECO.map(([id, slug, max]) => [id, [slug, max]]));
     const io = new IntersectionObserver((es) => es.forEach((e) => {
-      const pl = e.target._pl; if (!pl) return;
-      if (e.isIntersecting) { pl.visible = true; if (!document.hidden) pl.start(); }
-      else { pl.visible = false; pl.stop(); }
+      const cv = e.target;
+      if (e.isIntersecting) { cv._want = true; cv._pl ? (!document.hidden && cv._pl.start()) : mount(cv); }
+      else { cv._want = false; drop(cv); }
     }), { rootMargin: '140px' });
-    DECO.forEach(([id, slug, max]) => {
-      const cv = document.getElementById(id); if (!cv) return;
+    function bind(cv) {
+      const [slug, max] = META[cv.id]; cv._slug = slug; cv._max = max; cv._want = false; cv._dropped = false;
+      cv.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); drop(cv); });
+    }
+    function mount(cv) {
+      if (cv._pl || !cv._want || !cv.isConnected) return;
+      const slug = cv._slug, max = cv._max;
       ASCII.load(slug, `art/${encodeURIComponent(slug)}.js`).then((def) => {
+        if (cv._pl || !cv._want || !cv.isConnected) return;     // state changed while loading
         const pl = new ASCII.Player(cv, def, { fps: 60, maxPixels: max * (touchDeco ? 0.6 : 1), interact: 'hover' });
-        cv._pl = pl; pl.resize(...box(id));
-        io.observe(cv);
+        cv._pl = pl; pl.resize(...box(cv.id));
+        if (!document.hidden) pl.start();
       }).catch((err) => console.error('deco', slug, err));
-    });
+    }
+    // Only on-screen decorations hold a WebGL context, so a tall gallery can't starve the
+    // card contexts (the browser caps them ~16 and drops the oldest). On drop we swap in a
+    // fresh canvas: a canvas that has lost a WebGL context can't be reused (nor fall back to 2D).
+    function drop(cv) {
+      if (cv._dropped) return; cv._dropped = true;
+      if (cv._pl) { cv._pl.dispose(); cv._pl = null; }
+      if (!cv.isConnected) return;
+      const n = document.createElement('canvas');
+      n.id = cv.id; n.className = cv.className; n.setAttribute('aria-hidden', 'true');
+      bind(n); cv.replaceWith(n); io.unobserve(cv); io.observe(n);
+    }
+    DECO.forEach(([id]) => { const cv = document.getElementById(id); if (!cv) return; bind(cv); io.observe(cv); });
     let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => DECO.forEach(([id]) => {
       const cv = document.getElementById(id); if (cv && cv._pl) cv._pl.resize(...box(id));
     }), 180); });
     document.addEventListener('visibilitychange', () => DECO.forEach(([id]) => {
       const cv = document.getElementById(id), pl = cv && cv._pl; if (!pl) return;
-      document.hidden ? pl.stop() : (pl.visible && pl.start());
+      document.hidden ? pl.stop() : (cv._want && pl.start());
     }));
   })();
 
