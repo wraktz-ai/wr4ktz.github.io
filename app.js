@@ -306,7 +306,7 @@
   /* ---------- viewer ---------- */
   const dlg = $('#viewer'), vArt = $('#v-art'), scan = $('.scan');
   let vCanvas = $('#v-canvas');
-  let current = null, dlUrl = null, vPlayer = null;
+  let current = null, vPlayer = null;
   const currentText = () => vPlayer ? vPlayer.grid.text() : current.art;
 
   function play() {
@@ -348,14 +348,138 @@
     play();
     history.replaceState(null, '', `#art/${p.slug}`);
   }
-  function setDownload() {
-    if (dlUrl) URL.revokeObjectURL(dlUrl);
-    dlUrl = URL.createObjectURL(new Blob([currentText() + '\n'], { type: 'text/plain' }));
-    Object.assign($('#v-download'), { href: dlUrl, download: `${current.slug}.txt` });
+  /* ---------- downloads: animated .html, recorded video, or a text frame ---------- */
+  const dlBtn = $('#v-download'), dlMenu = $('#dl-menu');
+  const VIDEO_TYPE = window.MediaRecorder ? ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+    .find((t) => { try { return MediaRecorder.isTypeSupported(t); } catch { return false; } }) : null;
+  const VIDEO_EXT = VIDEO_TYPE?.startsWith('video/mp4') ? 'mp4' : 'webm';
+  $('#dl-vext').textContent = `.${VIDEO_EXT}`;
+  if (!VIDEO_TYPE || !HTMLCanvasElement.prototype.captureStream) $('[data-fmt="video"]', dlMenu).remove();
+  let recording = null;
+  function save(blob, name) {
+    const u = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), { href: u, download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 10000);
   }
-  $('#v-download').addEventListener('click', setDownload); // animated: grab the frame on screen
+  function setDownload() {                       // called whenever the viewer opens a piece
+    closeMenu();
+    dlBtn.textContent = current.def ? 'Download ▾' : 'Download';
+    dlBtn.title = current.def ? 'Download the animation' : 'Download as .txt';
+    dlBtn.setAttribute('aria-haspopup', current.def ? 'menu' : 'false');
+  }
+  const openMenu = () => { dlMenu.hidden = false; dlBtn.setAttribute('aria-expanded', 'true'); $('button', dlMenu)?.focus({ preventScroll: true }); };
+  function closeMenu() { dlMenu.hidden = true; dlBtn.setAttribute('aria-expanded', 'false'); }
+  dlBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (recording) { recording.cancel(); return; }
+    if (!current.def) { save(new Blob([currentText() + '\n'], { type: 'text/plain' }), `${current.slug}.txt`); return; }
+    dlMenu.hidden ? openMenu() : closeMenu();
+  });
+  dlMenu.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fmt]'); if (!b) return;
+    closeMenu();
+    const fmt = b.dataset.fmt;
+    if (fmt === 'txt') save(new Blob([currentText() + '\n'], { type: 'text/plain' }), `${current.slug}.txt`);
+    else if (fmt === 'html') downloadHTML(current);
+    else if (fmt === 'video') recordVideo(current);
+  });
+  dlMenu.addEventListener('keydown', (e) => {
+    const items = [...dlMenu.querySelectorAll('[data-fmt]')], i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); dlBtn.focus(); }
+  });
+  dlg.addEventListener('click', (e) => { if (!dlMenu.hidden && !e.target.closest('.dl-wrap')) closeMenu(); });
+
+  // A single self-contained page: the engine and the piece inlined, so it plays offline, loops
+  // forever and stays interactive, exactly as it looks here.
+  const srcCache = {};
+  const getSrc = (url) => (srcCache[url] ??= fetch(url).then((r) => { if (!r.ok) throw new Error(`${r.status} ${url}`); return r.text(); }));
+  async function downloadHTML(p) {
+    try {
+      const [engine, piece] = await Promise.all([getSrc('anim.js'), getSrc(`art/${encodeURIComponent(p.slug)}.js`)]);
+      const js = (s) => s.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
+      const cap = [p.title, 'wr4ktz ASCII', p.def.hint].filter(Boolean).map(esc).join(' · ');
+      const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>${esc(p.title)} · wr4ktz</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{display:grid;place-items:center}
+canvas{display:block;touch-action:none}
+.cap{position:fixed;left:14px;bottom:12px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#8a93a5;pointer-events:none;transition:opacity 1.5s}
+.cap.fade{opacity:0}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="${esc(p.title)}"></canvas>
+<div class="cap" id="cap">${cap}</div>
+<script>
+${js(engine)}
+</script>
+<script>
+${js(piece)}
+</script>
+<script>
+ASCII.load(${JSON.stringify(p.slug)}).then(function (def) {
+  var pl = new ASCII.Player(document.getElementById('c'), def, { fps: 60, maxPixels: 8.3e6, interact: 'full' });
+  var fit = function () { pl.resize(innerWidth - 24, innerHeight - 24); };
+  fit(); addEventListener('resize', fit); pl.start();
+  document.addEventListener('visibilitychange', function () { document.hidden ? pl.stop() : pl.start(); });
+  setTimeout(function () { document.getElementById('cap').classList.add('fade'); }, 4000);
+});
+</script>
+</body>
+</html>
+`;
+      save(new Blob([html], { type: 'text/html' }), `${p.slug}.html`);
+      toast('Animated .html saved, open it in any browser');
+    } catch (err) { console.error(err); toast('Download failed, try again'); }
+  }
+
+  // Record one loop of the live viewer canvas (10s for pieces that never repeat).
+  async function recordVideo(p) {
+    if (!vPlayer || recording) return;
+    const loop = p.def.loop;
+    const secs = loop && loop < 1e6 ? Math.min(20, Math.max(3, loop / 0.72)) : 10;   // the engine plays at 0.72x
+    let stream, rec;
+    try {
+      stream = vCanvas.captureStream(60);
+      rec = new MediaRecorder(stream, { mimeType: VIDEO_TYPE, videoBitsPerSecond: 16e6 });
+    } catch (err) { console.error(err); toast('Video recording isn\u2019t supported here'); return; }
+    const chunks = [];
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    const stopped = new Promise((ok) => { rec.onstop = ok; });
+    let cancelled = false, timer = 0;
+    const end = () => { clearInterval(timer); if (rec.state !== 'inactive') rec.stop(); };
+    recording = { cancel: () => { cancelled = true; end(); } };
+    dlBtn.classList.add('rec');
+    vPlayer.restart();
+    rec.start(250);
+    const t0 = performance.now();
+    timer = setInterval(() => {
+      if (!dlg.open || current !== p) { cancelled = true; return end(); }     // viewer closed or switched
+      const left = Math.max(0, Math.ceil(secs - (performance.now() - t0) / 1000));
+      dlBtn.textContent = `\u25cf Rec ${left}s \u00b7 stop`;
+      if (left <= 0) end();
+    }, 200);
+    await stopped;
+    stream.getTracks().forEach((t) => t.stop());
+    recording = null;
+    dlBtn.classList.remove('rec');
+    if (dlg.open && current === p) setDownload();
+    if (cancelled && (!dlg.open || current !== p)) return;
+    const blob = new Blob(chunks, { type: VIDEO_TYPE.split(';')[0] });
+    if (!blob.size) { toast('Recording came out empty, try again'); return; }
+    save(blob, `${p.slug}.${VIDEO_EXT}`);
+    toast(`Video saved (${(blob.size / 1048576).toFixed(1)} MB)`);
+  }
   function closeViewer() { dlg.close(); }
-  dlg.addEventListener('close', () => { if (vPlayer) { vPlayer.dispose(); vPlayer = null; } players.forEach((pl) => pl.visible && !document.hidden && pl.start()); if (location.hash.startsWith('#art/')) history.replaceState(null, '', location.pathname + location.search); });
+  dlg.addEventListener('close', () => { recording?.cancel(); closeMenu(); if (vPlayer) { vPlayer.dispose(); vPlayer = null; } players.forEach((pl) => pl.visible && !document.hidden && pl.start()); if (location.hash.startsWith('#art/')) history.replaceState(null, '', location.pathname + location.search); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) closeViewer(); });
   $('#v-close').onclick = closeViewer;
   (() => { // phones: drag the header down to dismiss

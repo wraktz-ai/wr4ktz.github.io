@@ -109,13 +109,21 @@
     <footer class="v-actions">
       <button class="btn" id="v-replay">↻ Replay</button>
       <button class="btn" id="v-copy">Copy</button>
-      <a class="btn" id="v-download" download title="Download as .txt">Download</a>
+      <div class="dl-wrap">
+        <button class="btn" id="v-download" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dl-menu">Download</button>
+        <div class="dl-menu" id="dl-menu" role="menu" hidden>
+          <button type="button" role="menuitem" data-fmt="html">Animated <small>.html</small></button>
+          <button type="button" role="menuitem" data-fmt="video">Video <small id="dl-vext">.webm</small></button>
+          <button type="button" role="menuitem" data-fmt="txt">Text frame <small>.txt</small></button>
+        </div>
+      </div>
       <button class="btn" id="v-link">Share</button>
     </footer>
   </div>
 </dialog>
 
 <div id="toast" class="toast" role="status"></div>
+<script src="intro.js" defer></script>
 <script src="anim.js" defer></script>
 <script src="app.js" defer></script>
 <script src="egg.js" defer></script>
