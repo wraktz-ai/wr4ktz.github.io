@@ -55,10 +55,13 @@
   skip.className = 'intro-skip';
   skip.type = 'button';
   skip.textContent = 'skip ▸';
+  const hstyle = document.createElement('style');
+  hstyle.textContent = '@keyframes introSndPulse{0%,100%{opacity:.55}50%{opacity:1}}.intro-sound{animation:introSndPulse 1.1s ease-in-out infinite}';
+  document.head.appendChild(hstyle);
   const hint = document.createElement('div');
   hint.className = 'intro-sound';
-  hint.textContent = '♪ sr20det — tap / press for sound';
-  hint.setAttribute('style', 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#6fe3a8;opacity:.72;text-transform:uppercase;pointer-events:none;text-shadow:0 0 8px #000;white-space:nowrap');
+  hint.textContent = '▶ tap anywhere — sr20det';
+  hint.setAttribute('style', 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;font:700 15px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#6fe3a8;text-transform:uppercase;pointer-events:none;text-shadow:0 0 10px #000,0 0 18px #0a3;white-space:nowrap');
   root.appendChild(cv);
   root.appendChild(bar);
   root.appendChild(skip);
@@ -323,7 +326,7 @@
 
   /* ---------- loop ---------- */
   let start = 0, raf = 0, done = false;
-  let audio = null;
+  let audio = null, actx = null, built = false;
   function finish() {
     if (done) return; done = true;
     cancelAnimationFrame(raf);
@@ -332,7 +335,7 @@
     window.removeEventListener('pointerdown', armAudio);
     window.removeEventListener('keydown', armAudio);
     window.removeEventListener('touchstart', armAudio);
-    try { if (audio) audio.stop(); } catch (e) {}
+    try { if (audio) audio.stop(); else if (actx) actx.close(); } catch (e) {}
     root.style.transition = 'opacity .35s ease';
     root.style.opacity = '0';
     document.documentElement.classList.remove('intro-lock');
@@ -341,18 +344,22 @@
 
   /* ---------- SR20DET engine + breakcore (synth, no audio files) ---------- */
   function armAudio() {
-    window.removeEventListener('pointerdown', armAudio);
-    window.removeEventListener('keydown', armAudio);
-    window.removeEventListener('touchstart', armAudio);
     if (done) return;
-    try { startAudio(); } catch (e) {}
+    try { tryStartAudio(); } catch (e) {}
   }
-  function startAudio() {
-    if (audio) return;
+  function tryStartAudio() {               // resume (sync, for the gesture) then build when running
+    if (built) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    let ac; try { ac = new AC(); } catch (e) { return; }
-    if (ac.state === 'suspended') ac.resume().catch(() => {});
+    if (!actx) { try { actx = new AC(); } catch (e) { return; } }
+    const go = () => { if (actx && actx.state === 'running') buildSynth(); };
+    try { const p = actx.resume(); if (p && p.then) p.then(go).catch(() => {}); } catch (e) {}
+    go();
+  }
+  function buildSynth() {
+    if (built || done || !actx || actx.state !== 'running') return;
+    built = true;
+    const ac = actx;
     const t0 = ac.currentTime + 0.04;
     const master = ac.createGain(); master.gain.value = 0;
     const lim = ac.createDynamicsCompressor();
@@ -422,6 +429,9 @@
 
     audio = { ac, stop() { try { const tn = ac.currentTime; master.gain.cancelScheduledValues(tn); master.gain.setValueAtTime(Math.max(0.0001, master.gain.value || 0.5), tn); master.gain.linearRampToValueAtTime(0, tn + 0.25); setTimeout(() => ac.close().catch(() => {}), 450); } catch (e) {} } };
     try { hint.remove(); } catch (e) {}
+    window.removeEventListener('pointerdown', armAudio);
+    window.removeEventListener('keydown', armAudio);
+    window.removeEventListener('touchstart', armAudio);
   }
 
   function renderAt(el) {
@@ -483,5 +493,6 @@
   window.addEventListener('pointerdown', armAudio, { passive: true });
   window.addEventListener('keydown', armAudio);
   window.addEventListener('touchstart', armAudio, { passive: true });
+  tryStartAudio();   // autoplay where the browser allows it (desktop); mobile unlocks on first touch
   raf = requestAnimationFrame(frame);
 })();
