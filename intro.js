@@ -351,21 +351,24 @@
     const noiseSrc = () => { const s = ac.createBufferSource(); s.buffer = nb; s.loop = true; return s; };
     const shaper = (k) => { const n = 1024, c = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = (1 + k) * x / (1 + k * Math.abs(x)); } const ws = ac.createWaveShaper(); ws.curve = c; ws.oversample = '4x'; return ws; };
 
-    // ===== SR20DET engine =====
+    // ===== SR20DET: gruff inline-4 + the turbo that makes it an SR20 =====
     const eng = ac.createGain(); eng.gain.value = 0.5;
-    const eDist = shaper(1.6), eLP = ac.createBiquadFilter(); eLP.type = 'lowpass'; eLP.frequency.value = 1900;
+    const eDist = shaper(1.8), eLP = ac.createBiquadFilter(); eLP.type = 'lowpass'; eLP.frequency.value = 2000;
     eng.connect(eDist); eDist.connect(eLP); eLP.connect(master);
     const o1 = ac.createOscillator(); o1.type = 'sawtooth';
     const o2 = ac.createOscillator(); o2.type = 'square';
     const sub = ac.createOscillator(); sub.type = 'sine';
-    const g1 = ac.createGain(); g1.gain.value = 0.5; const g2 = ac.createGain(); g2.gain.value = 0.22; const gs = ac.createGain(); gs.gain.value = 0.6;
+    const g1 = ac.createGain(); g1.gain.value = 0.5; const g2 = ac.createGain(); g2.gain.value = 0.24; const gs = ac.createGain(); gs.gain.value = 0.6;
     o1.connect(g1); o2.connect(g2); sub.connect(gs); g1.connect(eng); g2.connect(eng); gs.connect(eng);
     const combN = noiseSrc(), combBP = ac.createBiquadFilter(); combBP.type = 'bandpass'; combBP.Q.value = 0.8;
-    const combG = ac.createGain(); combG.gain.value = 0.06; combN.connect(combBP); combBP.connect(combG); combG.connect(eng);
-    const turbo = ac.createOscillator(); turbo.type = 'triangle'; const tG = ac.createGain(); tG.gain.value = 0;
-    const tBP = ac.createBiquadFilter(); tBP.type = 'bandpass'; tBP.frequency.value = 2600; tBP.Q.value = 2.2;
-    turbo.connect(tG); tG.connect(tBP); tBP.connect(master);
-    [o1, o2, sub, combN, turbo].forEach((o) => o.start(base));
+    const combG = ac.createGain(); combG.gain.value = 0.07; combN.connect(combBP); combBP.connect(combG); combG.connect(eng);
+    // turbo spool whistle — the signature; resonant but rounded (master low-pass keeps it off the ice-pick band)
+    const turbo = ac.createOscillator(); turbo.type = 'triangle';
+    const turbo2 = ac.createOscillator(); turbo2.type = 'sine';           // octave shimmer
+    const tG = ac.createGain(); tG.gain.value = 0;
+    const tBP = ac.createBiquadFilter(); tBP.type = 'bandpass'; tBP.frequency.value = 1800; tBP.Q.value = 2.5;
+    turbo.connect(tG); turbo2.connect(tG); tG.connect(tBP); tBP.connect(master);
+    [o1, o2, sub, combN, turbo, turbo2].forEach((o) => o.start(base));
 
     const fire = (rpm) => rpm / 60 * 2;                       // inline-4, 4-stroke
     function rev(t, a, b, d) {
@@ -373,21 +376,39 @@
       for (const o of [o1, o2]) { o.frequency.setValueAtTime(fa, t); o.frequency.exponentialRampToValueAtTime(fb, t + d); }
       sub.frequency.setValueAtTime(fa / 2, t); sub.frequency.exponentialRampToValueAtTime(fb / 2, t + d);
       combBP.frequency.setValueAtTime(fa * 2 + 90, t); combBP.frequency.exponentialRampToValueAtTime(fb * 2 + 90, t + d);
-      turbo.frequency.setValueAtTime(900 + a * 0.3, t); turbo.frequency.exponentialRampToValueAtTime(900 + b * 0.3, t + d);
-      tG.gain.setValueAtTime(Math.min(0.035, a / 220000), t); tG.gain.linearRampToValueAtTime(Math.min(0.045, b / 180000), t + d);
-      eLP.frequency.setValueAtTime(1400 + a * 0.22, t); eLP.frequency.linearRampToValueAtTime(1500 + b * 0.3, t + d);
+      // spool: whistle climbs in pitch and level with rpm
+      const wa = 1100 + a * 0.42, wb = 1100 + b * 0.42;
+      turbo.frequency.setValueAtTime(wa, t); turbo.frequency.exponentialRampToValueAtTime(wb, t + d);
+      turbo2.frequency.setValueAtTime(wa * 2, t); turbo2.frequency.exponentialRampToValueAtTime(wb * 2, t + d);
+      tBP.frequency.setValueAtTime(wa, t); tBP.frequency.exponentialRampToValueAtTime(wb, t + d);
+      tG.gain.setValueAtTime(Math.min(0.085, a / 90000), t); tG.gain.linearRampToValueAtTime(Math.min(0.1, b / 72000), t + d);
+      eLP.frequency.setValueAtTime(1500 + a * 0.26, t); eLP.frequency.linearRampToValueAtTime(1600 + b * 0.34, t + d);
     }
-    function bov(t) {                                          // blow-off flutter on lift
-      const s = noiseSrc(), bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 5;
-      bp.frequency.setValueAtTime(3200, t); bp.frequency.exponentialRampToValueAtTime(680, t + 0.22);
-      const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.1, t + 0.015); g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
-      s.connect(bp); bp.connect(g); g.connect(master); s.start(t); s.stop(t + 0.3);
+    function flutter(t, rpm) {                                 // compressor surge "br-br-br" on lift — the SR20 stutter
+      const dur = 0.2;
+      const lfo = ac.createOscillator(); lfo.type = 'square'; lfo.frequency.setValueAtTime(30, t); lfo.frequency.linearRampToValueAtTime(15, t + dur);
+      const depth = ac.createGain(); depth.gain.value = 0.5;
+      const gate = ac.createGain(); gate.gain.value = 0.5;     // 0.5 ± 0.5 -> hard on/off chatter
+      lfo.connect(depth); depth.connect(gate.gain);
+      const s = noiseSrc(), bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 3.5;
+      bp.frequency.setValueAtTime(2000, t); bp.frequency.exponentialRampToValueAtTime(950, t + dur);
+      const wo = ac.createOscillator(); wo.type = 'sawtooth';
+      wo.frequency.setValueAtTime(fire(rpm), t); wo.frequency.exponentialRampToValueAtTime(fire(Math.max(1400, rpm * 0.45)), t + dur);
+      const amp = ac.createGain(); amp.gain.setValueAtTime(0.0001, t); amp.gain.linearRampToValueAtTime(0.16, t + 0.02); amp.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      s.connect(bp); bp.connect(gate); wo.connect(gate); gate.connect(amp); amp.connect(master);
+      lfo.start(t); lfo.stop(t + dur + 0.05); s.start(t); s.stop(t + dur + 0.05); wo.start(t); wo.stop(t + dur + 0.05);
+    }
+    function bov(t) {                                          // blow-off vent "pshhh" on lift
+      const s = noiseSrc(), bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.5;
+      bp.frequency.setValueAtTime(2600, t); bp.frequency.exponentialRampToValueAtTime(600, t + 0.26);
+      const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.16, t + 0.015); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      s.connect(bp); bp.connect(g); g.connect(master); s.start(t); s.stop(t + 0.34);
     }
     let t = base + 0.05;
     rev(t, 1050, 1050, 0.2); t += 0.2;
     const pulls = [[1050, 6600, 0.5], [1500, 7000, 0.46], [1200, 6200, 0.52], [1900, 7300, 0.42], [1300, 7500, 0.46], [1500, 6600, 0.5], [1700, 7700, 0.44], [1400, 7000, 0.5]];
     let pi = 0;
-    while (t < base + TOTAL - 0.6) { const [a, b, d] = pulls[pi++ % pulls.length]; rev(t, a, b, d); t += d; bov(t); rev(t, b, Math.max(1200, a), 0.12); t += 0.14; }
+    while (t < base + TOTAL - 0.6) { const [a, b, d] = pulls[pi++ % pulls.length]; rev(t, a, b, d); t += d; flutter(t, b); bov(t + 0.04); rev(t, b, Math.max(1200, a), 0.14); t += 0.16; }
     rev(t, 7000, 7900, 0.6);
 
     // ===== breakcore drums (mid/high so phone speakers reproduce it) =====
