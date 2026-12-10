@@ -1,5 +1,5 @@
-/* "Overwatch · Widowmaker" — Widowmaker holding an overwatch on a snowbound map, a spectral wisp of
-   light drifting past, rebuilt in true-colour ASCII at 60fps. Drag across it to scrub. */
+/* "Fortnite" — a sniper holding an overwatch on a snowbound map, a spectral wisp of light drifting
+   past, rebuilt in true-colour ASCII at 60fps. Drag across it to scrub. */
 ASCII.register('game-widow', ASCII.videoDef({
   cols: 300, rows: 56, fps: 60, nframes: 300, src: 'art/game-widow.bin', wide: true, still: 1.4,
   hint: 'drag to scrub the clip',
