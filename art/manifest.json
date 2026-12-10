@@ -1343,6 +1343,40 @@
     "abstract"
    ],
    "description": "A reel of stark marks — a folded cube, a yin-yang, a winding river, a molecule — flipping past, inverted to glow bright on black and rebuilt in ASCII at 60fps. Drag to scrub the reel."
+  },
+  {
+   "slug": "game-deer",
+   "title": "Roblox · Shade",
+   "date": "2026-12-10",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video",
+    "game"
+   ],
+   "categories": [
+    "games"
+   ],
+   "description": "A shadow Roblox avatar on black morphs through its forms — a green-eyed antlered deer, then a winged katana spectre — rebuilt wide and high-res in true-colour ASCII. Drag across it to scrub the full clip."
+  },
+  {
+   "slug": "car-noir",
+   "title": "Corvette · Fallen",
+   "date": "2026-12-10",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video",
+    "car"
+   ],
+   "categories": [
+    "cars"
+   ],
+   "description": "A black Corvette with white tribal graphics resting among drifting red autumn leaves, rebuilt wide in true-colour dithered ASCII. Drag across the frame to scrub the clip."
   }
  ]
 }
