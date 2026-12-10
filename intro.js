@@ -55,9 +55,14 @@
   skip.className = 'intro-skip';
   skip.type = 'button';
   skip.textContent = 'skip ▸';
+  const hint = document.createElement('div');
+  hint.className = 'intro-sound';
+  hint.textContent = '♪ sr20det — tap / press for sound';
+  hint.setAttribute('style', 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#6fe3a8;opacity:.72;text-transform:uppercase;pointer-events:none;text-shadow:0 0 8px #000;white-space:nowrap');
   root.appendChild(cv);
   root.appendChild(bar);
   root.appendChild(skip);
+  root.appendChild(hint);
   (document.body || document.documentElement).appendChild(root);
   document.documentElement.classList.add('intro-lock');
 
@@ -318,16 +323,107 @@
 
   /* ---------- loop ---------- */
   let start = 0, raf = 0, done = false;
+  let audio = null;
   function finish() {
     if (done) return; done = true;
     cancelAnimationFrame(raf);
     window.removeEventListener('resize', onResize);
     document.removeEventListener('keydown', onKey);
+    window.removeEventListener('pointerdown', armAudio);
+    window.removeEventListener('keydown', armAudio);
+    window.removeEventListener('touchstart', armAudio);
+    try { if (audio) audio.stop(); } catch (e) {}
     root.style.transition = 'opacity .35s ease';
     root.style.opacity = '0';
     document.documentElement.classList.remove('intro-lock');
     setTimeout(() => root.remove(), 400);
   }
+
+  /* ---------- SR20DET engine + breakcore (synth, no audio files) ---------- */
+  function armAudio() {
+    window.removeEventListener('pointerdown', armAudio);
+    window.removeEventListener('keydown', armAudio);
+    window.removeEventListener('touchstart', armAudio);
+    if (done) return;
+    try { startAudio(); } catch (e) {}
+  }
+  function startAudio() {
+    if (audio) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    let ac; try { ac = new AC(); } catch (e) { return; }
+    if (ac.state === 'suspended') ac.resume().catch(() => {});
+    const t0 = ac.currentTime + 0.04;
+    const master = ac.createGain(); master.gain.value = 0;
+    const lim = ac.createDynamicsCompressor();
+    lim.threshold.value = -8; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = 0.002; lim.release.value = 0.12;
+    master.connect(lim); lim.connect(ac.destination);
+    master.gain.linearRampToValueAtTime(0.68, t0 + 0.25);
+
+    const nb = ac.createBuffer(1, (ac.sampleRate * 2) | 0, ac.sampleRate);
+    { const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const noiseSrc = () => { const s = ac.createBufferSource(); s.buffer = nb; s.loop = true; return s; };
+    const shaper = (k) => { const n = 1024, c = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = (1 + k) * x / (1 + k * Math.abs(x)); } const ws = ac.createWaveShaper(); ws.curve = c; ws.oversample = '4x'; return ws; };
+
+    // ===== SR20DET engine =====
+    const eng = ac.createGain(); eng.gain.value = 0.9;
+    const eDist = shaper(6), eLP = ac.createBiquadFilter(); eLP.type = 'lowpass'; eLP.frequency.value = 2600;
+    eng.connect(eDist); eDist.connect(eLP); eLP.connect(master);
+    const o1 = ac.createOscillator(); o1.type = 'sawtooth';
+    const o2 = ac.createOscillator(); o2.type = 'square';
+    const sub = ac.createOscillator(); sub.type = 'sine';
+    const g1 = ac.createGain(); g1.gain.value = 0.5; const g2 = ac.createGain(); g2.gain.value = 0.22; const gs = ac.createGain(); gs.gain.value = 0.6;
+    o1.connect(g1); o2.connect(g2); sub.connect(gs); g1.connect(eng); g2.connect(eng); gs.connect(eng);
+    const combN = noiseSrc(), combBP = ac.createBiquadFilter(); combBP.type = 'bandpass'; combBP.Q.value = 0.8;
+    const combG = ac.createGain(); combG.gain.value = 0.11; combN.connect(combBP); combBP.connect(combG); combG.connect(eng);
+    const turbo = ac.createOscillator(); turbo.type = 'triangle'; const tG = ac.createGain(); tG.gain.value = 0;
+    const tBP = ac.createBiquadFilter(); tBP.type = 'bandpass'; tBP.frequency.value = 4200; tBP.Q.value = 8;
+    turbo.connect(tG); tG.connect(tBP); tBP.connect(master);
+    [o1, o2, sub, combN, turbo].forEach((o) => o.start(t0));
+
+    const fire = (rpm) => rpm / 60 * 2;                       // inline-4, 4-stroke
+    function rev(t, a, b, d) {
+      const fa = fire(a), fb = fire(b);
+      for (const o of [o1, o2]) { o.frequency.setValueAtTime(fa, t); o.frequency.exponentialRampToValueAtTime(fb, t + d); }
+      sub.frequency.setValueAtTime(fa / 2, t); sub.frequency.exponentialRampToValueAtTime(fb / 2, t + d);
+      combBP.frequency.setValueAtTime(fa * 2 + 90, t); combBP.frequency.exponentialRampToValueAtTime(fb * 2 + 90, t + d);
+      turbo.frequency.setValueAtTime(1400 + a * 0.55, t); turbo.frequency.exponentialRampToValueAtTime(1400 + b * 0.55, t + d);
+      tG.gain.setValueAtTime(Math.min(0.16, a / 70000), t); tG.gain.linearRampToValueAtTime(Math.min(0.18, b / 55000), t + d);
+      eLP.frequency.setValueAtTime(1400 + a * 0.22, t); eLP.frequency.linearRampToValueAtTime(1500 + b * 0.3, t + d);
+    }
+    function bov(t) {                                          // blow-off flutter on lift
+      const s = noiseSrc(), bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 5;
+      bp.frequency.setValueAtTime(3200, t); bp.frequency.exponentialRampToValueAtTime(680, t + 0.22);
+      const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.26, t + 0.015); g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+      s.connect(bp); bp.connect(g); g.connect(master); s.start(t); s.stop(t + 0.3);
+    }
+    let t = t0 + 0.05;
+    rev(t, 1050, 1050, 0.2); t += 0.2;
+    const pulls = [[1050, 6600, 0.5], [1500, 7000, 0.46], [1200, 6200, 0.52], [1900, 7300, 0.42], [1300, 7500, 0.46], [1500, 6600, 0.5], [1700, 7700, 0.44], [1400, 7000, 0.5]];
+    let pi = 0;
+    while (t < t0 + TOTAL - 0.6) { const [a, b, d] = pulls[pi++ % pulls.length]; rev(t, a, b, d); t += d; bov(t); rev(t, b, Math.max(1200, a), 0.12); t += 0.14; }
+    rev(t, 7000, 7900, 0.6);
+
+    // ===== breakcore drums =====
+    const drums = ac.createGain(); drums.gain.value = 0.9; const dDist = shaper(3); drums.connect(dDist); dDist.connect(master);
+    const kick = (t, v) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(185, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.09); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16); o.connect(g); g.connect(drums); o.start(t); o.stop(t + 0.18); };
+    const snare = (t, v) => { const s = noiseSrc(), bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = 0.9; const g = ac.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); s.connect(bp); bp.connect(g); g.connect(drums); const o = ac.createOscillator(), og = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(330, t); og.gain.setValueAtTime(v * 0.5, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.09); o.connect(og); og.connect(drums); s.start(t); s.stop(t + 0.14); o.start(t); o.stop(t + 0.1); };
+    const hat = (t, v) => { const s = noiseSrc(), hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7000; const g = ac.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04); s.connect(hp); hp.connect(g); g.connect(drums); s.start(t); s.stop(t + 0.05); };
+    const step = 60 / 178 / 4, end = t0 + TOTAL;
+    let dt = t0 + 0.1, n = 0;
+    while (dt < end) {
+      const s16 = n % 16;
+      if (s16 === 0 || s16 === 3 || s16 === 8 || s16 === 10) kick(dt, 0.9);
+      if (s16 === 4 || s16 === 12) snare(dt, 0.85);
+      if (Math.random() < 0.28) hat(dt, 0.18 + Math.random() * 0.22);
+      if (Math.random() < 0.14) { const rolls = 2 + ((Math.random() * 5) | 0), rs = step / rolls; for (let k = 0; k < rolls; k++) (Math.random() < 0.5 ? snare : kick)(dt + k * rs, 0.45 + Math.random() * 0.4); }
+      dt += step; n++;
+    }
+
+    audio = { ac, stop() { try { const tn = ac.currentTime; master.gain.cancelScheduledValues(tn); master.gain.setValueAtTime(Math.max(0.0001, master.gain.value || 0.5), tn); master.gain.linearRampToValueAtTime(0, tn + 0.25); setTimeout(() => ac.close().catch(() => {}), 450); } catch (e) {} } };
+    try { hint.remove(); } catch (e) {}
+  }
+
   function renderAt(el) {
     // find scene
     let acc = 0, idx = 0, st = 0;
@@ -384,5 +480,8 @@
   skip.addEventListener('click', finish);
   window.addEventListener('resize', onResize);
   document.addEventListener('keydown', onKey);
+  window.addEventListener('pointerdown', armAudio, { passive: true });
+  window.addEventListener('keydown', armAudio);
+  window.addEventListener('touchstart', armAudio, { passive: true });
   raf = requestAnimationFrame(frame);
 })();
