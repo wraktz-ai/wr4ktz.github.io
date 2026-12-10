@@ -1198,7 +1198,7 @@
   },
   {
    "slug": "game-widow",
-   "title": "Cold Scope",
+   "title": "Overwatch · Widowmaker",
    "date": "2026-12-10",
    "wide": true,
    "anim": true,
@@ -1211,11 +1211,11 @@
    "categories": [
     "games"
    ],
-   "description": "A sniper holds an overwatch on a white ridgeline, rebuilt frame by frame as dithered ASCII. Drag across it to scrub the clip back and forth."
+   "description": "Widowmaker holds an overwatch across a snowbound Overwatch map while a wisp of light drifts past — the whole clip rebuilt in true-colour dithered ASCII. Drag across it to scrub back and forth."
   },
   {
    "slug": "game-geometry",
-   "title": "Neon Rush",
+   "title": "Geometry Dash",
    "date": "2026-12-10",
    "anim": true,
    "tags": [
@@ -1227,13 +1227,13 @@
    "categories": [
     "games"
    ],
-   "description": "A vertical slice of a neon rhythm-platformer — a cube threading hazards under an orange boss frame, every pixel re-dithered to a 256-colour ASCII palette. Drag to scrub."
+   "description": "A slice of a Geometry Dash level — a glowing boss face, spikes and portals strobing past — cropped to the gameplay and re-dithered to a 256-colour ASCII palette. Drag to scrub the run.",
+   "wide": true
   },
   {
    "slug": "game-roblox",
-   "title": "Blockstars",
+   "title": "Roblox",
    "date": "2026-12-10",
-   "wide": true,
    "anim": true,
    "tags": [
     "animated",
@@ -1244,7 +1244,7 @@
    "categories": [
     "games"
    ],
-   "description": "Blocky avatars mug for the camera, inverted so they read as bright figures against the dark gallery. Drag across the frame to scrub the clip."
+   "description": "A showcase of blocky Roblox avatars posing for the camera, cropped in close and rebuilt frame by frame in true-colour ASCII. Drag across the frame to scrub between characters."
   },
   {
    "slug": "car-corvette",
