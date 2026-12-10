@@ -1,6 +1,61 @@
 {
   "pieces": [
     {
+      "slug": "cherry-blossom",
+      "title": "Cherry Blossom",
+      "date": "2026-12-10",
+      "anim": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "particles",
+        "flower",
+        "pink"
+      ],
+      "categories": [
+        "nature",
+        "abstract"
+      ],
+      "description": "A pink bloom gathers out of a single drifting mote, opens into five petals, then lets the wind pull them apart and starts over. Move the pointer to stir the petals; tap to scatter it."
+    },
+    {
+      "slug": "blue-morpho",
+      "title": "Blue Morpho",
+      "date": "2026-12-10",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "particles",
+        "butterfly",
+        "blue"
+      ],
+      "categories": [
+        "nature"
+      ],
+      "description": "An iridescent butterfly drawn in light, its wings opening and closing while particles shimmer across them. Move the pointer to hurry its flutter; tap to startle it."
+    },
+    {
+      "slug": "spiral-galaxy",
+      "title": "Spiral Galaxy",
+      "date": "2026-12-10",
+      "anim": true,
+      "wide": true,
+      "tags": [
+        "animated",
+        "interactive",
+        "space",
+        "galaxy",
+        "violet"
+      ],
+      "categories": [
+        "space",
+        "abstract"
+      ],
+      "description": "A tilted disc of violet light, concentric rings turning around a white-hot core while two faint arms sweep through. Move the pointer to tug the spin; tap to flare the core."
+    },
+    {
       "slug": "snow-globe",
       "title": "Snow Globe",
       "date": "2026-12-06",
