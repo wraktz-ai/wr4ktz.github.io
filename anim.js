@@ -265,7 +265,7 @@
       levels.forEach(([a], i) => tex(1 + i, a.t, C.u['uB' + i]));
       const w = bl.weights || [0.9, 0.8, 0.7, 0.6];
       gl.uniform4f(C.u.uW, w[0], w[1], w[2], w[3]);
-      gl.uniform1f(C.u.uStr, (bl.strength ?? 1.0) * 0.82);  // softer glow
+      gl.uniform1f(C.u.uStr, (bl.strength ?? 1.0) * 0.95 * (root.ASCII?._bloomMul ?? 1));  // glow, globally scalable
       gl.uniform1f(C.u.uExp, bl.exposure ?? 1.0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }

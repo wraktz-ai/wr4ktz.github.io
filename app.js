@@ -304,9 +304,15 @@
   $('#sort').addEventListener('change', render);
 
   /* ---------- viewer ---------- */
-  const dlg = $('#viewer'), vArt = $('#v-art'), scan = $('.scan');
+  const dlg = $('#viewer'), vArt = $('#v-art'), scan = $('.scan'), vFps = $('#v-fps');
   let vCanvas = $('#v-canvas');
   let current = null, vPlayer = null;
+  let renderFps = Math.max(60, +localStorage.getItem('wr4ktz-fps') || 60);   // 60 or 120, remembered across pieces
+  function applyFps() {
+    if (vFps) { vFps.textContent = `${renderFps} fps`; vFps.setAttribute('aria-pressed', renderFps >= 120 ? 'true' : 'false'); vFps.classList.toggle('on', renderFps >= 120); }
+    if (vPlayer) vPlayer.fps = renderFps;
+  }
+  if (vFps) vFps.onclick = () => { renderFps = renderFps >= 120 ? 60 : 120; localStorage.setItem('wr4ktz-fps', renderFps); applyFps(); };
   const currentText = () => vPlayer ? vPlayer.grid.text() : current.art;
 
   function play() {
@@ -339,8 +345,10 @@
     $('#v-hint').hidden = !p.def?.hint; $('#v-hint').textContent = p.def?.hint || '';
     players.forEach((pl) => pl.stop());
     $('.v-stage').classList.toggle('anim', !!p.def);
-    if (p.def) { vPlayer = new ASCII.Player(vCanvas, p.def, { fps: 60, maxPixels: 8.3e6, interact: 'full' }); vArt.textContent = ''; }
+    if (p.def) { vPlayer = new ASCII.Player(vCanvas, p.def, { fps: renderFps, maxPixels: 8.3e6, interact: 'full' }); vArt.textContent = ''; }
     else vArt.textContent = p.art;
+    if (vFps) vFps.hidden = !p.def;
+    applyFps();
     setDownload();
     if (!dlg.open) dlg.showModal();
     vPlayer?.start();
