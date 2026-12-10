@@ -1198,7 +1198,7 @@
   },
   {
    "slug": "game-widow",
-   "title": "Overwatch · Widowmaker",
+   "title": "Fortnite",
    "date": "2026-12-10",
    "wide": true,
    "anim": true,
@@ -1211,7 +1211,7 @@
    "categories": [
     "games"
    ],
-   "description": "Widowmaker holds an overwatch across a snowbound Overwatch map while a wisp of light drifts past — the whole clip rebuilt in true-colour dithered ASCII. Drag across it to scrub back and forth."
+   "description": "A sniper holds an overwatch across a snowbound Fortnite map while a wisp of light drifts past — the whole clip rebuilt in true-colour dithered ASCII at 60fps. Drag across it to scrub."
   },
   {
    "slug": "game-geometry",
