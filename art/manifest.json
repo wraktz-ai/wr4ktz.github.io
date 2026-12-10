@@ -1377,6 +1377,22 @@
     "cars"
    ],
    "description": "A black Corvette with white tribal graphics resting among drifting red autumn leaves, rebuilt wide in true-colour dithered ASCII. Drag across the frame to scrub the clip."
+  },
+  {
+   "slug": "car-dusk",
+   "title": "Violet Hour",
+   "date": "2026-12-10",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video",
+    "car"
+   ],
+   "categories": [
+    "cars"
+   ],
+   "description": "A sedan idling in a suburban driveway under a deep-violet dusk sky, a bare tree in silhouette and headlights burning, rebuilt in true-colour dithered ASCII at 60 fps. Drag across the frame to scrub the clip."
   }
  ]
 }
