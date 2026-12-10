@@ -1,7 +1,7 @@
-/* "Cold Snap" — a sniper poised on a snowfield, a spectral butterfly of light drifting past,
-   rebuilt frame by frame as colour ASCII. Drag across it to scrub. */
+/* "Overwatch · Widowmaker" — Widowmaker holding an overwatch on a snowbound map, a spectral wisp of
+   light drifting past, rebuilt frame by frame in true-colour ASCII. Drag across it to scrub. */
 ASCII.register('game-widow', ASCII.videoDef({
-  cols: 170, rows: 32, fps: 9, nframes: 68, src: 'art/game-widow.bin', wide: true, still: 2.2,
+  cols: 240, rows: 45, fps: 12, nframes: 84, src: 'art/game-widow.bin', wide: true, still: 2.5,
   hint: 'drag to scrub the clip',
-  bloom: { strength: 0.95, knee: 0.46, weights: [0.5, 0.8, 0.7, 0.5], exposure: 1.05, spread: 1.08 },
+  bloom: { strength: 0.85, knee: 0.5, weights: [0.5, 0.78, 0.68, 0.48], exposure: 1.0, spread: 1.05 },
 }));
