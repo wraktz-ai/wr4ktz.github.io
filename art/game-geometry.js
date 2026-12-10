@@ -1,7 +1,7 @@
 /* "Geometry Dash" — a neon obstacle run, a glowing boss face and spikes strobing past, cropped to the
-   gameplay and rebuilt frame by frame in true-colour ASCII. Drag across the clip to scrub the level. */
+   gameplay and rebuilt in true-colour ASCII at 60fps. Drag across the clip to scrub the level. */
 ASCII.register('game-geometry', ASCII.videoDef({
-  cols: 190, rows: 76, fps: 10, nframes: 80, src: 'art/game-geometry.bin', wide: true, still: 3.0,
+  cols: 224, rows: 90, fps: 60, nframes: 300, src: 'art/game-geometry.bin', wide: true, still: 1.6,
   hint: 'drag to scrub the run',
-  bloom: { strength: 1.12, knee: 0.42, weights: [0.5, 0.85, 0.8, 0.6], exposure: 1.1, spread: 1.18 },
+  bloom: { strength: 1.38, knee: 0.34, weights: [0.6, 0.96, 0.92, 0.78], exposure: 1.26, spread: 1.36 },
 }));
