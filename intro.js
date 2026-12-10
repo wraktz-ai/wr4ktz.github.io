@@ -326,7 +326,7 @@
 
   /* ---------- loop ---------- */
   let start = 0, raf = 0, done = false;
-  let audio = null, actx = null, built = false;
+  let audio = null, actx = null, media = null, prepared = false, mediaReady = false, wantPlay = false;
   function finish() {
     if (done) return; done = true;
     cancelAnimationFrame(raf);
@@ -335,45 +335,24 @@
     window.removeEventListener('pointerdown', armAudio);
     window.removeEventListener('keydown', armAudio);
     window.removeEventListener('touchstart', armAudio);
-    try { if (audio) audio.stop(); else if (actx) actx.close(); } catch (e) {}
+    stopAudio();
     root.style.transition = 'opacity .35s ease';
     root.style.opacity = '0';
     document.documentElement.classList.remove('intro-lock');
     setTimeout(() => root.remove(), 400);
   }
 
-  /* ---------- SR20DET engine + breakcore (synth, no audio files) ---------- */
-  function armAudio() {
-    if (done) return;
-    try { tryStartAudio(); } catch (e) {}
-  }
-  function tryStartAudio() {               // resume (sync, for the gesture) then build when running
-    if (built) return;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!actx) { try { actx = new AC(); } catch (e) { return; } }
-    const go = () => { if (actx && actx.state === 'running') buildSynth(); };
-    try { const p = actx.resume(); if (p && p.then) p.then(go).catch(() => {}); } catch (e) {}
-    go();
-  }
-  function buildSynth() {
-    if (built || done || !actx || actx.state !== 'running') return;
-    built = true;
-    const ac = actx;
-    const t0 = ac.currentTime + 0.04;
-    const master = ac.createGain(); master.gain.value = 0;
-    const lim = ac.createDynamicsCompressor();
-    lim.threshold.value = -8; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = 0.002; lim.release.value = 0.12;
-    master.connect(lim); lim.connect(ac.destination);
-    master.gain.linearRampToValueAtTime(0.68, t0 + 0.25);
-
+  /* ---------- SR20DET engine + breakcore ----------
+     Rendered offline to a WAV and played through an <audio> element, so it works on iOS
+     even with the ringer/silent switch off (Web Audio alone is muted by that switch). */
+  function scheduleSynth(ac, master, base) {
     const nb = ac.createBuffer(1, (ac.sampleRate * 2) | 0, ac.sampleRate);
     { const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
     const noiseSrc = () => { const s = ac.createBufferSource(); s.buffer = nb; s.loop = true; return s; };
     const shaper = (k) => { const n = 1024, c = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = (1 + k) * x / (1 + k * Math.abs(x)); } const ws = ac.createWaveShaper(); ws.curve = c; ws.oversample = '4x'; return ws; };
 
     // ===== SR20DET engine =====
-    const eng = ac.createGain(); eng.gain.value = 0.9;
+    const eng = ac.createGain(); eng.gain.value = 0.85;
     const eDist = shaper(6), eLP = ac.createBiquadFilter(); eLP.type = 'lowpass'; eLP.frequency.value = 2600;
     eng.connect(eDist); eDist.connect(eLP); eLP.connect(master);
     const o1 = ac.createOscillator(); o1.type = 'sawtooth';
@@ -386,7 +365,7 @@
     const turbo = ac.createOscillator(); turbo.type = 'triangle'; const tG = ac.createGain(); tG.gain.value = 0;
     const tBP = ac.createBiquadFilter(); tBP.type = 'bandpass'; tBP.frequency.value = 4200; tBP.Q.value = 8;
     turbo.connect(tG); tG.connect(tBP); tBP.connect(master);
-    [o1, o2, sub, combN, turbo].forEach((o) => o.start(t0));
+    [o1, o2, sub, combN, turbo].forEach((o) => o.start(base));
 
     const fire = (rpm) => rpm / 60 * 2;                       // inline-4, 4-stroke
     function rev(t, a, b, d) {
@@ -404,34 +383,91 @@
       const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.26, t + 0.015); g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
       s.connect(bp); bp.connect(g); g.connect(master); s.start(t); s.stop(t + 0.3);
     }
-    let t = t0 + 0.05;
+    let t = base + 0.05;
     rev(t, 1050, 1050, 0.2); t += 0.2;
     const pulls = [[1050, 6600, 0.5], [1500, 7000, 0.46], [1200, 6200, 0.52], [1900, 7300, 0.42], [1300, 7500, 0.46], [1500, 6600, 0.5], [1700, 7700, 0.44], [1400, 7000, 0.5]];
     let pi = 0;
-    while (t < t0 + TOTAL - 0.6) { const [a, b, d] = pulls[pi++ % pulls.length]; rev(t, a, b, d); t += d; bov(t); rev(t, b, Math.max(1200, a), 0.12); t += 0.14; }
+    while (t < base + TOTAL - 0.6) { const [a, b, d] = pulls[pi++ % pulls.length]; rev(t, a, b, d); t += d; bov(t); rev(t, b, Math.max(1200, a), 0.12); t += 0.14; }
     rev(t, 7000, 7900, 0.6);
 
-    // ===== breakcore drums =====
-    const drums = ac.createGain(); drums.gain.value = 0.9; const dDist = shaper(3); drums.connect(dDist); dDist.connect(master);
-    const kick = (t, v) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(185, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.09); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16); o.connect(g); g.connect(drums); o.start(t); o.stop(t + 0.18); };
+    // ===== breakcore drums (mid/high so phone speakers reproduce it) =====
+    const drums = ac.createGain(); drums.gain.value = 1.0; const dDist = shaper(3); drums.connect(dDist); dDist.connect(master);
+    const kick = (t, v) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.09); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16); o.connect(g); g.connect(drums); o.start(t); o.stop(t + 0.18); };
     const snare = (t, v) => { const s = noiseSrc(), bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = 0.9; const g = ac.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); s.connect(bp); bp.connect(g); g.connect(drums); const o = ac.createOscillator(), og = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(330, t); og.gain.setValueAtTime(v * 0.5, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.09); o.connect(og); og.connect(drums); s.start(t); s.stop(t + 0.14); o.start(t); o.stop(t + 0.1); };
     const hat = (t, v) => { const s = noiseSrc(), hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7000; const g = ac.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04); s.connect(hp); hp.connect(g); g.connect(drums); s.start(t); s.stop(t + 0.05); };
-    const step = 60 / 178 / 4, end = t0 + TOTAL;
-    let dt = t0 + 0.1, n = 0;
+    const step = 60 / 178 / 4, end = base + TOTAL;
+    let dt = base + 0.1, n = 0;
     while (dt < end) {
       const s16 = n % 16;
-      if (s16 === 0 || s16 === 3 || s16 === 8 || s16 === 10) kick(dt, 0.9);
-      if (s16 === 4 || s16 === 12) snare(dt, 0.85);
-      if (Math.random() < 0.28) hat(dt, 0.18 + Math.random() * 0.22);
-      if (Math.random() < 0.14) { const rolls = 2 + ((Math.random() * 5) | 0), rs = step / rolls; for (let k = 0; k < rolls; k++) (Math.random() < 0.5 ? snare : kick)(dt + k * rs, 0.45 + Math.random() * 0.4); }
+      if (s16 === 0 || s16 === 3 || s16 === 8 || s16 === 10) kick(dt, 0.95);
+      if (s16 === 4 || s16 === 12) snare(dt, 0.9);
+      if (Math.random() < 0.3) hat(dt, 0.2 + Math.random() * 0.22);
+      if (Math.random() < 0.14) { const rolls = 2 + ((Math.random() * 5) | 0), rs = step / rolls; for (let k = 0; k < rolls; k++) (Math.random() < 0.5 ? snare : kick)(dt + k * rs, 0.5 + Math.random() * 0.4); }
       dt += step; n++;
     }
+  }
 
-    audio = { ac, stop() { try { const tn = ac.currentTime; master.gain.cancelScheduledValues(tn); master.gain.setValueAtTime(Math.max(0.0001, master.gain.value || 0.5), tn); master.gain.linearRampToValueAtTime(0, tn + 0.25); setTimeout(() => ac.close().catch(() => {}), 450); } catch (e) {} } };
-    try { hint.remove(); } catch (e) {}
-    window.removeEventListener('pointerdown', armAudio);
-    window.removeEventListener('keydown', armAudio);
-    window.removeEventListener('touchstart', armAudio);
+  function bufferToWav(buf) {
+    const nch = Math.min(2, buf.numberOfChannels), len = buf.length, sr = buf.sampleRate;
+    const blockAlign = nch * 2, dataLen = len * blockAlign;
+    const ab = new ArrayBuffer(44 + dataLen), dv = new DataView(ab); let o = 0;
+    const ws = (s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o++, s.charCodeAt(i)); };
+    const u32 = (v) => { dv.setUint32(o, v, true); o += 4; }, u16 = (v) => { dv.setUint16(o, v, true); o += 2; };
+    ws('RIFF'); u32(36 + dataLen); ws('WAVE'); ws('fmt '); u32(16); u16(1); u16(nch); u32(sr); u32(sr * blockAlign); u16(blockAlign); u16(16); ws('data'); u32(dataLen);
+    const chs = []; for (let c = 0; c < nch; c++) chs.push(buf.getChannelData(c));
+    for (let i = 0; i < len; i++) for (let c = 0; c < nch; c++) { let s = Math.max(-1, Math.min(1, chs[c][i])); dv.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true); o += 2; }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+
+  function prepareAudio() {                 // render the track offline, wire it to an <audio> element
+    if (prepared) return; prepared = true;
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OAC) { realtimeFallback(); return; }
+    const sr = 44100, dur = TOTAL + 0.5;
+    let oac; try { oac = new OAC(2, Math.ceil(sr * dur), sr); } catch (e) { realtimeFallback(); return; }
+    const master = oac.createGain(); master.gain.value = 0.0001;
+    const lim = oac.createDynamicsCompressor();
+    lim.threshold.value = -8; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = 0.002; lim.release.value = 0.12;
+    master.connect(lim); lim.connect(oac.destination);
+    master.gain.linearRampToValueAtTime(0.85, 0.2);
+    master.gain.setValueAtTime(0.85, dur - 0.35); master.gain.linearRampToValueAtTime(0.0001, dur - 0.02);
+    try { scheduleSynth(oac, master, 0.05); } catch (e) { realtimeFallback(); return; }
+    oac.startRendering().then((rendered) => {
+      try {
+        const url = URL.createObjectURL(bufferToWav(rendered));
+        media = document.createElement('audio');
+        media.src = url; media.loop = true; media.preload = 'auto'; media.volume = 1;
+        media.setAttribute('playsinline', ''); media.playsInline = true; media.style.display = 'none';
+        (document.body || document.documentElement).appendChild(media);
+        mediaReady = true;
+        if (wantPlay) playMedia();
+        else { const p = media.play(); if (p && p.then) p.then(() => { try { hint.remove(); } catch (e) {} }).catch(() => {}); }  // opportunistic (desktop)
+      } catch (e) { realtimeFallback(); }
+    }).catch(() => { realtimeFallback(); });
+  }
+  function playMedia() {
+    if (done) return;
+    if (!media || !mediaReady) { wantPlay = true; return; }
+    const p = media.play();
+    if (p && p.then) p.then(() => { try { hint.remove(); } catch (e) {} }).catch(() => {});
+    else { try { hint.remove(); } catch (e) {} }
+  }
+  function realtimeFallback() {              // only if OfflineAudioContext/WAV is unavailable
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || audio || done) return;
+    try { actx = new AC(); } catch (e) { return; }
+    const go = () => { if (actx.state !== 'running' || audio) return; const master = actx.createGain(); master.gain.value = 0.0001; const lim = actx.createDynamicsCompressor(); lim.threshold.value = -8; lim.ratio.value = 14; master.connect(lim); lim.connect(actx.destination); master.gain.linearRampToValueAtTime(0.68, actx.currentTime + 0.25); try { scheduleSynth(actx, master, actx.currentTime + 0.05); } catch (e) {} audio = { stop() { try { master.gain.linearRampToValueAtTime(0, actx.currentTime + 0.2); } catch (e) {} } }; try { hint.remove(); } catch (e) {} };
+    try { const p = actx.resume(); if (p && p.then) p.then(go).catch(() => {}); } catch (e) {}
+    go();
+  }
+  function armAudio() {                      // first user gesture (required on mobile)
+    if (done) return;
+    if (media || mediaReady) playMedia();
+    else { wantPlay = true; realtimeFallback(); }
+  }
+  function stopAudio() {
+    if (media) { try { const m = media; let v = m.volume; const iv = setInterval(() => { v -= 0.14; if (v <= 0) { try { m.pause(); } catch (e) {} clearInterval(iv); } else m.volume = Math.max(0, v); }, 30); } catch (e) { try { media.pause(); } catch (_) {} } }
+    try { if (audio) audio.stop(); } catch (e) {}
   }
 
   function renderAt(el) {
@@ -493,6 +529,6 @@
   window.addEventListener('pointerdown', armAudio, { passive: true });
   window.addEventListener('keydown', armAudio);
   window.addEventListener('touchstart', armAudio, { passive: true });
-  tryStartAudio();   // autoplay where the browser allows it (desktop); mobile unlocks on first touch
+  prepareAudio();   // render the track now; autoplay where allowed, first touch unlocks on mobile
   raf = requestAnimationFrame(frame);
 })();
