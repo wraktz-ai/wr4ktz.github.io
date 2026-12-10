@@ -1,36 +1,43 @@
-/* "Cherry Blossom" — a pink bloom gathers out of a single drifting mote, opens into five
-   petals, then lets the wind pull them apart and begins again. Move the pointer to stir the
-   petals; tap to scatter the whole bloom at once. */
+/* "Cherry Blossom" — a layered pink bloom spins out of a single mote, opens into two whorls of
+   petals around a gold stamen, breathes, then peels apart on the wind and begins again.
+   Move the pointer to stir the petals; tap to scatter the whole bloom. */
 ASCII.register('cherry-blossom', (() => {
   const { clamp, ease, easeInOut, rng } = ASCII.util;
   const ramp = ASCII.ramp;
-  const COLS = 120, ROWS = 104;
-  const CX = COLS / 2, CY = ROWS * 0.47, AX = 1.9;   // x-stretch so the round bloom reads round
-  const R = 34;                                       // bloom radius in grid-y units
-  const N = 1500;
-  const CYCLE = 11;                                    // seconds per loop
+  const COLS = 150, ROWS = 128;
+  const CX = COLS / 2, CY = ROWS * 0.46, AX = 1.9;
+  const ROUT = 42, RIN = 25, OFF = Math.PI / 5;    // inner whorl rotated half a petal
+  const N = 2600, CYCLE = 12;
   const r = rng(1337);
+  const HW = Math.PI / 2.5;                          // petal angular half-pitch
 
-  // home points: a five-petal rose (r = |cos 2.5θ|) plus a gold stamen cluster
   const pts = [];
   for (let i = 0; i < N; i++) {
-    const center = r() < 0.12;
-    let rr, th, kind;
-    if (center) { rr = R * 0.17 * Math.sqrt(r()); th = r() * 6.2832; kind = 2; }
+    const q = r();
+    let layer, Rl, off;
+    if (q < 0.10) { layer = 2; Rl = 8; off = 0; }
+    else if (q < 0.44) { layer = 1; Rl = RIN; off = OFF; }
+    else { layer = 0; Rl = ROUT; off = 0; }
+    const th = r() * 6.2832;
+    let rr, u = 0, w = 0;
+    if (layer === 2) { rr = Rl * Math.sqrt(r()); }
     else {
-      th = r() * 6.2832;
-      const lobe = Math.abs(Math.cos(2.5 * th));       // five petals
-      rr = R * (0.16 + 0.84 * lobe) * Math.sqrt(r());
-      kind = rr > R * 0.55 * (0.4 + lobe) ? 1 : 0;      // outer petal vs inner
+      const lobe = Math.abs(Math.cos(2.5 * (th - off)));
+      rr = Rl * (0.16 + 0.84 * lobe) * Math.sqrt(r());
+      u = clamp(rr / Rl);                              // base .. tip
+      const ph = (th - off) / HW; w = (ph - Math.round(ph)) * 2;  // -1..1 across petal
     }
-    const hx = CX + Math.cos(th) * rr * AX;
-    const hy = CY + Math.sin(th) * rr;
-    const sa = th + (r() - 0.5) * 1.1, sp = 0.5 + r() * 1.5;   // scatter direction
-    pts.push({ hx, hy, th, rr, kind, vx: Math.cos(sa) * sp, vy: Math.sin(sa) * sp - 0.35 + r() * 0.4, ph: r() * 6.2832, seed: r() });
+    pts.push({ th, rr, layer, u, w, seed: r(), ph: r() * 6.2832, spin: (r() - 0.5) * 2.4, drift: 26 + r() * 46 });
   }
 
-  function petalColor(f, tw) {                          // f=0 center .. 1 edge
-    return [232 - f * 26 + tw * 22, 64 + f * 104, 128 + f * 78];
+  function petalCol(u, w, layer, tw) {
+    const edge = Math.abs(w);
+    let R_ = 206 + u * 34 + edge * 16 + tw * 16;
+    let G_ = 52 + u * 128 + edge * 26;
+    let B_ = 118 + u * 76 + edge * 44;
+    if (edge < 0.14) { R_ += 20; G_ *= 0.86; B_ *= 0.9; }       // midrib, a touch deeper
+    if (layer === 1) { R_ += 10; G_ += 16; B_ += 10; }          // inner whorl brighter
+    return [R_, G_, B_];
   }
 
   function frame(t, g, I = ASCII.newInput(), S = {}) {
@@ -40,41 +47,44 @@ ASCII.register('cherry-blossom', (() => {
     S.burst = Math.max(0, S.burst - dt * 0.5);
 
     const c = (t % CYCLE) / CYCLE;
-    const assemble = easeInOut(clamp(c / 0.22));
-    const fallE = ease(clamp((c - 0.62) / 0.28));
-    const sway = Math.sin(t * 0.8) * 1.3;
-    const breath = 0.97 + 0.03 * Math.sin(t * 1.3);
+    const a = easeInOut(clamp(c / 0.24));
+    const twist = (1 - a) * 1.35;                       // unwinds as it opens
+    const rot = Math.sin(t * 0.26) * 0.14 + t * 0.06;  // gentle drift
+    const breath = 0.975 + 0.025 * Math.sin(t * 1.1);
+    const startFall = (L) => 0.58 + (2 - L) * 0.05;     // outer whorl peels first
 
     for (const p of pts) {
-      let x = CX + (p.hx - CX) * assemble * breath + sway * (p.rr / R);
-      let y = CY + (p.hy - CY) * assemble * breath;
-      let alpha = assemble;
-      // shimmer
-      x += Math.sin(t * 3 + p.ph) * 0.5;
-      y += Math.cos(t * 2.6 + p.ph) * 0.35;
+      const ang0 = p.th + twist + rot;
+      let rad = p.rr * a * breath;
+      let ang = ang0;
+      let alpha = a;
+      // scatter (cycle fall staggered by layer, or pointer burst)
+      const fx = Math.max(ease(clamp((c - startFall(p.layer)) / 0.3)), S.burst);
+      if (fx > 0) { ang += fx * p.spin; rad += fx * p.drift * (0.6 + p.seed); alpha *= (1 - fx); }
+      let x = CX + Math.cos(ang) * rad * AX;
+      let y = CY + Math.sin(ang) * rad + fx * fx * 20;
+      // petal flutter + shimmer
+      x += Math.sin(t * 1.8 + p.ph) * (0.5 + p.u * 0.7);
+      y += Math.cos(t * 1.5 + p.ph) * (0.4 + p.u * 0.5);
       // pointer stir
-      if (I.over) { const dx = x - I.x, dy = y - I.y, dd = dx * dx * 0.3 + dy * dy; if (dd < 130) { const f = (130 - dd) / 130; x += dx * 0.05 * f; y += dy * 0.05 * f; } }
-      // scatter on the wind (cycle fall + pointer burst)
-      const fx = Math.max(fallE, S.burst);
-      if (fx > 0) {
-        const sp = fx * (0.6 + p.seed);
-        x += p.vx * sp * 26;
-        y += (p.vy * sp * 22 + fx * fx * 18);
-        alpha *= (1 - fx);
-      }
+      if (I.over) { const dx = x - I.x, dy = y - I.y, dd = dx * dx * 0.3 + dy * dy; if (dd < 150) { const f = (150 - dd) / 150; x += dx * 0.05 * f; y += dy * 0.05 * f; } }
       if (alpha <= 0.03) continue;
-      const tw = 0.5 + 0.5 * Math.sin(t * 4 + p.ph);
-      const b = alpha * (0.7 + 0.3 * tw);
-      let col, z;
-      if (p.kind === 2) { col = [255, 206 + tw * 34, 92]; z = 3; }
-      else { col = petalColor(clamp(p.rr / R), tw); z = p.kind === 1 ? 2 : 1; }
-      const gv = 0.42 + 0.48 * (p.rr / R) + tw * 0.08;
-      g.set(x, y, p.kind === 2 ? '✦' : ramp(gv), col[0] * b, col[1] * b, col[2] * b, z);
+      const tw = 0.5 + 0.5 * Math.sin(t * 3.4 + p.ph);
+      const b = alpha * (0.68 + 0.32 * tw);
+      let col, z, ch;
+      if (p.layer === 2) { col = [255, 206 + tw * 34, 92]; z = 4; ch = p.seed > 0.6 ? '✦' : '★'; }
+      else { col = petalCol(p.u, p.w, p.layer, tw); z = p.layer === 1 ? 3 : 1 + (p.u > 0.6 ? 1 : 0); ch = ramp(0.42 + 0.48 * p.u + tw * 0.08); }
+      g.set(x, y, ch, col[0] * b, col[1] * b, col[2] * b, z);
+    }
+    // gold filaments radiating from the stamen
+    for (let k = 0; k < 14; k++) {
+      const an = k / 14 * 6.2832 + rot, len = (6 + Math.sin(t * 2 + k) * 1.5) * a;
+      g.set(CX + Math.cos(an) * len * AX, CY + Math.sin(an) * len, '·', 255, 220, 120, 3);
     }
   }
 
   return {
-    cols: COLS, rows: ROWS, loop: CYCLE, still: CYCLE * 0.4, frame, weight: 'bold',
+    cols: COLS, rows: ROWS, loop: CYCLE, still: CYCLE * 0.42, frame, weight: 'bold',
     hint: 'move to stir the petals · tap to scatter the bloom',
     bloom: { strength: 0.95, knee: 0.4, weights: [0.5, 0.8, 0.7, 0.5], exposure: 1.05, spread: 1.15 },
   };
