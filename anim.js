@@ -85,7 +85,7 @@
   const atlases = new Map();
   function atlas(weight = 'bold') {
     if (atlases.has(weight)) return atlases.get(weight);
-    const F = 64, pad = 8;
+    const F = 112, pad = 12;
     const c = document.createElement('canvas'), x = c.getContext('2d');
     x.font = `${weight} ${F}px ${MONO}`;
     const cw = Math.ceil(x.measureText('M').width);
