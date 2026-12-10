@@ -444,7 +444,7 @@
     if (prepared) return; prepared = true;
     try {
       media = document.createElement('audio');
-      media.src = 'art/intro-sr20.mp3'; media.loop = false; media.preload = 'auto'; media.volume = 0.85;
+      media.src = 'art/intro-sr20.mp3?v=2'; media.loop = false; media.preload = 'auto'; media.volume = 0.85;
       media.setAttribute('playsinline', ''); media.playsInline = true; media.style.display = 'none';
       media.addEventListener('error', () => { if (!audio) realtimeFallback(); }, { once: true });
       (document.body || document.documentElement).appendChild(media);
