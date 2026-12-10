@@ -440,32 +440,18 @@
     return new Blob([ab], { type: 'audio/wav' });
   }
 
-  function prepareAudio() {                 // render the track offline, wire it to an <audio> element
+  function prepareAudio() {                 // play the SR20DET clip through an <audio> element (survives the iOS silent switch)
     if (prepared) return; prepared = true;
-    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    if (!OAC) { realtimeFallback(); return; }
-    const sr = 44100, dur = TOTAL + 0.5;
-    let oac; try { oac = new OAC(2, Math.ceil(sr * dur), sr); } catch (e) { realtimeFallback(); return; }
-    const master = oac.createGain(); master.gain.value = 0.0001;
-    const mLP = oac.createBiquadFilter(); mLP.type = 'lowpass'; mLP.frequency.value = 6500; mLP.Q.value = 0.5;
-    const lim = oac.createDynamicsCompressor();
-    lim.threshold.value = -18; lim.knee.value = 10; lim.ratio.value = 12; lim.attack.value = 0.004; lim.release.value = 0.15;
-    master.connect(mLP); mLP.connect(lim); lim.connect(oac.destination);
-    master.gain.linearRampToValueAtTime(0.32, 0.2);
-    master.gain.setValueAtTime(0.32, dur - 0.35); master.gain.linearRampToValueAtTime(0.0001, dur - 0.02);
-    try { scheduleSynth(oac, master, 0.05); } catch (e) { realtimeFallback(); return; }
-    oac.startRendering().then((rendered) => {
-      try {
-        const url = URL.createObjectURL(bufferToWav(rendered));
-        media = document.createElement('audio');
-        media.src = url; media.loop = true; media.preload = 'auto'; media.volume = 1;
-        media.setAttribute('playsinline', ''); media.playsInline = true; media.style.display = 'none';
-        (document.body || document.documentElement).appendChild(media);
-        mediaReady = true;
-        if (wantPlay) playMedia();
-        else { const p = media.play(); if (p && p.then) p.then(() => { try { hint.remove(); } catch (e) {} }).catch(() => {}); }  // opportunistic (desktop)
-      } catch (e) { realtimeFallback(); }
-    }).catch(() => { realtimeFallback(); });
+    try {
+      media = document.createElement('audio');
+      media.src = 'art/intro-sr20.mp3'; media.loop = false; media.preload = 'auto'; media.volume = 0.85;
+      media.setAttribute('playsinline', ''); media.playsInline = true; media.style.display = 'none';
+      media.addEventListener('error', () => { if (!audio) realtimeFallback(); }, { once: true });
+      (document.body || document.documentElement).appendChild(media);
+      mediaReady = true;
+      if (wantPlay) playMedia();
+      else { const p = media.play(); if (p && p.then) p.then(() => { try { hint.remove(); } catch (e) {} }).catch(() => {}); }  // opportunistic (desktop)
+    } catch (e) { realtimeFallback(); }
   }
   function playMedia() {
     if (done) return;
