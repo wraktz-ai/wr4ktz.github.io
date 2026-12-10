@@ -448,8 +448,54 @@
     return Uint8Array.from(Buffer.from(s, 'base64'));
   };
 
+  /* ---------- video pieces: lazy-loaded palette-indexed ASCII frames ----------
+     src is a .bin: u8 ver, u8 fps, u16 cols, u16 rows, u16 nframes, u16 palSize,
+     then palSize*3 palette bytes, then nframes*cols*rows index bytes. Glyph per cell
+     comes from the palette entry's luminance; colour is the palette RGB. */
+  function videoDef(o) {
+    const { cols, rows, fps, nframes, src } = o;
+    const loopT = (nframes / Math.max(1, fps)) * 0.72;
+    const hasFetch = typeof fetch === 'function';
+    function frame(t, g, I = newInput(), S = {}) {
+      if (!S._v) {
+        S._v = { ready: false };
+        if (hasFetch) fetch(src).then((r) => r.arrayBuffer()).then((buf) => {
+          const dv = new DataView(buf); let p = 0;
+          p++; p++;
+          const C = dv.getUint16(p, true); p += 2;
+          const R = dv.getUint16(p, true); p += 2;
+          const NF = dv.getUint16(p, true); p += 2;
+          const PS = dv.getUint16(p, true); p += 2;
+          const pal = new Uint8Array(buf, p, PS * 3); p += PS * 3;
+          const need = NF * C * R, have = buf.byteLength - p;
+          const idxA = new Uint8Array(buf, p, Math.min(need, have));
+          const lut = new Uint8Array(PS);
+          for (let k = 0; k < PS; k++) { const L = (0.299 * pal[k * 3] + 0.587 * pal[k * 3 + 1] + 0.114 * pal[k * 3 + 2]) / 255; lut[k] = ramp(Math.pow(L, 0.82)); }
+          S._v = { ready: true, pal, idx: idxA, lut, C, R, NF };
+        }).catch(() => { S._v.err = 1; });
+      }
+      const V = S._v;
+      if (!V.ready) {
+        for (let x = 0; x < cols; x++) { const yy = ((t * 10) % rows) | 0; g.set(x, yy, ramp(0.3), 50, 110, 150, 1); }
+        for (let y = 0; y < rows; y += 2) for (let x = 0; x < cols; x += 3) g.set(x, y, ramp(0.16), 30, 50, 66, 0);
+        return;
+      }
+      const W = V.C, H = V.R, NF = V.NF, pal = V.pal, idx = V.idx, lut = V.lut;
+      let fi = Math.floor((((t % loopT) + loopT) % loopT) / loopT * NF);
+      if (I.down && I.over) fi = Math.min(NF - 1, Math.max(0, Math.floor(I.nx * NF)));
+      if (fi < 0) fi = 0; else if (fi >= NF) fi = NF - 1;
+      const base = fi * W * H;
+      for (let y = 0; y < H; y++) { const row = base + y * W; for (let x = 0; x < W; x++) { const id = idx[row + x]; const gl = lut[id]; if (gl === 0) continue; const k = id * 3; g.set(x, y, gl, pal[k], pal[k + 1], pal[k + 2], 0); } }
+    }
+    return {
+      cols, rows, loop: loopT, still: o.still != null ? o.still : loopT * 0.3, frame, weight: o.weight || 'bold', wide: o.wide,
+      hint: o.hint || 'drag to scrub the clip',
+      bloom: o.bloom || { strength: 0.85, knee: 0.5, weights: [0.5, 0.7, 0.6, 0.4], exposure: 1.0, spread: 1.0 },
+    };
+  }
+
   root.ASCII = {
-    register, load, defs, Grid, Player, snapshot, newInput, GLYPHS, KANA, gi, idx, ramp, RAMP,
+    register, load, defs, Grid, Player, snapshot, newInput, GLYPHS, KANA, gi, idx, ramp, RAMP, videoDef,
     util: { rng, hash, hash2, h01, clamp, mix, smooth, ease, easeInOut, noise, fbm, b64 },
   };
   if (typeof module !== 'undefined') module.exports = root.ASCII;
