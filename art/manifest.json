@@ -1310,6 +1310,39 @@
     "guns"
    ],
    "description": "A carbine ripping bursts: the bolt hammers back and forth, the muzzle roars a near-constant flash and hot brass streams from the port. Tap to fire a burst, move to aim."
+  },
+  {
+   "slug": "game-pumpkin",
+   "title": "Roblox · Harvest",
+   "date": "2026-12-10",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video",
+    "game"
+   ],
+   "categories": [
+    "games"
+   ],
+   "description": "A Roblox avatar with branching antlers cradles a flaming jack-o'-lantern, rebuilt in true-colour dithered ASCII at 60fps. Drag across the frame to scrub."
+  },
+  {
+   "slug": "logo-sigils",
+   "title": "Sigils",
+   "date": "2026-12-10",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video",
+    "logo"
+   ],
+   "categories": [
+    "abstract"
+   ],
+   "description": "A reel of stark marks — a folded cube, a yin-yang, a winding river, a molecule — flipping past, inverted to glow bright on black and rebuilt in ASCII at 60fps. Drag to scrub the reel."
   }
  ]
 }
