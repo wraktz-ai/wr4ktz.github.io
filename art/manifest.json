@@ -1,6 +1,23 @@
 {
  "pieces": [
   {
+   "slug": "game-injury",
+   "title": "i n j u r y",
+   "date": "2026-12-11",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video",
+    "game"
+   ],
+   "categories": [
+    "games"
+   ],
+   "description": "A run through the Geometry Dash level “injury” — neon spikes, waveforms and strobing geometry streaking past a lone cube, the whole clip rebuilt in true-colour dithered ASCII at 60fps. Drag across it to scrub."
+  },
+  {
    "slug": "cherry-blossom",
    "title": "Cherry Blossom",
    "date": "2026-12-10",
