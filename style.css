@@ -1,7 +1,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 :root{
-  --bg:#07080b;--bg2:#0d0f14;--card:#0f1218cc;--line:#1d222c;--line2:#2a3140;
+  --bg:#000000;--bg2:#0a0c11;--card:#0d1016cc;--line:#1d222c;--line2:#2a3140;
   --fg:#e8ebf1;--muted:#8a93a5;--c1:#6fe3a8;--c2:#f2cd6b;--c3:#f6808a;
   --grad:linear-gradient(100deg,var(--c1),var(--c2) 50%,var(--c3));
   --grad-loop:linear-gradient(100deg,var(--c1),var(--c2) 25%,var(--c3) 50%,var(--c2) 75%,var(--c1));
@@ -43,7 +43,7 @@ code{font-family:var(--mono);font-size:.9em;background:#ffffff0f;padding:.1em .4
 /* nav */
 .nav{position:sticky;top:62px;z-index:20;display:flex;align-items:center;justify-content:space-between;
   padding:14px max(20px,env(safe-area-inset-left)) 14px max(20px,env(safe-area-inset-right));
-  background:#07080bb3;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  background:#000000bf;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
   border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-bottom-color:var(--line)}
 .brand{display:flex;align-items:baseline;gap:6px;text-decoration:none;font-weight:700;letter-spacing:-.01em}
@@ -289,7 +289,7 @@ body.egg-active .egg-slot{visibility:hidden}
 /* ---------- viewer download menu ---------- */
 .dl-wrap{position:relative;display:inline-flex}
 .dl-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;min-width:210px;display:flex;flex-direction:column;gap:2px;padding:6px;
-  border:1px solid var(--line2);border-radius:12px;background:#0d0f14f5;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 50px -10px #000}
+  border:1px solid var(--line2);border-radius:12px;background:#07090df5;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 50px -10px #000}
 .dl-menu button{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:10px 12px;border:0;border-radius:8px;
   background:none;color:var(--fg);font:500 14px/1.2 var(--ui);font-style:italic;text-align:left;cursor:pointer}
 .dl-menu button:hover,.dl-menu button:focus-visible{background:#ffffff12;outline:none}
