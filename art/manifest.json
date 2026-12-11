@@ -1613,7 +1613,7 @@
    "categories": [
     "faces"
    ],
-   "description": "A single blocky avatar face running its whole mood reel — brows-down fury, dashed eyes, a wide-open shout, star-struck eyes and a cheeky tongue — black line-art inverted so the outlines glow on black. Drag across it to scrub."
+   "description": "A single blocky avatar face running its whole mood reel — brows-down fury, dashed eyes, a wide-open shout, star-struck eyes and a cheeky tongue — rebuilt in true-colour ASCII. Drag across it to scrub."
   },
   {
    "slug": "face-reactions",
@@ -1631,7 +1631,7 @@
    "categories": [
     "faces"
    ],
-   "description": "A wide run of blocky faces firing off reactions — pink and blue blush, a dizzy stare, a red X-mark, green anger lines and a bared shout — inverted so the outlines glow on black while the blush and marks keep their colour. Drag across it to scrub."
+   "description": "A wide run of blocky faces firing off reactions — pink and blue blush, a dizzy stare, a red X-mark, green anger lines and a bared shout — rebuilt in true-colour ASCII. Drag across it to scrub."
   },
   {
    "slug": "face-showcase",
@@ -1648,7 +1648,7 @@
    "categories": [
     "faces"
    ],
-   "description": "A reel of classic avatar faces — a fanged green grin, a star-eyed beam, glowing green eyes and a red-star glare — inverted so the line-art glows on black while the eyes and stars keep their colour. Drag across it to scrub."
+   "description": "A reel of classic avatar faces — a fanged green grin, a star-eyed beam, glowing green eyes and a red-star glare — rebuilt in true-colour ASCII. Drag across it to scrub."
   },
   {
    "slug": "blue-hour",
