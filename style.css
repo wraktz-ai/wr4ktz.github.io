@@ -313,3 +313,22 @@ body.egg-active .egg-slot{visibility:hidden}
 .intro-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6fe3a8,#f2cd6b);box-shadow:0 0 8px #6fe3a8}
 html.intro-lock,html.intro-lock body{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){.intro{display:none!important}}
+
+/* ---------- polish ---------- */
+::selection{background:#86cfae40;color:#fff}
+html{scrollbar-color:#1d222c #000;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:#1d222c;border-radius:10px;border:2px solid #000}
+::-webkit-scrollbar-thumb:hover{background:#2a3140}
+.tagline,h2,.lede,.about p{text-wrap:balance}
+.btn.on{border-color:#86cfae;color:#dff5ea;background:#86cfae1a;box-shadow:0 0 14px #86cfae33}
+.chip[aria-pressed="true"]{box-shadow:0 6px 18px -10px #86cfae99}
+.meta h3{letter-spacing:-.005em}
+.foot{color:var(--muted)}
+@media (hover:hover){
+  .card{transition:opacity .7s var(--ease),transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .card.in:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px #86cfae4d}
+  .stats div{transition:border-color .3s,transform .3s var(--ease)}
+  .stats div:hover{border-color:var(--line2);transform:translateY(-2px)}
+}
