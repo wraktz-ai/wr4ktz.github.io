@@ -91,6 +91,9 @@ code{font-family:var(--mono);font-size:.9em;background:#ffffff0f;padding:.1em .4
 .btn.primary{border:0;color:#05060a;font-weight:650;padding:13px 22px;background:var(--grad-loop);background-size:200% 100%;
   box-shadow:0 10px 30px -10px #818cf8aa;animation:sheen 6s linear infinite}
 .btn.primary:hover{box-shadow:0 14px 40px -10px #818cf8dd}
+.btn.create{border:1px solid var(--line2);color:var(--fg);padding:13px 22px;font-weight:600;background:#0f1218;position:relative}
+.btn.create span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.btn.create:hover{border-color:#6fe3a8;color:#fff;box-shadow:0 0 0 1px #6fe3a855,0 10px 30px -12px #6fe3a877}
 .icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);background:#ffffff08;color:var(--fg);cursor:pointer;font-size:14px;transition:background .2s,transform .2s}
 .icon-btn:hover{background:#ffffff14;transform:rotate(90deg)}
 :focus-visible{outline:2px solid var(--c2);outline-offset:2px}
@@ -218,6 +221,8 @@ body:has(dialog[open]){overflow:hidden}
   .lede{font-size:16px;margin-bottom:26px}
   .cta{margin-bottom:36px}
   .btn.primary{width:100%;justify-content:center;padding:15px 22px;font-size:15px}
+  .btn.create{width:100%;justify-content:center;padding:15px 22px;font-size:15px}
+  .cta{flex-direction:column}
   .stats{grid-template-columns:1fr 1fr;gap:10px}
   .stats div{padding:14px 12px;text-align:left}
   .stats div:last-child{grid-column:1/-1}
