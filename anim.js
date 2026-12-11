@@ -158,7 +158,7 @@
     vec3 c = s * uExp + b * uStr;
     c = vec3(1.0) - exp(-c * 1.6) * (1.0 - 0.0);   // soft shoulder, hot cores go white
     c = mix(s * uExp + b * uStr, c, 0.55);
-    c = clamp(c, 0.0, 1.0);
+    c = clamp(c * 1.14, 0.0, 1.0);   // gentle global brightness lift
     o = vec4(c, max(c.r, max(c.g, c.b)));
   }`;
 
@@ -286,7 +286,7 @@
       o.clearRect(0, 0, W, H); o.font = `${this.def.weight || 'bold'} ${fs}px ${MONO}`; o.textAlign = 'center'; o.textBaseline = 'middle';
       for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < cols; x++, i++) {
         if (!ch[i]) continue;
-        o.fillStyle = `rgb(${rgb[i * 3]},${rgb[i * 3 + 1]},${rgb[i * 3 + 2]})`;
+        o.fillStyle = `rgb(${Math.min(255, rgb[i * 3] * 1.14 | 0)},${Math.min(255, rgb[i * 3 + 1] * 1.14 | 0)},${Math.min(255, rgb[i * 3 + 2] * 1.14 | 0)})`;   // gentle global brightness lift
         o.fillText(GLYPHS[ch[i]], (x + 0.5) * cw, (y + 0.5) * lh);
       }
       const c = this.ctx; c.clearRect(0, 0, W, H);
