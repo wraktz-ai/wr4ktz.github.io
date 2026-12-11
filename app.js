@@ -68,15 +68,15 @@
     let w, h, dpr = 1, flakes = [];
     const mk = () => ({
       x: Math.random() * w, y: Math.random() * h,
-      r: (0.7 + Math.random() * 2) * dpr,
-      v: (8 + Math.random() * 20) * dpr,          // fall speed, px/sec
-      ph: Math.random() * 6.2832, amp: (5 + Math.random() * 13) * dpr,
-      a: 0.2 + Math.random() * 0.5,
+      r: (0.6 + Math.random() * 1.6) * dpr,
+      v: (5 + Math.random() * 11) * dpr,          // fall speed, px/sec
+      ph: Math.random() * 6.2832, amp: (4 + Math.random() * 9) * dpr,
+      a: 0.1 + Math.random() * 0.26,
     });
     const resize = () => {
       dpr = Math.min(2, devicePixelRatio || 1);
       w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
-      flakes = Array.from({ length: Math.round(innerWidth / 12) }, mk);
+      flakes = Array.from({ length: Math.round(innerWidth / 30) }, mk);
     };
     resize(); addEventListener('resize', resize);
     let last = 0;
