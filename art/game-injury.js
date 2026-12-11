@@ -2,7 +2,7 @@
    waveforms strobing past a lone cube, rebuilt in true-colour ASCII at 60fps.
    Drag across it to scrub. */
 ASCII.register('game-injury', ASCII.videoDef({
-  cols: 384, rows: 108, fps: 60, nframes: 600, src: 'art/game-injury.bin', wide: true, still: 5.0,
+  cols: 480, rows: 135, fps: 60, nframes: 600, src: 'art/game-injury.bin', wide: true, still: 5.0,
   hint: 'drag to scrub the clip',
   bloom: { strength: 1.16, knee: 0.4, weights: [0.6, 0.92, 0.86, 0.66], exposure: 1.16, spread: 1.24 },
 }));
