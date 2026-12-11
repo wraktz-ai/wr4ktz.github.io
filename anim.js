@@ -451,41 +451,108 @@
   /* ---------- video pieces: lazy-loaded palette-indexed ASCII frames ----------
      src is a .bin: u8 ver, u8 fps, u16 cols, u16 rows, u16 nframes, u16 palSize,
      then palSize*3 palette bytes, then nframes*cols*rows index bytes. Glyph per cell
-     comes from the palette entry's luminance; colour is the palette RGB. */
-  function videoDef(o) {
-    const { cols, rows, fps, nframes, src } = o;
-    const loopT = (nframes / Math.max(1, fps)) * 0.72;
-    const hasFetch = typeof fetch === 'function';
-    function frame(t, g, I = newInput(), S = {}) {
-      if (!S._v) {
-        S._v = { ready: false };
-        if (hasFetch) fetch(src).then((r) => r.arrayBuffer()).then((buf) => {
-          const dv = new DataView(buf); let p = 0;
-          p++; p++;
-          const C = dv.getUint16(p, true); p += 2;
-          const R = dv.getUint16(p, true); p += 2;
-          const NF = dv.getUint16(p, true); p += 2;
-          const PS = dv.getUint16(p, true); p += 2;
-          const pal = new Uint8Array(buf, p, PS * 3); p += PS * 3;
-          const need = NF * C * R, have = buf.byteLength - p;
-          const idxA = new Uint8Array(buf, p, Math.min(need, have));
-          const lut = new Uint8Array(PS);
-          for (let k = 0; k < PS; k++) { const L = (0.299 * pal[k * 3] + 0.587 * pal[k * 3 + 1] + 0.114 * pal[k * 3 + 2]) / 255; lut[k] = ramp(Math.pow(L, 0.82)); }
-          S._v = { ready: true, pal, idx: idxA, lut, C, R, NF };
-        }).catch(() => { S._v.err = 1; });
+     comes from the palette entry's luminance; colour is the palette RGB.
+
+     Clip data is shared per src: every Player showing a clip (gallery card, viewer,
+     Replay) uses ONE download and ONE buffer. Frames stream in and play as they arrive,
+     a failed download retries with backoff instead of sticking on the loading screen,
+     and clips that haven't been drawn for a few seconds are evicted when the cache is
+     over its memory budget (kept tight on touch devices). */
+  const VCACHE = new Map();
+  const vNow = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const VBUDGET = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 160 : 640) * 1048576;
+  const vCat = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; };
+  function vEvict(keep) {
+    let total = 0; for (const e of VCACHE.values()) total += e.bytes;
+    if (total <= VBUDGET) return;
+    const now = vNow();
+    const idle = [...VCACHE.values()].filter((e) => e !== keep && now - e.used > 4000).sort((a, b) => a.used - b.used);
+    for (const e of idle) { if (total <= VBUDGET) break; total -= e.bytes; VCACHE.delete(e.src); if (e.ctl) e.ctl.abort(); }
+  }
+  function vClip(src) {
+    let e = VCACHE.get(src);
+    if (!e) {
+      e = { src, C: 0, R: 0, NF: 0, pal: null, lut: null, idx: null, loaded: 0, prog: 0, done: false, bytes: 0, used: 0, tries: 0, busy: false, retryAt: 0, ctl: null };
+      VCACHE.set(src, e);
+    }
+    e.used = vNow();
+    if (!e.done && !e.busy && e.used >= e.retryAt) vFetch(e);
+    return e;
+  }
+  // append one streamed chunk: parse header + palette once, then copy frame bytes in place
+  function vTake(e, st, chunk) {
+    if (st.head !== true) {
+      const h = st.head ? vCat(st.head, chunk) : chunk;
+      if (h.length < 10) { st.head = h; return; }
+      const dv = new DataView(h.buffer, h.byteOffset, h.byteLength);
+      const C = dv.getUint16(2, true), R = dv.getUint16(4, true), NF = dv.getUint16(6, true), PS = dv.getUint16(8, true);
+      const H = 10 + PS * 3;
+      if (h.length < H) { st.head = h; return; }
+      if (!e.idx || e.C !== C || e.R !== R || e.idx.length !== NF * C * R) {   // a retry reuses the same buffer
+        e.C = C; e.R = R; e.NF = NF; e.pal = h.slice(10, H); e.lut = new Uint8Array(PS);
+        for (let k = 0; k < PS; k++) { const L = (0.299 * e.pal[k * 3] + 0.587 * e.pal[k * 3 + 1] + 0.114 * e.pal[k * 3 + 2]) / 255; e.lut[k] = ramp(Math.pow(L, 0.82)); }
+        e.idx = new Uint8Array(NF * C * R); e.bytes = e.idx.length; e.loaded = 0; e.prog = 0;
+        vEvict(e);
       }
-      const V = S._v;
-      if (!V.ready) {
+      st.head = true; chunk = h.subarray(H);
+    }
+    const n = Math.min(chunk.length, e.idx.length - st.w);
+    if (n > 0) { e.idx.set(n === chunk.length ? chunk : chunk.subarray(0, n), st.w); st.w += n; }
+    const F = e.C * e.R, lf = F ? Math.floor(st.w / F) : 0;
+    if (e.idx.length) e.prog = Math.max(e.prog, st.w / e.idx.length);
+    if (lf > e.loaded) e.loaded = lf;     // a retry rewrites identical bytes, so frames already shown stay valid
+  }
+  async function vFetch(e) {
+    if (typeof fetch !== 'function') { e.done = true; return; }
+    e.busy = true; e.tries++;
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null; e.ctl = ctl;
+    const st = { head: null, w: 0 };
+    try {
+      const r = await fetch(e.src, ctl ? { signal: ctl.signal } : undefined);
+      if (!r.ok) throw new Error(`${r.status} ${e.src}`);
+      const rd = r.body && r.body.getReader ? r.body.getReader() : null;
+      if (rd) for (;;) { const { done, value } = await rd.read(); if (done) break; vTake(e, st, value); }
+      else vTake(e, st, new Uint8Array(await r.arrayBuffer()));
+      if (!e.idx) throw new Error(`no frames in ${e.src}`);
+      if (e.loaded < e.NF) e.NF = Math.max(1, e.loaded);     // short file: play what's there
+      e.done = true; e.prog = 1;
+    } catch (err) {
+      if (VCACHE.get(e.src) !== e) return;                   // evicted while loading
+      e.retryAt = vNow() + Math.min(30000, 1500 * 2 ** Math.min(5, e.tries - 1));
+    } finally { e.busy = false; e.ctl = null; }
+  }
+  // thin progress rule along the bottom row while a clip is still arriving
+  function vBar(g, cols, rows, p) {
+    if (!(p > 0)) return;
+    const n = Math.round(cols * Math.min(1, p)), y = rows - 1;
+    for (let x = 0; x < cols; x++) {
+      if (x < n) g.set(x, y, ramp(0.5), 134, 207, 174, 3); else g.set(x, y, ramp(0.14), 34, 48, 44, 3);
+    }
+  }
+  function videoDef(o) {
+    // touch phones get the lighter rendition when a piece ships one (same clip + timing)
+    const phone = !!o.mobile && typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
+      && typeof screen !== 'undefined' && Math.min(screen.width, screen.height) < 600;
+    const v = phone ? Object.assign({}, o, o.mobile) : o;
+    const { cols, rows, fps, nframes, src } = v;
+    const loopT = (nframes / Math.max(1, fps)) * 0.72;
+    function frame(t, g, I = newInput()) {
+      const V = vClip(src);
+      if (!V.loaded) {
         for (let x = 0; x < cols; x++) { const yy = ((t * 10) % rows) | 0; g.set(x, yy, ramp(0.3), 50, 110, 150, 1); }
         for (let y = 0; y < rows; y += 2) for (let x = 0; x < cols; x += 3) g.set(x, y, ramp(0.16), 30, 50, 66, 0);
+        vBar(g, cols, rows, V.prog);
         return;
       }
       const W = V.C, H = V.R, NF = V.NF, pal = V.pal, idx = V.idx, lut = V.lut;
       let fi = Math.floor((((t % loopT) + loopT) % loopT) / loopT * NF);
       if (I.down && I.over) fi = Math.min(NF - 1, Math.max(0, Math.floor(I.nx * NF)));
       if (fi < 0) fi = 0; else if (fi >= NF) fi = NF - 1;
+      const buffering = fi >= V.loaded;
+      if (buffering) fi = V.loaded - 1;                        // hold the newest frame until more arrives
       const base = fi * W * H;
       for (let y = 0; y < H; y++) { const row = base + y * W; for (let x = 0; x < W; x++) { const id = idx[row + x]; const gl = lut[id]; if (gl === 0) continue; const k = id * 3; g.set(x, y, gl, pal[k], pal[k + 1], pal[k + 2], 0); } }
+      if (buffering && !V.done) vBar(g, cols, rows, V.prog);
     }
     return {
       cols, rows, loop: loopT, still: o.still != null ? o.still : loopT * 0.3, frame, weight: o.weight || 'bold', wide: o.wide,
@@ -496,6 +563,8 @@
 
   root.ASCII = {
     register, load, defs, Grid, Player, snapshot, newInput, GLYPHS, KANA, gi, idx, ramp, RAMP, videoDef,
+    // read-only view of the shared clip cache (handy in the console when a clip won't load)
+    videoStats: () => [...VCACHE.values()].map((e) => ({ src: e.src, frames: `${e.loaded}/${e.NF}`, done: e.done, tries: e.tries, MB: +(e.bytes / 1048576).toFixed(1) })),
     util: { rng, hash, hash2, h01, clamp, mix, smooth, ease, easeInOut, noise, fbm, b64 },
   };
   if (typeof module !== 'undefined') module.exports = root.ASCII;
