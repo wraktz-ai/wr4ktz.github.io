@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wr4ktz · ASCII Sandbox</title>
+<meta name="description" content="Turn images, webcam, text and live effects into ASCII art. A playground for the wr4ktz ASCII studio.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  .sb-wrap{max-width:1280px;margin:0 auto;padding:24px clamp(14px,4vw,40px) 80px}
+  .sb-head{margin:8px 0 18px}
+  .sb-head h1{font-style:italic;font-weight:800;letter-spacing:-.02em;font-size:clamp(28px,5vw,46px);margin:0 0 6px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .sb-head p{color:var(--muted);margin:0;max-width:62ch}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+  .tab{font-family:var(--mono);font-size:13px;font-style:normal;color:var(--muted);background:var(--bg2);
+    border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;transition:.18s}
+  .tab:hover{color:var(--fg);border-color:var(--line2)}
+  .tab[aria-selected="true"]{color:#07080b;background:var(--grad);border-color:transparent;font-weight:700}
+  .panel{display:none}
+  .panel.on{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}
+  @media(max-width:860px){.panel.on{grid-template-columns:1fr}}
+  .controls{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:78px}
+  @media(max-width:860px){.controls{position:static}}
+  .ctl{margin:0 0 16px}
+  .ctl:last-child{margin-bottom:0}
+  .ctl label{display:block;font-size:12px;font-family:var(--mono);font-style:normal;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+  .ctl label .val{float:right;color:var(--c2);text-transform:none}
+  input[type=range]{width:100%;accent-color:var(--c1);height:4px}
+  select,input[type=text],textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--fg);
+    border:1px solid var(--line2);border-radius:9px;padding:9px 11px;font:14px var(--ui);font-style:normal}
+  textarea{font-family:var(--mono);resize:vertical;min-height:70px}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row>*{flex:1}
+  .toggles{display:flex;flex-wrap:wrap;gap:8px}
+  .chk{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--fg);cursor:pointer;
+    font-family:var(--mono);font-style:normal;background:var(--bg);border:1px solid var(--line2);
+    border-radius:8px;padding:7px 10px}
+  .chk input{accent-color:var(--c1)}
+  .btn{font-family:var(--mono);font-style:normal;font-size:13px;color:var(--fg);background:var(--bg);
+    border:1px solid var(--line2);border-radius:9px;padding:9px 14px;cursor:pointer;transition:.18s}
+  .btn:hover{border-color:var(--c1);color:#fff}
+  .btn.primary{background:var(--grad);color:#07080b;border-color:transparent;font-weight:700}
+  .btn.sm{padding:7px 11px;font-size:12px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .stage{background:#000;border:1px solid var(--line);border-radius:16px;min-height:340px;
+    display:grid;place-items:center;overflow:hidden;position:relative;padding:10px}
+  .stage canvas{max-width:100%;max-height:72vh;display:block;image-rendering:auto;border-radius:8px}
+  .drop{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);
+    font-family:var(--mono);font-style:normal;font-size:14px;pointer-events:none;padding:24px}
+  .drop.hide{display:none}
+  .drop b{color:var(--fg)}
+  .stage.dragover{border-color:var(--c1);box-shadow:0 0 0 2px var(--c1) inset}
+  .hint{font-size:12px;color:var(--muted);font-family:var(--mono);font-style:normal;margin-top:10px}
+  .glyphpick{display:flex;flex-wrap:wrap;gap:4px}
+  .glyphpick button{font-family:var(--mono);font-size:15px;width:30px;height:30px;line-height:1;
+    background:var(--bg);border:1px solid var(--line2);color:var(--fg);border-radius:7px;cursor:pointer}
+  .glyphpick button[aria-pressed="true"]{border-color:var(--c1);color:var(--c1);background:#6fe3a81a}
+  .swatches{display:flex;flex-wrap:wrap;gap:6px}
+  .swatches button{width:26px;height:26px;border-radius:7px;border:2px solid transparent;cursor:pointer}
+  .swatches button[aria-pressed="true"]{border-color:#fff}
+  .cam-note{font-size:12px;color:var(--c3);font-family:var(--mono);font-style:normal;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html#top" aria-label="wr4ktz home">
+    <span class="brand-mark">▓</span><span>wr4ktz</span><span class="brand-sub">/ascii</span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#about">About</a>
+    <a href="sandbox.html" aria-current="page" style="color:var(--fg);background:#ffffff0d">Sandbox</a>
+  </nav>
+</header>
+
+<main class="sb-wrap" id="top">
+  <div class="sb-head">
+    <h1>ASCII Sandbox</h1>
+    <p>Make your own. Drop an image or go live on webcam, paint on a grid, turn text into a banner, or play with the effects engine — then grab it as a PNG or raw text.</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="image" aria-selected="true">◐ Image / Webcam</button>
+    <button class="tab" role="tab" data-tab="draw" aria-selected="false">✎ Draw</button>
+    <button class="tab" role="tab" data-tab="text" aria-selected="false">A Text banner</button>
+    <button class="tab" role="tab" data-tab="fx" aria-selected="false">✦ Effects</button>
+  </div>
+
+  <!-- IMAGE / WEBCAM -->
+  <section class="panel on" data-panel="image">
+    <div class="controls">
+      <div class="ctl">
+        <label>Source</label>
+        <div class="actions">
+          <button class="btn sm" id="im-file">Upload</button>
+          <button class="btn sm" id="im-cam">Webcam</button>
+          <button class="btn sm" id="im-sample">Sample</button>
+        </div>
+        <input type="file" id="im-input" accept="image/*" hidden>
+        <div class="cam-note" id="im-camnote">● live — click Webcam again to stop</div>
+      </div>
+      <div class="ctl"><label>Resolution <span class="val" id="im-colsv">140</span></label>
+        <input type="range" id="im-cols" min="40" max="260" value="140" step="2"></div>
+      <div class="ctl"><label>Character set</label>
+        <select id="im-ramp"></select></div>
+      <div class="ctl"><label>Contrast <span class="val" id="im-conv">1.0</span></label>
+        <input type="range" id="im-con" min="0.3" max="2.5" value="1" step="0.05"></div>
+      <div class="ctl"><label>Brightness <span class="val" id="im-briv">0</span></label>
+        <input type="range" id="im-bri" min="-100" max="100" value="0" step="2"></div>
+      <div class="ctl"><label>Glow <span class="val" id="im-glowv">0.4</span></label>
+        <input type="range" id="im-glow" min="0" max="1.5" value="0.4" step="0.05"></div>
+      <div class="ctl"><label>Options</label>
+        <div class="toggles">
+          <label class="chk"><input type="checkbox" id="im-color" checked> color</label>
+          <label class="chk"><input type="checkbox" id="im-invert"> invert</label>
+        </div></div>
+      <div class="ctl actions">
+        <button class="btn primary sm" id="im-png">Save PNG</button>
+        <button class="btn sm" id="im-copy">Copy text</button>
+        <button class="btn sm" id="im-txt">.txt</button>
+      </div>
+    </div>
+    <div>
+      <div class="stage" id="im-stage">
+        <canvas id="im-canvas" width="900" height="600"></canvas>
+        <div class="drop" id="im-drop"><div><b>Drop an image here</b><br>or use Upload / Webcam / Sample</div></div>
+      </div>
+      <p class="hint">Tip: higher resolution = more detail but bigger output. Webcam runs entirely in your browser.</p>
+    </div>
+  </section>
+
+  <!-- DRAW -->
+  <section class="panel" data-panel="draw">
+    <div class="controls">
+      <div class="ctl"><label>Grid <span class="val" id="dr-sizev">60 × 30</span></label>
+        <input type="range" id="dr-size" min="20" max="120" value="60" step="2"></div>
+      <div class="ctl"><label>Brush</label>
+        <div class="glyphpick" id="dr-glyphs"></div></div>
+      <div class="ctl"><label>Custom glyph</label>
+        <input type="text" id="dr-custom" maxlength="1" placeholder="type any character"></div>
+      <div class="ctl"><label>Color</label>
+        <div class="swatches" id="dr-colors"></div>
+        <input type="color" id="dr-colorpick" value="#6fe3a8" style="margin-top:8px;width:100%;height:34px;background:var(--bg);border:1px solid var(--line2);border-radius:8px"></div>
+      <div class="ctl"><label>Brush size <span class="val" id="dr-brushv">1</span></label>
+        <input type="range" id="dr-brush" min="1" max="6" value="1" step="1"></div>
+      <div class="ctl actions">
+        <button class="btn sm" id="dr-erase" aria-pressed="false">Eraser</button>
+        <button class="btn sm" id="dr-clear">Clear</button>
+      </div>
+      <div class="ctl actions">
+        <button class="btn primary sm" id="dr-png">Save PNG</button>
+        <button class="btn sm" id="dr-copy">Copy text</button>
+        <button class="btn sm" id="dr-txt">.txt</button>
+      </div>
+    </div>
+    <div>
+      <div class="stage" id="dr-stage"><canvas id="dr-canvas" width="900" height="500"></canvas></div>
+      <p class="hint">Click or drag to paint. Pick a glyph + color, or type a custom character.</p>
+    </div>
+  </section>
+
+  <!-- TEXT -->
+  <section class="panel" data-panel="text">
+    <div class="controls">
+      <div class="ctl"><label>Text</label>
+        <textarea id="tx-text" maxlength="60">WR4KTZ</textarea></div>
+      <div class="ctl"><label>Font</label>
+        <select id="tx-font">
+          <option value="900 1px 'Arial Black',Arial,sans-serif">Heavy sans</option>
+          <option value="800 1px Georgia,serif">Serif</option>
+          <option value="700 1px 'Courier New',monospace">Mono</option>
+          <option value="900 1px Impact,'Arial Black',sans-serif">Impact</option>
+        </select></div>
+      <div class="ctl"><label>Density <span class="val" id="tx-colsv">120</span></label>
+        <input type="range" id="tx-cols" min="40" max="220" value="120" step="2"></div>
+      <div class="ctl"><label>Character set</label>
+        <select id="tx-ramp"></select></div>
+      <div class="ctl"><label>Glow <span class="val" id="tx-glowv">0.6</span></label>
+        <input type="range" id="tx-glow" min="0" max="1.5" value="0.6" step="0.05"></div>
+      <div class="ctl"><label>Color</label>
+        <select id="tx-color">
+          <option value="grad">Gradient (brand)</option>
+          <option value="c1">Mint</option>
+          <option value="c2">Gold</option>
+          <option value="c3">Coral</option>
+          <option value="white">White</option>
+        </select></div>
+      <div class="ctl actions">
+        <button class="btn primary sm" id="tx-png">Save PNG</button>
+        <button class="btn sm" id="tx-copy">Copy text</button>
+        <button class="btn sm" id="tx-txt">.txt</button>
+      </div>
+    </div>
+    <div>
+      <div class="stage" id="tx-stage"><canvas id="tx-canvas" width="900" height="300"></canvas></div>
+      <p class="hint">Type above — it's rendered to pixels, then re-drawn in characters.</p>
+    </div>
+  </section>
+
+  <!-- EFFECTS -->
+  <section class="panel" data-panel="fx">
+    <div class="controls">
+      <div class="ctl"><label>Effect</label>
+        <select id="fx-kind">
+          <option value="matrix">Matrix rain</option>
+          <option value="waves">Glyph waves</option>
+          <option value="life">Game of life</option>
+        </select></div>
+      <div class="ctl"><label>Density <span class="val" id="fx-colsv">110</span></label>
+        <input type="range" id="fx-cols" min="40" max="220" value="110" step="2"></div>
+      <div class="ctl"><label>Speed <span class="val" id="fx-spdv">1.0</span></label>
+        <input type="range" id="fx-spd" min="0.2" max="3" value="1" step="0.1"></div>
+      <div class="ctl"><label>Glow <span class="val" id="fx-glowv">0.6</span></label>
+        <input type="range" id="fx-glow" min="0" max="1.5" value="0.6" step="0.05"></div>
+      <div class="ctl"><label>Palette</label>
+        <select id="fx-pal">
+          <option value="mint">Mint</option>
+          <option value="amber">Amber</option>
+          <option value="violet">Violet</option>
+          <option value="ice">Ice</option>
+          <option value="brand">Brand gradient</option>
+        </select></div>
+      <div class="ctl actions">
+        <button class="btn sm" id="fx-play" aria-pressed="true">Pause</button>
+        <button class="btn primary sm" id="fx-png">Screenshot</button>
+      </div>
+    </div>
+    <div>
+      <div class="stage" id="fx-stage"><canvas id="fx-canvas" width="900" height="520"></canvas></div>
+      <p class="hint">Click the canvas (matrix/waves) to splash. Life: click to toggle cells.</p>
+    </div>
+  </section>
+</main>
+
+<script src="sandbox.js" defer></script>
+</body>
+</html>
