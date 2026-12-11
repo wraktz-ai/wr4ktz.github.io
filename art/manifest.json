@@ -1393,6 +1393,66 @@
     "cars"
    ],
    "description": "A sedan idling in a suburban driveway under a deep-violet dusk sky, a bare tree in silhouette and headlights burning, rebuilt in true-colour dithered ASCII at 60 fps. Drag across the frame to scrub the clip."
+  },
+  {
+   "slug": "face-violet",
+   "title": "Vampire · Violet",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "face",
+    "roblox"
+   ],
+   "categories": [
+    "faces"
+   ],
+   "description": "The Roblox vampire face — fanged mouth, angry brows and violet eyes — rebuilt in true-colour ASCII, inverted so the line-art glows on black."
+  },
+  {
+   "slug": "face-frost",
+   "title": "Vampire · Frost",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "face",
+    "roblox"
+   ],
+   "categories": [
+    "faces"
+   ],
+   "description": "The Roblox vampire face with icy blue eyes and bared fangs, rebuilt in true-colour inverted ASCII."
+  },
+  {
+   "slug": "face-blood",
+   "title": "Vampire · Blood",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "face",
+    "roblox"
+   ],
+   "categories": [
+    "faces"
+   ],
+   "description": "The Roblox vampire face with blood-red eyes and bared fangs, rebuilt in true-colour inverted ASCII."
+  },
+  {
+   "slug": "face-epic",
+   "title": "Epic Face",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "face",
+    "roblox"
+   ],
+   "categories": [
+    "faces"
+   ],
+   "description": "The classic epic smiley with its big grin and pink tongue, rebuilt in true-colour inverted ASCII."
   }
  ]
 }
