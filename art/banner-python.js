@@ -1,4 +1,4 @@
-/* "Python" — Creation-of-Adam hands reaching for the Python logo, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok. */
+/* "Python" — Creation-of-Adam hands reaching for the Python logo, rebuilt in true-colour ASCII. */
 ASCII.register('banner-python', ASCII.videoDef({
   cols: 280, rows: 79, fps: 30, nframes: 300, src: 'art/banner-python.bin', wide: true, still: 6.0,
   hint: 'drag to scrub the clip',
