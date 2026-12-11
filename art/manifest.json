@@ -15,7 +15,8 @@
    "categories": [
     "games"
    ],
-   "description": "A run through the Geometry Dash level “injury” — neon spikes, waveforms and strobing geometry streaking past a lone cube, the whole clip rebuilt in true-colour dithered ASCII at 60fps. Drag across it to scrub."
+   "description": "A run through the Geometry Dash level “injury” — neon spikes, waveforms and strobing geometry streaking past a lone cube, the whole clip rebuilt in true-colour dithered ASCII at 60fps. Drag across it to scrub.",
+   "audio": "art/game-injury.mp3"
   },
   {
    "slug": "cherry-blossom",

@@ -304,9 +304,29 @@
   $('#sort').addEventListener('change', render);
 
   /* ---------- viewer ---------- */
-  const dlg = $('#viewer'), vArt = $('#v-art'), scan = $('.scan'), vFps = $('#v-fps');
+  const dlg = $('#viewer'), vArt = $('#v-art'), scan = $('.scan'), vFps = $('#v-fps'), vMute = $('#v-mute');
   let vCanvas = $('#v-canvas');
   let current = null, vPlayer = null;
+
+  /* ---------- soundtrack: pieces that ship a song (iOS silent-switch-proof <audio>) ---------- */
+  let vAudio = null, muted = localStorage.getItem('wr4ktz-muted') === '1';
+  const ensureAudio = () => (vAudio ||= (() => {
+    const a = Object.assign(new Audio(), { loop: true, preload: 'auto' });
+    a.hidden = true; a.setAttribute('aria-hidden', 'true'); document.body.appendChild(a); return a;
+  })());
+  function applyMute() {
+    if (vAudio) vAudio.muted = muted;
+    if (vMute) { vMute.textContent = muted ? '♪ Sound off' : '♪ Sound on'; vMute.setAttribute('aria-pressed', muted ? 'false' : 'true'); vMute.classList.toggle('on', !muted); }
+  }
+  function startAudio() {
+    if (!current?.audio || !vAudio) return;
+    try { vAudio.currentTime = 0; const pr = vAudio.play(); if (pr) pr.catch(() => {}); } catch {}
+  }
+  function stopAudio() { if (vAudio) { try { vAudio.pause(); } catch {} } }
+  if (vMute) vMute.onclick = () => {
+    muted = !muted; localStorage.setItem('wr4ktz-muted', muted ? '1' : '0'); applyMute();
+    if (!muted && current?.audio && vAudio && vAudio.paused) startAudio();
+  };
   let renderFps = Math.max(60, +localStorage.getItem('wr4ktz-fps') || 60);   // 60 or 120, remembered across pieces
   function applyFps() {
     if (vFps) { vFps.textContent = `${renderFps} fps`; vFps.setAttribute('aria-pressed', renderFps >= 120 ? 'true' : 'false'); vFps.classList.toggle('on', renderFps >= 120); }
@@ -319,6 +339,7 @@
     scan.classList.remove('go'); void scan.offsetWidth; scan.classList.add('go');
     if (vPlayer) vPlayer.restart();
     else decode(vArt, current.art, { duration: 1400, sweep: 0.85 });
+    startAudio();
   }
   function sizeViewer() {
     const stage = $('.v-stage');
@@ -336,6 +357,8 @@
     const p = pieces.find((x) => x.slug === slug);
     if (!p) return;
     current = p;
+    stopAudio();
+    if (p.audio) { const a = ensureAudio(); if (a.getAttribute('src') !== p.audio) a.src = p.audio; a.volume = 0.9; applyMute(); }
     $('#v-title').textContent = p.title;
     const lines = p.art.split('\n');
     $('#v-meta').textContent = [fmtDate(p.date), `${Math.max(...lines.map((l) => l.length))}×${lines.length}`, p.description].filter(Boolean).join(' · ');
@@ -348,6 +371,7 @@
     if (p.def) { vPlayer = new ASCII.Player(vCanvas, p.def, { fps: renderFps, maxPixels: 8.3e6, interact: 'full' }); vArt.textContent = ''; }
     else vArt.textContent = p.art;
     if (vFps) vFps.hidden = !p.def;
+    if (vMute) vMute.hidden = !p.audio;
     applyFps();
     setDownload();
     if (!dlg.open) dlg.showModal();
@@ -486,8 +510,9 @@ ASCII.load(${JSON.stringify(p.slug)}).then(function (def) {
     save(blob, `${p.slug}.${VIDEO_EXT}`);
     toast(`Video saved (${(blob.size / 1048576).toFixed(1)} MB)`);
   }
-  function closeViewer() { dlg.close(); }
+  function closeViewer() { stopAudio(); dlg.close(); }
   dlg.addEventListener('close', () => { recording?.cancel(); closeMenu(); if (vPlayer) { vPlayer.dispose(); vPlayer = null; } players.forEach((pl) => pl.visible && !document.hidden && pl.start()); if (location.hash.startsWith('#art/')) history.replaceState(null, '', location.pathname + location.search); });
+  dlg.addEventListener('close', stopAudio);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) closeViewer(); });
   $('#v-close').onclick = closeViewer;
   (() => { // phones: drag the header down to dismiss
