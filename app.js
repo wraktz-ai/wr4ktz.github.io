@@ -163,7 +163,7 @@
   /* ---------- gallery ---------- */
   const grid = $('#grid'), empty = $('#empty'), catsEl = $('#cats');
   let pieces = [];
-  const CATS = [['nature', 'Nature'], ['space', 'Space'], ['3d', '3D'], ['scifi', 'Sci-Fi'], ['abstract', 'Abstract'], ['retro', 'Retro'], ['games', 'Games'], ['cars', 'Cars'], ['guns', 'Guns'], ['faces', 'Faces'], ['banners', 'Banners'], ['classic', 'Classics'], ['holiday', 'Holiday']];
+  const CATS = [['nature', 'Nature'], ['space', 'Space'], ['3d', '3D'], ['scifi', 'Sci-Fi'], ['abstract', 'Abstract'], ['retro', 'Retro'], ['games', 'Games'], ['cars', 'Cars'], ['guns', 'Guns'], ['faces', 'Faces'], ['anime', 'Anime'], ['banners', 'Banners'], ['classic', 'Classics'], ['holiday', 'Holiday']];
   const CAT_LABEL = Object.fromEntries(CATS);
   let activeCat = new URLSearchParams(location.search).get('c') || 'all';
 

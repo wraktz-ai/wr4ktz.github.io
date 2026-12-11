@@ -1597,6 +1597,90 @@
     "abstract"
    ],
    "description": "A column of light falling as a shimmering beam of characters, re-rendered in true-colour ASCII."
+  },
+  {
+   "slug": "face-expressions",
+   "title": "Roblox · Expressions",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video",
+    "face",
+    "roblox"
+   ],
+   "categories": [
+    "faces"
+   ],
+   "description": "A single blocky avatar face running its whole mood reel — brows-down fury, dashed eyes, a wide-open shout, star-struck eyes and a cheeky tongue — black line-art inverted so the outlines glow on black. Drag across it to scrub."
+  },
+  {
+   "slug": "face-reactions",
+   "title": "Roblox · Reactions",
+   "date": "2026-12-11",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video",
+    "face",
+    "roblox"
+   ],
+   "categories": [
+    "faces"
+   ],
+   "description": "A wide run of blocky faces firing off reactions — pink and blue blush, a dizzy stare, a red X-mark, green anger lines and a bared shout — inverted so the outlines glow on black while the blush and marks keep their colour. Drag across it to scrub."
+  },
+  {
+   "slug": "face-showcase",
+   "title": "Roblox · Showcase",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video",
+    "face",
+    "roblox"
+   ],
+   "categories": [
+    "faces"
+   ],
+   "description": "A reel of classic avatar faces — a fanged green grin, a star-eyed beam, glowing green eyes and a red-star glare — inverted so the line-art glows on black while the eyes and stars keep their colour. Drag across it to scrub."
+  },
+  {
+   "slug": "blue-hour",
+   "title": "Blue Hour",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video"
+   ],
+   "categories": [
+    "nature"
+   ],
+   "description": "A snow-covered village road at dusk — lamp posts and peaked cabins fading into falling snow while two figures walk off into the blue — rebuilt in true-colour ASCII at 60 fps. Drag across the frame to scrub."
+  },
+  {
+   "slug": "ghoul",
+   "title": "Ghoul",
+   "date": "2026-12-11",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video",
+    "anime"
+   ],
+   "categories": [
+    "anime"
+   ],
+   "description": "A white-haired figure surfacing out of the dark, one eye burning crimson, rebuilt wide in true-colour ASCII on pure black. Drag across the frame to scrub."
   }
  ]
 }
