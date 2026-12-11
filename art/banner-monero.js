@@ -1,4 +1,4 @@
-/* "Monero" — Creation-of-Adam hands reaching for a spinning Monero coin, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok. */
+/* "Monero" — Creation-of-Adam hands reaching for a spinning Monero coin, rebuilt in true-colour ASCII. */
 ASCII.register('banner-monero', ASCII.videoDef({
   cols: 280, rows: 79, fps: 30, nframes: 300, src: 'art/banner-monero.bin', wide: true, still: 6.0,
   hint: 'drag to scrub the clip',

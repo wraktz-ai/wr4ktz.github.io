@@ -1,4 +1,4 @@
-/* "Bugatti" — Creation-of-Adam hands reaching for the Bugatti EB emblem, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok. */
+/* "Bugatti" — Creation-of-Adam hands reaching for the Bugatti EB emblem, rebuilt in true-colour ASCII. */
 ASCII.register('banner-bugatti', ASCII.videoDef({
   cols: 280, rows: 79, fps: 30, nframes: 300, src: 'art/banner-bugatti.bin', wide: true, still: 6.0,
   hint: 'drag to scrub the clip',

@@ -1,4 +1,4 @@
-/* "Bitcoin" — Creation-of-Adam hands reaching for a spinning Bitcoin coin, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok. */
+/* "Bitcoin" — Creation-of-Adam hands reaching for a spinning Bitcoin coin, rebuilt in true-colour ASCII. */
 ASCII.register('banner-bitcoin', ASCII.videoDef({
   cols: 280, rows: 79, fps: 30, nframes: 300, src: 'art/banner-bitcoin.bin', wide: true, still: 6.0,
   hint: 'drag to scrub the clip',

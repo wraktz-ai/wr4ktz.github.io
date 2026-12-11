@@ -1,4 +1,4 @@
-/* "Golden Apple" — Creation-of-Adam hands reaching for a blazing Minecraft golden apple, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok. */
+/* "Golden Apple" — Creation-of-Adam hands reaching for a blazing Minecraft golden apple, rebuilt in true-colour ASCII. */
 ASCII.register('banner-apple', ASCII.videoDef({
   cols: 280, rows: 79, fps: 30, nframes: 300, src: 'art/banner-apple.bin', wide: true, still: 6.0,
   hint: 'drag to scrub the clip',

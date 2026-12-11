@@ -1,4 +1,4 @@
-/* "Frozen Horns" — Creation-of-Adam hands reaching for the icy Frozen Horns of the Frigid Planes, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok. */
+/* "Frozen Horns" — Creation-of-Adam hands reaching for the icy Frozen Horns of the Frigid Planes, rebuilt in true-colour ASCII. */
 ASCII.register('banner-horns', ASCII.videoDef({
   cols: 280, rows: 79, fps: 30, nframes: 300, src: 'art/banner-horns.bin', wide: true, still: 6.0,
   hint: 'drag to scrub the clip',

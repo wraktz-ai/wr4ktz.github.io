@@ -1,4 +1,4 @@
-/* "Beam" — A column of light falling as a shimmering beam of characters, re-rendered in true-colour ASCII. Source clip: @textmode on TikTok. */
+/* "Beam" — A column of light falling as a shimmering beam of characters, re-rendered in true-colour ASCII. */
 ASCII.register('ascii-beam', ASCII.videoDef({
   cols: 150, rows: 133, fps: 30, nframes: 215, src: 'art/ascii-beam.bin', still: 4.3,
   hint: 'drag to scrub the clip',
