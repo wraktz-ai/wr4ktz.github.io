@@ -1666,6 +1666,23 @@
     "anime"
    ],
    "description": "A white-haired figure surfacing out of the dark, one eye burning crimson, rebuilt wide in true-colour ASCII on pure black. Drag across the frame to scrub."
+  },
+  {
+   "slug": "car-overcast",
+   "title": "Overcast Vette",
+   "date": "2026-12-11",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video",
+    "cars"
+   ],
+   "categories": [
+    "cars"
+   ],
+   "description": "A C5 Corvette alone on an open lot under a flat grey winter sky, bare trees on the horizon and the tail-lights burning through the dusk, rebuilt wide frame by frame in true-colour ASCII. Drag across the frame to scrub."
   }
  ]
 }
