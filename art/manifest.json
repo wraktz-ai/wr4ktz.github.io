@@ -1453,6 +1453,149 @@
     "faces"
    ],
    "description": "The classic epic smiley with its big grin and pink tongue, rebuilt in true-colour inverted ASCII."
+  },
+  {
+   "slug": "banner-cross",
+   "title": "Cross",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video"
+   ],
+   "categories": [
+    "banners"
+   ],
+   "description": "Two hands reaching toward a gleaming cross in the style of Michelangelo's Creation of Adam, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok.",
+   "wide": true
+  },
+  {
+   "slug": "banner-apple",
+   "title": "Golden Apple",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video"
+   ],
+   "categories": [
+    "banners"
+   ],
+   "description": "Creation-of-Adam hands reaching for a blazing Minecraft golden apple, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok.",
+   "wide": true
+  },
+  {
+   "slug": "banner-horns",
+   "title": "Frozen Horns",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video"
+   ],
+   "categories": [
+    "banners"
+   ],
+   "description": "Creation-of-Adam hands reaching for the icy Frozen Horns of the Frigid Planes, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok.",
+   "wide": true
+  },
+  {
+   "slug": "banner-bitcoin",
+   "title": "Bitcoin",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video"
+   ],
+   "categories": [
+    "banners"
+   ],
+   "description": "Creation-of-Adam hands reaching for a spinning Bitcoin coin, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok.",
+   "wide": true
+  },
+  {
+   "slug": "banner-monero",
+   "title": "Monero",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video"
+   ],
+   "categories": [
+    "banners"
+   ],
+   "description": "Creation-of-Adam hands reaching for a spinning Monero coin, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok.",
+   "wide": true
+  },
+  {
+   "slug": "banner-python",
+   "title": "Python",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video"
+   ],
+   "categories": [
+    "banners"
+   ],
+   "description": "Creation-of-Adam hands reaching for the Python logo, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok.",
+   "wide": true
+  },
+  {
+   "slug": "banner-bugatti",
+   "title": "Bugatti",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video"
+   ],
+   "categories": [
+    "banners"
+   ],
+   "description": "Creation-of-Adam hands reaching for the Bugatti EB emblem, rebuilt in true-colour ASCII. Source clip: @yourcopiumdealer on TikTok.",
+   "wide": true
+  },
+  {
+   "slug": "ascii-reaper",
+   "title": "Reaper",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video"
+   ],
+   "categories": [
+    "abstract"
+   ],
+   "description": "A dense monochrome engraving of a skull mandala wreathed in hands and foliage, re-rendered in the gallery's ASCII. Source clip: @mt_7h2 on TikTok.",
+   "wide": true
+  },
+  {
+   "slug": "ascii-beam",
+   "title": "Beam",
+   "date": "2026-12-11",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "video"
+   ],
+   "categories": [
+    "abstract"
+   ],
+   "description": "A column of light falling as a shimmering beam of characters, re-rendered in true-colour ASCII. Source clip: @textmode on TikTok."
   }
  ]
 }
