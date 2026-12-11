@@ -2,50 +2,70 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <title>wr4ktz · ASCII Sandbox</title>
 <meta name="description" content="Turn images, webcam, text and live effects into ASCII art. A playground for the wr4ktz ASCII studio.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261211d">
 <style>
-  .sb-wrap{max-width:1280px;margin:0 auto;padding:24px clamp(14px,4vw,40px) 80px}
+  .sb-wrap{max-width:1280px;margin:0 auto;padding:40px clamp(14px,4vw,40px) 96px}
   .sb-head{margin:8px 0 18px}
   .sb-head h1{font-style:italic;font-weight:800;letter-spacing:-.02em;font-size:clamp(28px,5vw,46px);margin:0 0 6px;
     background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
-  .sb-head p{color:var(--muted);margin:0;max-width:62ch}
+  .sb-head p{color:var(--muted);margin:0;max-width:62ch;text-wrap:balance}
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
-  .tab{font-family:var(--mono);font-size:13px;font-style:normal;color:var(--muted);background:var(--bg2);
-    border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;transition:.18s}
-  .tab:hover{color:var(--fg);border-color:var(--line2)}
-  .tab[aria-selected="true"]{color:#07080b;background:var(--grad);border-color:transparent;font-weight:700}
+  .tabs{gap:8px;margin:24px 0 20px}
+  .tab{font:500 13px/1 var(--ui);font-style:normal;color:var(--muted);background:#ffffff08;
+    border:1px solid var(--line2);border-radius:999px;padding:10px 16px;cursor:pointer;
+    transition:color .18s,border-color .18s,background .18s,transform .18s,box-shadow .18s}
+  .tab:hover{color:var(--fg);border-color:var(--c2);transform:translateY(-1px)}
+  .tab[aria-selected="true"]{color:#05060a;background:var(--grad);border-color:transparent;font-weight:650;
+    box-shadow:0 6px 18px -10px #86cfae99}
   .panel{display:none}
   .panel.on{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}
   @media(max-width:860px){.panel.on{grid-template-columns:1fr}}
-  .controls{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:78px}
+  .controls{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px;position:sticky;top:78px;
+    box-shadow:0 24px 60px -40px #000,inset 0 1px 0 #ffffff06}
   @media(max-width:860px){.controls{position:static}}
   .ctl{margin:0 0 16px}
   .ctl:last-child{margin-bottom:0}
   .ctl label{display:block;font-size:12px;font-family:var(--mono);font-style:normal;color:var(--muted);
     text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
   .ctl label .val{float:right;color:var(--c2);text-transform:none}
-  input[type=range]{width:100%;accent-color:var(--c1);height:4px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:18px;margin:0;background:transparent;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--line2)}
+  input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--line2)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-6px;
+    border:0;border-radius:50%;background:var(--c1);box-shadow:0 0 0 4px #86cfae1f;transition:box-shadow .2s,transform .2s}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--c1);box-shadow:0 0 0 4px #86cfae1f}
+  input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 6px #86cfae2e}
+  input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+  input[type=range]:focus-visible{outline:none}
+  input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px #86cfae55}
+  input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 6px #86cfae55}
   select,input[type=text],textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--fg);
     border:1px solid var(--line2);border-radius:9px;padding:9px 11px;font:14px var(--ui);font-style:normal}
   textarea{font-family:var(--mono);resize:vertical;min-height:70px}
+  select,input[type=text],textarea{transition:border-color .2s,box-shadow .2s}
+  select:focus-visible,input[type=text]:focus-visible,textarea:focus-visible{outline:none;border-color:var(--c1);box-shadow:0 0 0 3px #86cfae22}
+  .ctl label .val{font-variant-numeric:tabular-nums}
   .row{display:flex;gap:8px;flex-wrap:wrap}
   .row>*{flex:1}
   .toggles{display:flex;flex-wrap:wrap;gap:8px}
-  .chk{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--fg);cursor:pointer;
+  .chk{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--fg);cursor:pointer;transition:border-color .18s;
     font-family:var(--mono);font-style:normal;background:var(--bg);border:1px solid var(--line2);
     border-radius:8px;padding:7px 10px}
   .chk input{accent-color:var(--c1)}
   .btn{font-family:var(--mono);font-style:normal;font-size:13px;color:var(--fg);background:var(--bg);
     border:1px solid var(--line2);border-radius:9px;padding:9px 14px;cursor:pointer;transition:.18s}
   .btn:hover{border-color:var(--c1);color:#fff}
-  .btn.primary{background:var(--grad);color:#07080b;border-color:transparent;font-weight:700}
+  .btn.primary{background:var(--grad);color:#05060a;border-color:transparent;font-weight:700}
+  .btn[aria-pressed="true"]#dr-erase{border-color:var(--c3);color:#f3d3da;background:#d892a01a}
   .btn.sm{padding:7px 11px;font-size:12px}
   .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-  .stage{background:#000;border:1px solid var(--line);border-radius:16px;min-height:340px;
+  .stage{background:radial-gradient(ellipse at 50% 120%,#86cfae0f,transparent 60%),#000;border:1px solid var(--line);border-radius:18px;min-height:340px;
     display:grid;place-items:center;overflow:hidden;position:relative;padding:10px}
   .stage canvas{max-width:100%;max-height:72vh;display:block;image-rendering:auto;border-radius:8px}
   .drop{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);
@@ -57,11 +77,15 @@
   .glyphpick{display:flex;flex-wrap:wrap;gap:4px}
   .glyphpick button{font-family:var(--mono);font-size:15px;width:30px;height:30px;line-height:1;
     background:var(--bg);border:1px solid var(--line2);color:var(--fg);border-radius:7px;cursor:pointer}
-  .glyphpick button[aria-pressed="true"]{border-color:var(--c1);color:var(--c1);background:#6fe3a81a}
+  .glyphpick button{transition:border-color .15s,color .15s,background .15s}
+  .glyphpick button:hover{border-color:var(--c2)}
+  .glyphpick button[aria-pressed="true"]{border-color:var(--c1);color:var(--c1);background:#86cfae1a}
   .swatches{display:flex;flex-wrap:wrap;gap:6px}
   .swatches button{width:26px;height:26px;border-radius:7px;border:2px solid transparent;cursor:pointer}
-  .swatches button[aria-pressed="true"]{border-color:#fff}
-  .cam-note{font-size:12px;color:var(--c3);font-family:var(--mono);font-style:normal;margin-top:8px;display:none}
+  .swatches button{transition:transform .15s}
+  .swatches button:hover{transform:scale(1.1)}
+  .swatches button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px #000 inset}
+  .cam-note{font-size:12px;color:var(--c3);font-variant-numeric:tabular-nums;font-family:var(--mono);font-style:normal;margin-top:8px;display:none}
 </style>
 </head>
 <body>
@@ -72,7 +96,7 @@
   <nav class="nav-links">
     <a href="index.html#gallery">Gallery</a>
     <a href="index.html#about">About</a>
-    <a href="sandbox.html" aria-current="page" style="color:var(--fg);background:#ffffff0d">Sandbox</a>
+    <a href="sandbox.html" aria-current="page">Sandbox</a>
   </nav>
 </header>
 
@@ -143,7 +167,7 @@
         <input type="text" id="dr-custom" maxlength="1" placeholder="type any character"></div>
       <div class="ctl"><label>Color</label>
         <div class="swatches" id="dr-colors"></div>
-        <input type="color" id="dr-colorpick" value="#6fe3a8" style="margin-top:8px;width:100%;height:34px;background:var(--bg);border:1px solid var(--line2);border-radius:8px"></div>
+        <input type="color" id="dr-colorpick" value="#86cfae" style="margin-top:8px;width:100%;height:34px;cursor:pointer;padding:3px;background:var(--bg);border:1px solid var(--line2);border-radius:8px"></div>
       <div class="ctl"><label>Brush size <span class="val" id="dr-brushv">1</span></label>
         <input type="range" id="dr-brush" min="1" max="6" value="1" step="1"></div>
       <div class="ctl actions">
@@ -185,7 +209,7 @@
           <option value="grad">Gradient (brand)</option>
           <option value="c1">Mint</option>
           <option value="c2">Gold</option>
-          <option value="c3">Coral</option>
+          <option value="c3">Rose</option>
           <option value="white">White</option>
         </select></div>
       <div class="ctl actions">
@@ -213,7 +237,7 @@
         <input type="range" id="fx-cols" min="40" max="220" value="110" step="2"></div>
       <div class="ctl"><label>Speed <span class="val" id="fx-spdv">1.0</span></label>
         <input type="range" id="fx-spd" min="0.2" max="3" value="1" step="0.1"></div>
-      <div class="ctl"><label>Glow <span class="val" id="fx-glowv">0.6</span></label>
+      <div class="ctl"><label>Glow <span class="val" id="fx-glowv">0.60</span></label>
         <input type="range" id="fx-glow" min="0" max="1.5" value="0.6" step="0.05"></div>
       <div class="ctl"><label>Palette</label>
         <select id="fx-pal">
@@ -235,6 +259,6 @@
   </section>
 </main>
 
-<script src="sandbox.js" defer></script>
+<script src="sandbox.js?v=20261211d" defer></script>
 </body>
 </html>

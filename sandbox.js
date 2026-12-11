@@ -15,7 +15,7 @@
     'Dots': ' ·•●',
     'Shade': ' ⠁⠃⠇⠧⠷⠿█',
   };
-  const BRAND = [[111, 227, 168], [242, 205, 107], [246, 128, 138]]; // c1 c2 c3
+  const BRAND = [[134, 207, 174], [227, 197, 131], [216, 146, 160]]; // c1 c2 c3 (matches style.css)
   function gradColor(t) {                         // t 0..1 across brand gradient
     t = Math.max(0, Math.min(1, t)); const s = t * 2, i = Math.min(1, Math.floor(s)), f = s - i;
     const a = BRAND[i], b = BRAND[i + 1];
@@ -127,8 +127,8 @@
     function makeSample() {
       const c = document.createElement('canvas'); c.width = 480; c.height = 480; const x = c.getContext('2d');
       const g = x.createLinearGradient(0, 0, 480, 480); g.addColorStop(0, '#1a0f3a'); g.addColorStop(1, '#0a2a3a'); x.fillStyle = g; x.fillRect(0, 0, 480, 480);
-      const rg = x.createRadialGradient(200, 180, 20, 230, 210, 240); rg.addColorStop(0, '#ffe9a8'); rg.addColorStop(.4, '#f6808a'); rg.addColorStop(1, '#2a1550'); x.fillStyle = rg; x.beginPath(); x.arc(230, 210, 150, 0, 7); x.fill();
-      x.fillStyle = '#6fe3a8'; for (let i = 0; i < 60; i++) { x.globalAlpha = Math.random(); x.fillRect(Math.random() * 480, Math.random() * 480, 2, 2); } x.globalAlpha = 1;
+      const rg = x.createRadialGradient(200, 180, 20, 230, 210, 240); rg.addColorStop(0, '#ffe9a8'); rg.addColorStop(.4, '#d892a0'); rg.addColorStop(1, '#2a1550'); x.fillStyle = rg; x.beginPath(); x.arc(230, 210, 150, 0, 7); x.fill();
+      x.fillStyle = '#86cfae'; for (let i = 0; i < 60; i++) { x.globalAlpha = Math.random(); x.fillRect(Math.random() * 480, Math.random() * 480, 2, 2); } x.globalAlpha = 1;
       return c;
     }
     // webcam
@@ -157,9 +157,9 @@
     const cv = $('#dr-canvas'), stage = $('#dr-stage');
     let cols = 60, rows = 30, grid = [], colors = [];
     const GLYPHS = ['█', '▓', '▒', '░', '#', '@', '*', '+', '.', 'o', 'O', '/', '\\', '|', '-', '='];
-    const SW = ['#6fe3a8', '#f2cd6b', '#f6808a', '#7fd4ff', '#a06bff', '#ffffff', '#8a93a5'];
-    let glyph = '█', color = '#6fe3a8', brush = 1, erasing = false;
-    function reset() { rows = Math.round(cols * CHAR_AR); grid = new Array(cols * rows).fill(' '); colors = new Array(cols * rows).fill('#6fe3a8'); render(); }
+    const SW = ['#86cfae', '#e3c583', '#d892a0', '#8fc8e8', '#a58bd8', '#ffffff', '#828b9c'];
+    let glyph = '█', color = '#86cfae', brush = 1, erasing = false;
+    function reset() { rows = Math.round(cols * CHAR_AR); grid = new Array(cols * rows).fill(' '); colors = new Array(cols * rows).fill('#86cfae'); render(); }
     function render() {
       const cw = Math.max(5, Math.floor(TARGET_W / cols)), chh = Math.round(cw / CHAR_AR);
       cv.width = cols * cw; cv.height = rows * chh; const g = cv.getContext('2d');
@@ -227,7 +227,7 @@
       mx.font = font; mx.fillStyle = '#fff'; mx.textBaseline = 'top'; mx.textAlign = 'left';
       lines.forEach((l, i) => mx.fillText(l, pad, pad + i * lh));
       lastData = sample(m, m.width, m.height, cols, { ramp: ui.ramp.value, contrast: 1.2, brightness: 0, invert: false });
-      const cm = ui.color.value === 'grad' ? 'grad' : ui.color.value === 'white' ? '#ffffff' : ui.color.value === 'c1' ? '#6fe3a8' : ui.color.value === 'c2' ? '#f2cd6b' : '#f6808a';
+      const cm = ui.color.value === 'grad' ? 'grad' : ui.color.value === 'white' ? '#ffffff' : ui.color.value === 'c1' ? '#86cfae' : ui.color.value === 'c2' ? '#e3c583' : '#d892a0';
       paint(cv, lastData, { glow: +ui.glow.value, colorMode: cm });
     }
     const sync = () => { $('#tx-colsv').textContent = ui.cols.value; $('#tx-glowv').textContent = (+ui.glow.value).toFixed(2); };
@@ -241,22 +241,23 @@
   /* ---------------- EFFECTS ---------------- */
   const fx = (() => {
     const cv = $('#fx-canvas');
+    const buf = document.createElement('canvas');   // persistent trails live here; glow is composited from it, never from itself
     const ui = { kind: $('#fx-kind'), cols: $('#fx-cols'), spd: $('#fx-spd'), glow: $('#fx-glow'), pal: $('#fx-pal') };
-    const PAL = { mint: [111, 227, 168], amber: [242, 205, 107], violet: [160, 107, 255], ice: [127, 212, 255] };
+    const PAL = { mint: [134, 207, 174], amber: [227, 197, 131], violet: [165, 139, 216], ice: [143, 200, 232] };
     const GL = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽ01<>*#=+'.split('');
     let cols = 110, rows = 55, cw = 10, chh = 20, raf = 0, playing = false, t = 0;
     let drops = [], chars = [], waves = null, life = null, lifeStep = 0;
     function dims() {
       cols = +ui.cols.value; rows = Math.round(cols * CHAR_AR);
       cw = Math.max(4, Math.floor(1000 / cols)); chh = Math.round(cw / CHAR_AR);
-      cv.width = cols * cw; cv.height = rows * chh;
+      cv.width = buf.width = cols * cw; cv.height = buf.height = rows * chh;
     }
     function initMatrix() { drops = new Array(cols); chars = new Array(cols * rows).fill(' '); for (let c = 0; c < cols; c++) drops[c] = -Math.random() * rows; }
     function initLife() { life = new Uint8Array(cols * rows); for (let i = 0; i < life.length; i++) life[i] = Math.random() < 0.18 ? 1 : 0; }
     function colAt(frac) { const p = ui.pal.value; if (p === 'brand') return gradColor(frac); const b = PAL[p] || PAL.mint; return b.slice(); }
     function frame() {
       if (!playing) return;
-      const g = cv.getContext('2d'); const spd = +ui.spd.value;
+      const out = cv.getContext('2d'), g = buf.getContext('2d'); const spd = +ui.spd.value;
       const kind = ui.kind.value;
       g.fillStyle = kind === 'matrix' ? 'rgba(0,0,0,0.18)' : '#000'; g.fillRect(0, 0, cv.width, cv.height);
       g.font = `${Math.round(chh * 0.92)}px ${MONO}`; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -293,8 +294,10 @@
           g.fillText('#', c * cw + cw / 2, r * chh + chh / 2 + 1);
         }
       }
+      out.fillStyle = '#000'; out.fillRect(0, 0, cv.width, cv.height);
+      out.drawImage(buf, 0, 0);
       const glow = +ui.glow.value;
-      if (glow > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.filter = `blur(${(glow * chh * 0.5).toFixed(1)}px)`; g.globalAlpha = Math.min(1, glow * 0.7); g.drawImage(cv, 0, 0); g.filter = 'none'; g.restore(); }
+      if (glow > 0) { out.save(); out.globalCompositeOperation = 'lighter'; out.filter = `blur(${(glow * chh * 0.5).toFixed(1)}px)`; out.globalAlpha = Math.min(1, glow * 0.7); out.drawImage(buf, 0, 0); out.restore(); }
       raf = requestAnimationFrame(frame);
     }
     function stepLife() {
