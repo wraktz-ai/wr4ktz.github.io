@@ -1,0 +1,79 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                     .......................
+                                                                                                                                .........''''''''''''''''........
+                                                                                                                         .......'''''''```````````````````'''''.......
+                                                                                                                       ..'''''`````^^^`^^^^^^^^^^^^^`^^`````````''......
+                                                                                                                  .....'''````````"""",,,,,,,,,,,,,",,""""^^^^^^````''''...
+                                                                                                                ....'''`````^"^",,,:::;;;;;;;;;;;;;;;;;;::,","""^^`````''''..
+                                                                                                              ..'''````^^^"",,::;IIII;IIll!i><<<<>i!llI;;III;::,,,"^^`````'''. .
+                                                                                                            ..''`````^^",,,:;;Ill!i~-[1\frnvccccccvnrf\1]~ilIIll;::,""^^```'''...
+                                                                                                           ..'''``^""",,;;IIli~])fuzUCLLLLLLCCCCCCCCLLLCJYvj(-iIl!l;:,,"^^```''....
+                                                                                                          ..'```^^",,:Illl>-)jzLZmmmZZZOOZZZOOOOOOOOOOOOOZZmZ0Yj[ili!I;:,,"^```''...
+                                                                                                       ..''```^"",:;;lli-(rY0mwwwmmmmmmmmmmmmmmwwmmmmmmmmmmmmmwqZU/~l!l;;:,,"^^`''...
+                                                                                                    ....'```^^",,:Ill>[fvCZqqwwwwwwwwwwwwwwwwwwwqwwwwwwwwwwwwwwmwqqQf~!il;;,,^````''.
+                                                                                                     ..'``^^^",:;l!i]fzLZqqwqqqqqqqqqqqqqqqqqqwwwwqqqqqqqwqqqwwwwwwppL(ii!I;:"^^```''..
+                                                                                                   ...'```^"",:I!!+/zU0wwwwwqqqqqqqqqqppppqqqq#&#aqqqqwwqqqqqqqqqwwwwppv+>il;:""^^``''..
+                                                                                                  ..'````^",::lii[nUC0mmmwwqqqqqqqpppqwwwqqpqb$$$#ww*%8MqqqqqqqqqqqwwwwdL]>ilI:,"^``'''..                                                                                    ...''''..
+                                                                                                 ...'```^"":;l>>)XLCLOZmwwwqqqqqqqqpqb#ohbppwM$@%qwpB$$WwqqqqqqqqqqwwwwwpO[>>l;:,"^``''...                                                                    ..'..
+                  ..'''.                   .......                                              ..''```^",:;l>>)JpmCLOZwwwwqqqqqppqpqW$$$$B%8@@$&bd*$@Bqwqqqqqqqqqqqwwwwwp0?<iI;,,"^``''...                                                ..''''.                   '^,,IIl>+[(fnXCOwpp
+            ..'.         `:IIII;;:,`'.                               ...                        ..'```^",:;l>i|0haUCL0ZmwwwqqqqqqqqqpoMWB$$$$$$$$$@@@$%hdqwwqqqqqqqqqwwwwwdU~<!;:,"""^`'''..                                     ..'''.             '^^^"",;!+[|jzLZqbhhaaoo*MW&888%%8&W
+'''.             l-1tnzCOwpppqwmZO0LCCCJUYXcnj\)[_i;"^`'''..              .                    ..''```^",;Ii>[o8MUUCLOZmwwwqqqqqqqqqqwwwp8$@@$$@B@$$$$$$@%#bwwqqqqqqqwwwwwwpfi>l;:"""^``'''..   .. ..'''..''''.......''.                ^l~]1/xzJ0wpbkkbdppdbhao***###*ohbbdpppppddddpqw
+      '^,Ii<-(rUmk*M&&&&WM#*oakdppppppqwqqppdbkhkkdmZOQLCCJJJzcvvvvvur|-;                     ...'``^""":;!~<q$@OXJCLOZmwwwqqqqqqpppqppqd%$$$@@hwdkaM%$@$$$@*wwwqqqwwwwwwwwq0_<!l;,"""""^^```.                               .^:i+[/vJZqbho*M&8888WM#**oahhkbbkaakdqwmZO0QLJUUUUUUUJCLQQ
+tnYQmqpbkkkkkhakpqmmmmwwwwwwmmmwddbhhahkbdpqqdkh*#M##**akkbbkbkkbbdpqqm0X/-:`'            ..   ..'``^^",;l>>t$@aXUUJLOZmwwwqqqqqqppqqppwM@@$@$8wqwwwwq*@@@@@$hwqqqqwwwwwwwwwp|>>l;:""`         ^:l+[|fnunnuvcccccvuuucJ0ZmwmOmwdha*MM#oakhhhaaooaahhhhhkhkqOCXzzcrtjvUCCCJYYYUUUJJJCCQ0O
+*#*oakbpqwZ0CYXcnxxxnxxnnxxrrrxcLphho**##*oahbdpbho*ooohdpqqqqpbh*#*ohbpwmmQUznj\)}-~!;^     ''.''``^^":;!~iO$hYYYUJL0ZmwwwqqqqqqqqqqqqdB@$$@$hmqqqqqmdB@@$@$omqqqwwwwwwwwwwpv><l;:,^I](tnYQZmwwpbhaahbwLJmdbbbdddddoB@B8WW&W*d0YzcvcXCqhaoaaahhhhkkhhhhkwQXr\)11))(|\fxuvczXXXYYYXXXYUU
+mZZO0LJYXcuxrjjfjjrjjrrrrrrrrrjt/rCbkdbho*#MM#ohbpqqqwmLvnuvczU0mOLQqkhhkpZmpkkkkbddwOCYc/?l   '````^^":I!<+o$OXYYUCL0Zmmwwqqqqqqqqqqqwo$@$$$Bkdppqpph%$$$@$%qwqqwwwwwwwwwwwpU<<!;::']LmwwmOLYnt/\(1}-+~>!I!>~_---??(YpkbwLULmwLx/fUpoMWM#*hwQL0qkkkbddqQzx/|||||||||(|\\\////////ttffjx
+ZOO0LJYvurjjjjfffffffffffjjt|)[]?<~/Cpbpqpdkhaao*oaaakbpLn/\|(((())((|\/t|1}1/ruvzUJUJOwpq0Cu}I  .``^^":;!>-W&UXYYUCL0Zmmwwqqqqqqqqqqqp8$@@@$$$$@B%%B$$$$@@&pwqqqwwwwwwwwwwwpJ~<!I:,,'                                 `!}\\tjvJmk*WM*kpm0Jcr\|\xXXcnxxj/|((||||((((|||||(1}}{{{{11)(|\j
+LJJXvnrfftttt///\\\\\\|)[_!:'        +jCZmmOOmmZb*MWWM#okZUcj}!` .;+][[[]--?]???-]}}[[}|jcQwpwQn]^  `^",;li~ULcYYYUJLOZmmwwqqqqqqqqqqwo@@$$$BMW8B$$$$@@$$8kZwqwwwwwwwwwwwwwwpY<<!;:""^"^``'.'.....                  ;_}fJOZqka*obw0Uvj\||(1[[{11{[[][{1))()))))(||(()}?+!,'      ..'^"::
+cuxrjft/t/\|||((((){]_l^           .    :~]{11))1\xzJQOmwqdkkdmJu\[?)){{{-^:>]{)}]1||(){+`'>[/XZZX\+,^",:I!</uzXYYUJLOZmmwwqqqqqqpppqq%$@$@$*Zwwqdh*%$$$$$BMwwwwwwwwwwwwwwwwpu><l;:""^^``''..                 .?fuY0qbbhahbwJcx|)((1/zmdpqmCu/)fnnjff/\\\||||||)[~l,`
+ftt/\|||(11{1))1}->:.                 .                ^;<](xUOqpdqm0Uzx\{;    ,+}[{(\|{?+:   "+(fj\-,"":;!>(xuXXYUJLOZmmwwwqqqqwwwqmh$@$$$@dqqqqwwwq*$$$$$$*mwwwwwwwwwwwwwwq(>il;,""^^`''..                  `fZbhbqZwqZUuttjxJ0Qzt\\|u0wmO00QJXzUJQQCXx|1[]_i"
+|(()))))()){[-i:.                         ........''.         'i{rUCJcuUUXn1l    :+{[{(|({~' .      '^"",;l!?frXXYUJLOZmmwwwqqqwphbdb8$@$@$#Zqqqqqqqmd$@$$@$MmqwwwwwwwwwwwwpL+<!I:,^^^^`''..                     :)00Un/(1\YJLLYvj|}+^+vOmJf||({_iI;lii;`
+(())1{}[-<I^                                              ...     \nvf[(rzzt+     '})]?])|1_: .'````^^^",:I!<|fcYYYJLOZmmwwwwqqq&$$@@$@$$@@appqqwwqph%$@$@@$kwwwwwwwwwwwwwwp/>>l;,""^^`''..                    .  ckZJnt\(UdmLu\)+"  [LYuj/\{;
+?+>l,^.                                                         .'I+-;              :,` .,l!,   ..''``^"",;l!?/xXYYJLOZmwwwwwwwa@@$$$$$$$@$$@B%888%B$$@@@$$*mqwwwwwwwwwwwwdY<<!I:""^^^`''..                       vk0c\|(zp0cnf1I  . ]Lcvvxt~ ..
+                                                                                                ..''``^^"":;li[/uYYJLOZmmwwwwwqqqdbha*%$@$@@$$$$$$$$$$$$$8hmwwwwwwwwwwwwwp0?<il;,""^^`''..                        .C*kQf\LabLr)^      fphhpx,
+                                                                                                 ..''```^"":;l!]/cUJLOZmwwwwwwqqwwwwmm8$$Wqd*@@@MMWWWM#abwmwwwwwwwwwwwwmpO}>>l;:,"^^`'....                         _YCz(?(ccx[,        I--!
+                                                                                                  ..''``^^"":;li?\XCLOZmmwwwwwqqqqqqwo$@@bmmW$$&Zmmmmmmmwwwwwwwwwwwwwwmp0[>>l;:""^^``'...
+                                                                                                  ...''`^"^"":;li_1X0OZmmwwwwwwwwwwqw#B@Wwwh$@$kmqqqqqqqqwwwwwwwwwwwwqpY-i>l;:""^^``''..                            .    ....           ..
+                                                                                                   ...'```^^"":;l!<?vZmZmwwwwwwwwwwwwwwpqwwb*#*wwwwwwwwwwwwwwwwwwwwwpmj<<il::,"^^``''...
+                                                                                                     ..''`^^^"":;I!><\QqwmwwwwwwwwwwwwwwwwwwmmmwwwwwwwwwwwwwwwwwwwpwX]i>!I:,""^^``'...
+                                                                                                      ..''``^""",:;!i!_xOqqwwwwwwwwwwwwwwwwwqqqwwwwwwwwwwwwwwwwqpwY1>iil:,""^^``''..
+                                                                                                       ..''```""^"::I!il-rQqpqwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwqpqOu}i!il;:,"^^^``''..
+                                                                                                        ....''``^",,::I!!l~|z0qppqwwwwwwwwwwwwwwwwwwwwwwqppqOz\_!!!l;:,""^^``''...
+                                                                                                          ...''`^"^""",:;!!l!_)nJOwppppqqwwwwwwwqqpppppwOUx)_!l!!I;:,""""^``'.....
+                                                                                                           ....'````^^^"":;llllli_{tnXJQOZmwwmmmZ0LJzx/}+illlll;:,,""^^^``''....
+                                                                                                               .'''`````^",,:;IlllI;Ili<_?][[[[]-+<ill;Illl;:,,""^"^^````'....
+                                                                                                                ...'''````^^^"",::;IIlllI;;;;;;;;Illll;;:,""""^^^````'''...
+                                                                                                                 ....''''```^^^^^"""",,,:::::::::,,""""""^^^^^```'''....
+                                                                                                                     ...''''`````^^^^^""""""""""""^^^^^^^^````''''....
+                                                                                                                       .......''''`````^^^^^`````````````''''......
+                                                                                                                              ...'..''''''''''''''''''''.......
+                                                                                                                                   ....................   .
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
