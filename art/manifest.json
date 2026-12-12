@@ -1927,6 +1927,112 @@
     "abstract"
    ],
    "description": "A firebird beating its wings in a storm of embers, tail streaming and a halo of heat around it. Move to steer it across the frame; tap to flare its wings and throw a burst of sparks."
+  },
+  {
+   "slug": "lighthouse",
+   "title": "Lighthouse",
+   "date": "2026-12-12",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "nature",
+    "night",
+    "water"
+   ],
+   "categories": [
+    "nature"
+   ],
+   "description": "A beam sweeping from a striped tower out over a dark, breathing sea, stars above and the light scattering on the swell. Drag to aim the beam by hand; tap for a brighter flash."
+  },
+  {
+   "slug": "newtons-cradle",
+   "title": "Newton’s Cradle",
+   "date": "2026-12-12",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "retro",
+    "abstract",
+    "physics"
+   ],
+   "categories": [
+    "retro",
+    "abstract"
+   ],
+   "description": "Five steel balls on a frame, the click of momentum passing end to end while the middle hangs dead still. Drag a ball aside and let it go; tap to feed it more energy."
+  },
+  {
+   "slug": "hourglass",
+   "title": "Hourglass",
+   "date": "2026-12-12",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "abstract"
+   ],
+   "categories": [
+    "abstract"
+   ],
+   "description": "Sand slipping through the waist, the top cone sinking as the bottom builds and grains glinting as they fall. Tap to flip it; drag to tip it and let the sand lean."
+  },
+  {
+   "slug": "tornado",
+   "title": "Tornado",
+   "date": "2026-12-12",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "nature",
+    "storm"
+   ],
+   "categories": [
+    "nature"
+   ],
+   "description": "A funnel grinding across the plains under a low wall of storm, debris spiralling up the vortex and dust kicking at the ground. Drag to steer it over the land; tap to make it rage."
+  },
+  {
+   "slug": "oscilloscope",
+   "title": "Oscilloscope",
+   "date": "2026-12-12",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "retro",
+    "abstract",
+    "neon"
+   ],
+   "categories": [
+    "retro",
+    "abstract"
+   ],
+   "description": "A phosphor trace drawing Lissajous loops and waveforms across a glowing CRT grid, the beam leaving a fading green tail. Drag to bend the frequencies; tap to change the signal."
+  },
+  {
+   "slug": "mecha",
+   "title": "Mecha",
+   "date": "2026-12-12",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "anime",
+    "scifi",
+    "robot"
+   ],
+   "categories": [
+    "anime",
+    "scifi"
+   ],
+   "description": "The head of a battle machine, visor burning behind a scanning line, vents and antenna catching the glow. Move your pointer and the eyes track you; tap for a power surge."
   }
  ]
 }
