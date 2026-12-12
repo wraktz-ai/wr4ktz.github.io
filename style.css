@@ -31,6 +31,10 @@ svg.ic,.btn svg,.icon-btn svg,.dd-menu svg,.dl-menu svg,.fab svg,.search svg,.cb
   background:#000000a6;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
   border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
 .nav.scrolled{border-bottom-color:var(--line);background:#000000d9}
+.nav-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform:scaleX(var(--p,0));transform-origin:left;
+  background:var(--grad-loop);background-size:200% 100%;opacity:0;transition:opacity .35s;pointer-events:none;
+  box-shadow:0 0 10px -1px #7ea8ff99;animation:gradShift 9s linear infinite}
+.nav.scrolled .nav-progress{opacity:.95}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto}
 .brand{display:flex;align-items:baseline;gap:6px;text-decoration:none;font-weight:700;letter-spacing:-.01em;white-space:nowrap;flex:none}
 .brand-mark{color:#fff;font-family:var(--mono)}
@@ -74,7 +78,12 @@ svg.ic,.btn svg,.icon-btn svg,.dd-menu svg,.dl-menu svg,.fab svg,.search svg,.cb
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,180px));justify-content:center;gap:12px;margin:0}
-.stats div{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .3s,transform .3s var(--ease)}
+.stats div{position:relative;overflow:hidden;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);
+  --mx:50%;--my:50%;transition:border-color .3s,transform .3s var(--ease)}
+.stats div::before{content:"";position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .35s;pointer-events:none;
+  background:radial-gradient(220px circle at var(--mx) var(--my),#7ea8ff2e,transparent 62%)}
+.stats div:hover::before{opacity:1}
+.stats div>*{position:relative;z-index:1}
 .stats dt{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .stats dd{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
 

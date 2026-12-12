@@ -89,8 +89,11 @@
   function restPill() { activeLink ? movePill(activeLink) : (pill.style.opacity = '0'); }
   navAnchors.forEach((a) => { a.addEventListener('mouseenter', () => movePill(a)); a.addEventListener('focus', () => movePill(a)); });
   navLinks.addEventListener('mouseleave', restPill);
+  const docEl = document.documentElement;
   function onScroll() {
     nav.classList.toggle('scrolled', scrollY > 8);
+    const max = docEl.scrollHeight - innerHeight;
+    nav.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : '0');
     const mid = innerHeight * 0.4;
     let cur = null;
     for (const id of ['gallery', 'about']) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= mid) cur = id; }
@@ -101,6 +104,15 @@
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { if (!navLinks.matches(':hover')) restPill(); });
+
+  /* stat tiles: cursor-follow spotlight */
+  if (!reduced) $$('.stats div').forEach((tile) => {
+    tile.addEventListener('pointermove', (e) => {
+      const r = tile.getBoundingClientRect();
+      tile.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      tile.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
 
   /* ---------- background: gentle falling snow ---------- */
   (function snow() {
