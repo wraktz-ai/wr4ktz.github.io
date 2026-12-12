@@ -1,0 +1,4 @@
+# GitHub Pages build: keep internal notes off the live site (they stay in the repo).
+exclude:
+  - CLAUDE.md
+  - README.md
