@@ -1683,6 +1683,147 @@
     "cars"
    ],
    "description": "A C5 Corvette alone on an open lot under a flat grey winter sky, bare trees on the horizon and the tail-lights burning through the dusk, rebuilt wide frame by frame in true-colour ASCII. Drag across the frame to scrub."
+  },
+  {
+   "slug": "snake",
+   "title": "Snake",
+   "date": "2026-12-12",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "games",
+    "classic"
+   ],
+   "categories": [
+    "games",
+    "classic"
+   ],
+   "description": "The arcade classic playing itself: a pathfinding snake hunts food across a neon board, checking every move so it never boxes itself in. Tap anywhere to drop extra food."
+  },
+  {
+   "slug": "pong",
+   "title": "Pong",
+   "date": "2026-12-12",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "games",
+    "classic",
+    "retro"
+   ],
+   "categories": [
+    "games",
+    "classic",
+    "retro"
+   ],
+   "description": "1972 rebuilt in glyphs. Two AI paddles rally a ball that speeds up with every hit. Hover over the court to take the left paddle yourself; tap to serve."
+  },
+  {
+   "slug": "tetris",
+   "title": "Tetris",
+   "date": "2026-12-12",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "games",
+    "classic"
+   ],
+   "categories": [
+    "games",
+    "classic"
+   ],
+   "description": "An AI that never tires: every piece is placed by weighing height, holes, bumpiness and cleared lines across all rotations, then slid into place. Tap to hard-drop."
+  },
+  {
+   "slug": "night-drive",
+   "title": "Night Drive",
+   "date": "2026-12-12",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "cars",
+    "retro"
+   ],
+   "categories": [
+    "cars",
+    "retro"
+   ],
+   "description": "A red coupe tearing down an endless highway after midnight. Streetlights strobe past, the road snakes through the dark and a city glitters on the horizon. Drag to steer; tap to boost."
+  },
+  {
+   "slug": "spiral-sphere",
+   "title": "Spiral Sphere",
+   "date": "2026-12-12",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "anime"
+   ],
+   "categories": [
+    "anime"
+   ],
+   "description": "A howling ball of compressed wind, bands of energy winding into a white-hot core while rings orbit and debris spirals in. Hold to charge it; let go to release the blast."
+  },
+  {
+   "slug": "moon-slash",
+   "title": "Moon Slash",
+   "date": "2026-12-12",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "anime",
+    "nature"
+   ],
+   "categories": [
+    "anime",
+    "nature"
+   ],
+   "description": "A lone swordsman on a ridge under a giant moon, cherry petals riding the wind. Every few beats the blade flashes and cuts the air clean, petals and all. Tap to strike."
+  },
+  {
+   "slug": "snow-cabin",
+   "title": "Snow Cabin",
+   "date": "2026-12-12",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "holiday",
+    "nature"
+   ],
+   "categories": [
+    "holiday",
+    "nature"
+   ],
+   "description": "A log cabin between snowy pines on a winter night: amber windows, coloured lights along the eaves, woodsmoke curling into the snowfall. Drag to push the wind; tap for a gust."
+  },
+  {
+   "slug": "cartridge",
+   "title": "Cartridges",
+   "date": "2026-12-12",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "guns",
+    "3d"
+   ],
+   "categories": [
+    "guns",
+    "3d"
+   ],
+   "description": "Three rifle rounds stood on end, raymarched in glyphs: rimmed brass cases, extractor grooves, necked shoulders and copper-jacketed bullets under a sweeping key light, casting long shadows. Drag to turn them."
   }
  ]
 }
