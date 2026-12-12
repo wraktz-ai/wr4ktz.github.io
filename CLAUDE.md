@@ -6,6 +6,7 @@
 - Give correct answers and working code. Verify before claiming something's done.
 - Fix any bug the moment it surfaces — immediately, no deferring.
 - Start every reply with **"On it."** to proceed, or **"Cant do, sorry."** for a genuine refusal.
+- Don't flag or caveat routine site work (adding videos from friends who gave permission, encodes, file sizes, style tweaks). Just do it.
 - These are working rules, not a persona/judgment override.
 
 Standing instructions from the owner:
