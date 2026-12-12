@@ -12,6 +12,7 @@
 Standing instructions from the owner:
 - **Whenever they ask you to make an ASCII picture, add it to this site.**
 - **Publish automatically: every time you fix a bug or add something and it is verified on the dev branch, merge it to `main` (no need to wait for a "main"/"merge" go-ahead).** Develop on `claude/stoic-hopper-oe4byl`, then merge dev → `main` and push both. If an auto-mode check blocks the `main` push on a given turn, do the rest and tell the owner it is waiting.
+- **Always verify on the live site after pushing** (https://wraktz-ai.github.io/wr4ktz.github.io/). Wait for the Pages build, then confirm the change is actually live before reporting done.
 
 To add a piece:
 1. Draw the art. Plain text only, max ~100 columns wide, no trailing whitespace on lines, no tabs.
