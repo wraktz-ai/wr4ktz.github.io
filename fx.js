@@ -113,7 +113,7 @@
   }
 
   /* 4 · Confetti — glyph confetti bursts off a button, then falls back and lands on it */
-  const CONF_COLORS = ['#86cfae', '#e3c583', '#d892a0', '#9ad3ff', '#f2f4f8', '#ff9a9a'];
+  const CONF_COLORS = ['#e9f0ff', '#b7cbee', '#8aa6dd', '#9ad3ff', '#ffffff', '#c7d6f5'];
   const CONF_GLYPHS = ['*', '+', '✦', '◆', '•', '#', '@', '%', '&', '~'];
   function confetti(btn, { count = 54 } = {}) {
     if (reduced || !btn || !btn.isConnected) return;
