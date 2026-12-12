@@ -664,7 +664,7 @@ ${js(engine)}
 ${js(piece)}
 </script>
 <script>
-ASCII.load(${JSON.stringify(p.slug)}).then(function (def) {
+ASCII.load(${JSON.stringify(p.slug).replace(/</g, '\\u003c')}).then(function (def) {
   var pl = new ASCII.Player(document.getElementById('c'), def, { fps: 60, maxPixels: 8.3e6, interact: 'full' });
   var fit = function () { pl.resize(innerWidth - 24, innerHeight - 24); };
   fit(); addEventListener('resize', fit); pl.start();
