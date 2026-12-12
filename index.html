@@ -8,42 +8,80 @@
 <meta name="description" content="wr4ktz — a gallery of hand-made ASCII art.">
 <title>wr4ktz · ASCII Gallery</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261211d">
+<link rel="stylesheet" href="style.css?v=20261212a">
 </head>
 <body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="goo" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+      <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/>
+      <feComposite in="SourceGraphic" in2="g" operator="atop"/>
+    </filter>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.8.5l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.4 1.4"/><path d="M14 10.5a4.5 4.5 0 0 0-6.8-.5l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11.5M7 10.5l5 5 5-5M4.5 20.5h15"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L8.7 4.5a.8.8 0 0 0-1.2.7z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.5-9.4-9A5.2 5.2 0 0 1 12 6.6a5.2 5.2 0 0 1 9.4 4.7c-2 4.5-9.4 9-9.4 9z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 17.5h2.2a4 4 0 0 0 3.3-1.7l6.9-9.6a4 4 0 0 1 3.3-1.7H21"/><path d="M17.5 2.5L21 4.5l-3.5 2"/><path d="M3 6.5h2.2a4 4 0 0 1 3.1 1.5M21 17.5h-2.3a4 4 0 0 1-3.3-1.7l-.6-.8"/><path d="M17.5 15.5l3.5 2-3.5 2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19.5v-15M5.5 11l6.5-6.5 6.5 6.5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6a2 2 0 0 0 1.3 1.3L21 12l-5.8 2.1a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.6a2 2 0 0 0-1.3-1.3L3 12l5.8-2.1a2 2 0 0 0 1.3-1.3z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5.5L6.5 9H3.5v6h3l4.5 3.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5.5L6.5 9H3.5v6h3l4.5 3.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4.2-4.2"/><path d="M3.8 18.5a9.5 9.5 0 1 1 16.4 0"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></symbol>
+    <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M8.5 4.5v15M15.5 4.5v15"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.5h14M12 6.5v12M9 18.5h6"/></symbol>
+  </defs>
+</svg>
 <canvas id="rain" aria-hidden="true"></canvas>
 <div class="noise" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="wr4ktz home">
-    <span class="brand-mark">▓</span><span>wr4ktz</span><span class="brand-sub">/ascii</span>
-  </a>
-  <nav class="nav-links">
-    <a href="#gallery">Gallery</a>
-    <a href="#about">About</a>
-    <a href="sandbox.html">Sandbox</a>
-  </nav>
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="wr4ktz home">
+      <span class="brand-mark">▓</span><span>wr4ktz</span><span class="brand-sub">/ascii</span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a href="#gallery" data-sec="gallery">Gallery</a>
+      <a href="#about" data-sec="about">About</a>
+      <a href="sandbox.html">Sandbox</a>
+    </nav>
+  </div>
 </header>
 
 <main id="top">
   <section class="hero">
-    <p class="eyebrow reveal"><span class="dot"></span> ASCII ART STUDIO</p>
+    <p class="eyebrow pill reveal"><span class="dot"></span> ASCII ART STUDIO</p>
     <pre class="banner" id="banner" aria-label="WR4KTZ">██╗    ██╗██████╗ ██╗  ██╗██╗  ██╗████████╗███████╗
 ██║    ██║██╔══██╗██║  ██║██║ ██╔╝╚══██╔══╝╚══███╔╝
 ██║ █╗ ██║██████╔╝███████║█████╔╝    ██║     ███╔╝
 ██║███╗██║██╔══██╗╚════██║██╔═██╗    ██║    ███╔╝
 ╚███╔███╔╝██║  ██║     ██║██║  ██╗   ██║   ███████╗
  ╚══╝╚══╝ ╚═╝  ╚═╝     ╚═╝╚═╝  ╚═╝   ╚═╝   ╚══════╝</pre>
-    <h1 class="tagline reveal">Pictures made of <span class="grad">characters</span>.</h1>
-    <p class="lede reveal">A growing collection of ASCII art — every piece drawn one glyph at a time.</p>
+    <h1 class="tagline" data-split>Pictures made of <span class="grad">characters</span>.</h1>
+    <p class="lede" data-split>A growing collection of ASCII art — every piece drawn one glyph at a time.</p>
     <div class="cta reveal">
-      <a class="btn primary" href="#gallery">Browse the gallery <span aria-hidden="true">↓</span></a>
-      <a class="btn create" href="sandbox.html"><span aria-hidden="true">✦</span> Create your own</a>
+      <a class="btn primary" href="#gallery"><span>Browse the gallery</span><span class="arw" aria-hidden="true"><i></i><svg><use href="#i-chev-right"/></svg></span></a>
+      <a class="btn create" href="sandbox.html"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg><span>Create your own</span></a>
+    </div>
+    <div class="latest reveal" id="latest" hidden>
+      <div class="avatars" id="avatars" role="list" aria-label="Latest pieces"></div>
+      <p class="latest-cap"><span class="muted">Latest</span> <span class="lbl" id="latest-title">—</span></p>
     </div>
     <dl class="stats reveal">
       <div><dt>Pieces</dt><dd id="stat-pieces">0</dd></div>
       <div><dt>Characters</dt><dd id="stat-chars">0</dd></div>
-      <div><dt>Latest</dt><dd id="stat-latest">—</dd></div>
+      <div><dt>Categories</dt><dd id="stat-cats">0</dd></div>
     </dl>
   </section>
 
@@ -51,21 +89,34 @@
     <div class="section-head">
       <div>
         <p class="eyebrow">Collection</p>
-        <h2>Gallery</h2>
+        <h2 data-split>Gallery</h2>
       </div>
+      <p class="count" id="count"><span class="shimmer" id="count-loading">Loading the collection…</span><span class="count-n" id="count-n"></span> <span class="lbl" id="count-lbl"></span></p>
+    </div>
+    <div class="toolbar" id="toolbar">
+      <div id="cats" class="cats" role="group" aria-label="Filter by category"></div>
       <div class="controls">
-        <label class="search">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg>
-          <input id="search" type="search" placeholder="Search pieces…" autocomplete="off" aria-label="Search pieces">
+        <label class="search" id="search-box">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="search" type="search" placeholder="Search pieces…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search pieces">
+          <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button>
         </label>
-        <select id="sort" aria-label="Sort">
-          <option value="new">Newest</option>
-          <option value="old">Oldest</option>
-          <option value="az">A → Z</option>
-        </select>
+        <div class="dd" id="sort-dd">
+          <button class="btn dd-btn" id="sort-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-menu"><span class="lbl" id="sort-lbl">Newest</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-down"/></svg></button>
+          <div class="dd-menu" id="sort-menu" role="listbox" aria-label="Sort" hidden>
+            <button type="button" role="option" data-v="new" aria-selected="true">Newest <svg aria-hidden="true"><use href="#i-check"/></svg></button>
+            <button type="button" role="option" data-v="old" aria-selected="false">Oldest <svg aria-hidden="true"><use href="#i-check"/></svg></button>
+            <button type="button" role="option" data-v="az" aria-selected="false">A → Z <svg aria-hidden="true"><use href="#i-check"/></svg></button>
+          </div>
+          <select id="sort" hidden aria-hidden="true" tabindex="-1">
+            <option value="new">Newest</option>
+            <option value="old">Oldest</option>
+            <option value="az">A → Z</option>
+          </select>
+        </div>
+        <label class="cbx"><input type="checkbox" id="f-liked"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3L12.6 5"/></svg></span><span>Liked<span class="cbx-n" id="liked-n"></span></span></label>
       </div>
     </div>
-    <div id="cats" class="cats" role="group" aria-label="Filter by category"></div>
     <div id="grid" class="grid" aria-live="polite"></div>
     <div class="egg-slot"><button id="egg-btn" class="egg-btn" type="button" aria-label="Do not press" title="don't."></button></div>
     <div id="empty" class="empty" hidden>
@@ -78,54 +129,87 @@
   </section>
 
   <section id="about" class="about">
-    <p class="eyebrow">About</p>
-    <h2>Made of text, nothing else.</h2>
-    <p>Each piece here is plain text — no images, no fonts doing the work. Open one to watch it render, copy it into a chat, or download the raw <code>.txt</code>.</p>
+    <div class="bento">
+      <article class="tile tile-story">
+        <div class="tile-copy">
+          <p class="eyebrow">About</p>
+          <h2 data-split>Made of text, nothing else.</h2>
+          <p class="muted" data-split>Every piece is plain characters — no images, no fonts doing the work. Open one to watch it render, copy it into a chat, or save it as a looping page or video.</p>
+        </div>
+        <div class="stack" id="stack" role="group" aria-label="Featured pieces"></div>
+      </article>
+      <a class="tile tile-create organic" href="sandbox.html">
+        <span class="org-ring" aria-hidden="true"></span>
+        <span class="org-in">
+          <span class="org-glow" aria-hidden="true"></span>
+          <span class="tile-ic"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+          <span class="tile-h">Create your own</span>
+          <span class="tile-p">Turn a photo or your webcam into ASCII, draw glyph by glyph, build text banners or play with live effects.</span>
+          <span class="more">Open the sandbox <span class="arw" aria-hidden="true"><i></i><svg><use href="#i-chev-right"/></svg></span></span>
+        </span>
+      </a>
+    </div>
   </section>
 </main>
 
 <footer class="foot">
-  <span>© <span id="year"></span> wr4ktz</span>
-  <span class="muted">Built with ░▒▓█ and a monospace font.</span>
+  <div class="foot-in">
+    <a class="brand" href="#top"><span class="brand-mark">▓</span><span>wr4ktz</span><span class="brand-sub">/ascii</span></a>
+    <span class="muted">© <span id="year"></span> · Built with ░▒▓█ and a monospace font.</span>
+  </div>
 </footer>
+
+<div class="fab" id="fab" hidden>
+  <div class="fab-goo" aria-hidden="true"><i class="b0"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+  <button class="fab-act" type="button" data-i="1" data-act="shuffle" tabindex="-1" aria-label="Surprise me"><svg aria-hidden="true"><use href="#i-shuffle"/></svg><span class="tip">Surprise me</span></button>
+  <button class="fab-act" type="button" data-i="2" data-act="liked" tabindex="-1" aria-label="Show liked pieces"><svg aria-hidden="true"><use href="#i-heart"/></svg><span class="tip">Liked</span></button>
+  <button class="fab-act" type="button" data-i="3" data-act="create" tabindex="-1" aria-label="Open the sandbox"><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span class="tip">Create</span></button>
+  <button class="fab-act" type="button" data-i="4" data-act="top" tabindex="-1" aria-label="Back to top"><svg aria-hidden="true"><use href="#i-up"/></svg><span class="tip">Back to top</span></button>
+  <button class="fab-main" id="fab-main" type="button" aria-expanded="false" aria-label="Quick actions"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+</div>
 
 <dialog id="viewer" class="viewer" aria-labelledby="v-title">
   <div class="v-inner">
     <header class="v-head">
-      <div>
+      <div class="v-titles">
         <h3 id="v-title"></h3>
         <p id="v-meta" class="muted"></p>
       </div>
-      <button class="icon-btn" id="v-close" aria-label="Close">✕</button>
+      <div class="v-head-actions">
+        <button class="icon-btn like-btn" id="v-like" type="button" aria-pressed="false" aria-label="Like"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        <button class="icon-btn close-btn" id="v-close" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
     </header>
     <div class="v-stage">
       <div class="scan" aria-hidden="true"></div>
       <pre id="v-art"></pre>
       <canvas id="v-canvas" hidden></canvas>
-      <div id="v-hint" class="v-hint" hidden></div>
+      <div id="v-hint" class="v-hint" hidden><span class="lbl" id="v-hint-lbl"></span></div>
     </div>
     <footer class="v-actions">
-      <button class="btn" id="v-replay">↻ Replay</button>
-      <button class="btn" id="v-mute" type="button" hidden title="Mute / unmute the soundtrack" aria-pressed="false">♪ Sound on</button>
-      <button class="btn" id="v-fps" type="button" hidden title="Toggle render frame rate (60 / 120 fps)" aria-pressed="false">60 fps</button>
-      <button class="btn" id="v-copy">Copy</button>
+      <button class="btn" id="v-replay" type="button"><svg class="ic" aria-hidden="true"><use href="#i-replay"/></svg><span class="lbl">Replay</span></button>
+      <button class="btn" id="v-pause" type="button" hidden aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg><span class="lbl">Pause</span></button>
+      <button class="btn" id="v-mute" type="button" hidden title="Mute / unmute the soundtrack" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span class="lbl">Sound on</span></button>
+      <button class="btn" id="v-fps" type="button" hidden title="Toggle render frame rate (60 / 120 fps)" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg><span class="lbl">60 fps</span></button>
+      <button class="btn" id="v-copy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="lbl">Copy</span></button>
       <div class="dl-wrap">
-        <button class="btn" id="v-download" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dl-menu">Download</button>
+        <button class="btn" id="v-download" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dl-menu"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl">Download</span></button>
         <div class="dl-menu" id="dl-menu" role="menu" hidden>
-          <button type="button" role="menuitem" data-fmt="html">Animated <small>.html</small></button>
-          <button type="button" role="menuitem" data-fmt="video">Video <small id="dl-vext">.webm</small></button>
-          <button type="button" role="menuitem" data-fmt="txt">Text frame <small>.txt</small></button>
+          <button type="button" role="menuitem" data-fmt="html"><svg aria-hidden="true"><use href="#i-code"/></svg><span>Animated</span><small>.html</small></button>
+          <button type="button" role="menuitem" data-fmt="video"><svg aria-hidden="true"><use href="#i-film"/></svg><span>Video</span><small id="dl-vext">.webm</small></button>
+          <button type="button" role="menuitem" data-fmt="txt"><svg aria-hidden="true"><use href="#i-text"/></svg><span>Text frame</span><small>.txt</small></button>
         </div>
       </div>
-      <button class="btn" id="v-link">Share</button>
+      <button class="btn" id="v-link" type="button"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span class="lbl">Share</span></button>
     </footer>
   </div>
 </dialog>
 
-<div id="toast" class="toast" role="status"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
 <script src="intro.js?v=20261211e" defer></script>
-<script src="anim.js?v=20261211h" defer></script>
-<script src="app.js?v=20261211f" defer></script>
+<script src="anim.js?v=20261212a" defer></script>
+<script src="fx.js?v=20261212a" defer></script>
+<script src="app.js?v=20261212a" defer></script>
 <script src="egg.js?v=20261211e" defer></script>
 </body>
 </html>

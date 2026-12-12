@@ -555,7 +555,7 @@
       if (buffering && !V.done) vBar(g, cols, rows, V.prog);
     }
     return {
-      cols, rows, loop: loopT, still: o.still != null ? o.still : loopT * 0.3, frame, weight: o.weight || 'bold', wide: o.wide,
+      cols, rows, loop: loopT, still: o.still != null ? o.still : loopT * 0.3, frame, weight: o.weight || 'bold', wide: o.wide, src,
       hint: o.hint || 'drag to scrub the clip',
       bloom: o.bloom || { strength: 0.85, knee: 0.5, weights: [0.5, 0.7, 0.6, 0.4], exposure: 1.0, spread: 1.0 },
     };
