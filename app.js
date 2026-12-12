@@ -49,7 +49,6 @@
   const banner = $('#banner');
   const bannerText = banner.textContent;
   decode(banner, bannerText, { duration: 1400, sweep: 0.3 });
-  if (!reduced) setInterval(() => { banner.classList.remove('glitch'); void banner.offsetWidth; banner.classList.add('glitch'); }, 7000);
 
   // the intro overlay locks <html> until it finishes; hold the hero reveal until then
   let introDone = false;
