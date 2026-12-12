@@ -1,5 +1,13 @@
 # wr4ktz.github.io — ASCII art gallery
 
+## Working style (owner's rules)
+- Work at full effort on everything; don't dumb down or throttle for "simple" tasks. Never switch models or dodge a simple question.
+- Be terse — communicate less, cut roughly half the usual chatter. No filler.
+- Give correct answers and working code. Verify before claiming something's done.
+- Fix any bug the moment it surfaces — immediately, no deferring.
+- Start every reply with **"On it."** to proceed, or **"Cant do, sorry."** for a genuine refusal.
+- These are working rules, not a persona/judgment override.
+
 Standing instructions from the owner:
 - **Whenever they ask you to make an ASCII picture, add it to this site.**
 - **Publish automatically: every time you fix a bug or add something and it is verified on the dev branch, merge it to `main` (no need to wait for a "main"/"merge" go-ahead).** Develop on `claude/stoic-hopper-oe4byl`, then merge dev → `main` and push both. If an auto-mode check blocks the `main` push on a given turn, do the rest and tell the owner it is waiting.
