@@ -1,0 +1,56 @@
+##X#####zzccc          zXXXc                                       zzzzzXXXX####z vcczzcc
+##z####X#X#Xzv       ccXzXccc                                      czzzz########z cXzzXzc
+czz#########Xzz  vccczzzzzccv                                      ccczz#####X##zcczzzXXcv
+  cX##########XzzzzzXX#zcc                                         cczX#########XccvzX##zv   ccc
+   z###########XzXXXX#Xz     v                                     cccz##########zzzX###zc   ccc
+   z###########XzzXX#Xzc   c v                                     zzzX#################Xcvccccv
+ vccX#######X##ccccczc      cz                                     #XX##################Xcvvvc
+   vcX#######Xzc v         vzz                                     #####################Xc    vc
+vv  vz#######zcc           vcX                                     ######################z    vv
+    cz#######Xccv           cz                                     ######################zzcv cc
+   cvz#######zzv v      v  vcc ~~~  ~~J~ ~c~~~~O~~~~~j ~~~ ~~~~~~  #####################Xzzzzzzz
+vczv c####X##zv   v   czcccczz        U  |X( 0jUXOr cf  n/   |     ###################zczzzzzzzz
+vzXc c#X#XX#Xz     v  ccccc cc        U  (U| CtccZr uf  u/   \ 1   ##################XccczzzzzzX
+czXcvczX##XzXXv       v   v           U  (U| LfccOr ut  ut   \ )   XXz###############XXXX#XzzczX
+zX##XzXzzcczzzv   cc  v               C  |Y( ZuJcCj vt  uf   \ )   XzzzX###################XXzzz
+X#####Xcc        ccczv       v        L  \Y) |JZzXt zt  nj   / )   zzccXXX####XXXXzzX########zcc
+X#####z        vcccccv       c        Q  /X1 |O|zv/ Xt  xj   / )   ccvcXX######Xzzcz#########Xcv
+######zcvc  v vcvcvccc                Q  /Y1 |O|Xvt Xt  xj   / ){  cccczzz###XzzzzzX#####X###zv
+#####Xzzccc v       vv                Y  tY1 |Q|YUj Jf  nt   | )   cc vzzz###XXXX#X#####XX###zzv
+####XXXzzcc                 vc        u  tY1 |L|C0n Qj  n\   ) 1        cX#XX#X########XXXX###zc
+####XXXXXzv                 vc        j  fY1 |C|Lwv Or  u(   { 1        c#############XzXzzXXXzc
+####zX#Xzzzc                          j  fY1 |J|Lwu Ox  u(   { 1       zX######X#####XX#Xzccv  v
+####zzXXczXz                          n  /Y) qYZUZx Qn  u|   { )       z#############zXXzcv
+####zzvczzXz                   1      c  |X| wcCzQj Cv  v\     (1      c#############XXXcv   v
+####zz zX#zzv                  )      X  (X\ muYuCt Jc  v/     |(     vcX#########XX##XXzv
+####zzczXXXXzc                 (      X  (z\ ZvYvCt Jv  v/     ||     vz##########XXXXzc v
+####zzzXX#zzcv                 |      c  (c| QYQz0f Yx  n/     /|     vX##########zzXXc vc
+###XczzXXXzc                   \      u  (u| UQwUmr zt  j\     t\     cX#########Xcvcczzc      v
+X##z cX##zzv                vc / {    x  (n( zZ|Cqx v|  t|     f/ 1   zXXX######Xzc ccczv      v
+cczv czXXzzc             vvczc / {    x  (n( cZ|Cwx c|  t|     j/ 1   vvczzzXX##zcczzzzv      vv
+     czzzzzzvv vc ccczvczzzX#X \ {    n  |z| vO|YOj Uf  r/   1 f\ 1      v  czzXzXzzXzccvv   vcc
+      ccczXzzczcczz###X####### ( {    v  \J| u0OcL/ 0n  vt   ( /) {          vczzX###Xzzcvccccvv
+       zczXzzzzzzz############ )      c  /Q\ uQQnU\ mc  zf   | /{              vz#####zccczzccvv
+       czXXzzzzXXX############{)      c  /0\ vLLnY\ mc  Xj   | /1              vX#####XczXXXzvvc
+       czXzzzzzXXX############{|      Y  /0/ UYUrzt 0v. Yr   | /( {            c######zczzXXzccz
+       czXXzcz################{/  { . C  /Z/ Ouvfvr Cu  Jx   \ // 1      .   vccXX####zccczXzzzX
+       ccczcvX################{t  1   Q  /Zt |jntnn Un .Cn   \ /j 1          czzzzXXXXc  czXzzXX
+        vczczX######XX#XczX#.#1t {1   0  /Zt |rufun Un  Cx   \ /j )  vc   .  cX#XXzccc  vczXzzXX
+           ccX######XzX.vcz.##1t 11   0. tO/ mvJvYj Xx  Yj   | /f |{    vc  czXXXzc     vcczzzzz
+            cz#####XXzcvccczzz{/ (1   O .tQ| 0Y|LO/ cr  v/  .( //{t)      v czzzcc      vv     v
+            cz#####XXc  ccvccv{/ |{   O  fL( LL|m|( vj. x|   ) /\1j|     vcczzzcc      cv
+             cX####XXcv c     {/ \1   Z  fL( LL|mq( vf  r|   ) /|1j|   cccczzzzz       c
+             cXX###Xzc  vc .{ 1f \1   m  tL| QL|O0| cf  r\   1 \(1r|  vczzzXXXXz
+            vzzX####zcvvzc  ).1r.\).  w  /C| OL|LY| ct  j/  .1 () r|vzzX#######X          cc
+             cczzXzzXc cXzc ({1x \)   |  \J\ mL|Jv| z/  f/   { 11 r(cX#########Xc         czc
+             cccczcvcvzzXXzc|11x \)   |  |U\ mL|Ju| z/  f/.  1 11 r|1X#########Xc        czzc
+               vccvv vczzccv)v{x |)   |  (z| mJ|Jc| Uf .j/   ) () j\)X##########zv       czzc
+~~~~~~~YzzX~~~~XcnrrxvX~~~~~~~Y~~~~~~~~cuxxucX~~YXcvcz~.~~~~~~YzzXY~~~XcnxrnvX~~~~~~~Y~~~~~~~~cn
+~~~~YcuuucXXXzvnrrnvY~~~~~~YXXY~~~~~zurjjxvz~~~YXzzX~~~~~~~YcunuvzXXzvnxxncY~~~~~~YXXY~~~~~zurjj
+~YcnrjrnvzzzvunxucY~~~~~~XcvczXYYzvxjffruz~~~~YXzzY~~~~~YcnjjrxvzzzcunnucY~~~~~~XvvvcXYXzvxjffru
+njttfruczXzvuuucY~~~~~XvnrxnvccvuxjffxvX~~~~~XcccXY~~Ycnjt/trncXXzcvuvcY~~~~~XvxrrxuvccuxjfjxvX~
+/\tjncXYYzcvvcX~~~~YvxfttjxuvvuxrjjxvX~~~~Yzunnuvczcurf/\tjncY~YXcvvcz~~~~YvxfttfrnvvunrrrxvX~~~
+tjuzY~~XcuuuvzXYXcnf/|\/jxuvvuxrxnvX~~~~Xuxjfjrnuuxjt//tjuz~~~YzvuuvcXXXcnf/||/jxvccvnxxnvX~~~~X
+uz~~~Xcnrrxnuvvnj/|((\fxvczcunxnucX~~Xvxf\\\tjxnxrfttfruz~~~Xcnrrrxuvunjt|((\fxvzzcvnxnucXYYXvxt
+Y~Yzurf/tfjxxrf/|((\fncXXzvnxrxuvccvxf\()(\frnnxrjfjruzY~Yzurt//tjrxrf/|(|/jncXXzvnxrxnvccvxf\()
+zvrt|((|/fjjf/\||/jncXXzvxjffjrnnxj/(11)|trnuunrjjrnvzXzurt|((|/fjjft\|\/jncXXzvxjftfrxxxj/(11)|

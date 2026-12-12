@@ -1824,6 +1824,109 @@
     "3d"
    ],
    "description": "Three rifle rounds stood on end, raymarched in glyphs: rimmed brass cases, extractor grooves, necked shoulders and copper-jacketed bullets under a sweeping key light, casting long shadows. Drag to turn them."
+  },
+  {
+   "slug": "vinyl",
+   "title": "Vinyl",
+   "date": "2026-12-12",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "retro",
+    "music"
+   ],
+   "categories": [
+    "retro"
+   ],
+   "description": "A record turning under a tonearm, grooves catching a slow band of light and the label spinning at the centre. Drag left and right to scratch it; tap to lift or drop the needle."
+  },
+  {
+   "slug": "equalizer",
+   "title": "Equalizer",
+   "date": "2026-12-12",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "retro",
+    "abstract",
+    "music",
+    "neon"
+   ],
+   "categories": [
+    "retro",
+    "abstract"
+   ],
+   "description": "A spectrum of bars dancing to a track you can’t hear — green lows, amber mids, hot-pink highs, peak caps hanging in the air and a glow pooling along the floor. Drag to pump the levels; tap to drop a beat."
+  },
+  {
+   "slug": "waterfall",
+   "title": "Waterfall",
+   "date": "2026-12-12",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "nature",
+    "water"
+   ],
+   "categories": [
+    "nature"
+   ],
+   "description": "A sheet of water falling over a dark cliff, breaking into spray and mist and rippling in the pool below. Drag to widen or narrow the flow; tap to drop a splash."
+  },
+  {
+   "slug": "volcano",
+   "title": "Volcano",
+   "date": "2026-12-12",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "nature",
+    "fire"
+   ],
+   "categories": [
+    "nature"
+   ],
+   "description": "A mountain venting a fountain of molten rock into the night, lava running down the slopes while ash and sparks ride the heat. Tap to erupt; drag to lean the plume on the wind."
+  },
+  {
+   "slug": "ferris-wheel",
+   "title": "Ferris Wheel",
+   "date": "2026-12-12",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "retro",
+    "neon"
+   ],
+   "categories": [
+    "retro"
+   ],
+   "description": "A lit wheel turning against a dusk sky, gondolas swinging at the rim and bulbs chasing round the spokes, all mirrored in the fairground below. Drag to spin it; tap to twinkle."
+  },
+  {
+   "slug": "phoenix",
+   "title": "Phoenix",
+   "date": "2026-12-12",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "anime",
+    "abstract",
+    "fire"
+   ],
+   "categories": [
+    "anime",
+    "abstract"
+   ],
+   "description": "A firebird beating its wings in a storm of embers, tail streaming and a halo of heat around it. Move to steer it across the frame; tap to flare its wings and throw a burst of sparks."
   }
  ]
 }

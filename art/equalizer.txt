@@ -1,0 +1,30 @@
+                  ===
+  ===             ###
+  ###             ###
+  ###             ###
+  ### ===         ### ===
+  ### ###         *** ###
+  *** ###         ooo ###             ===
+  ooo ###         aaa ###             ###
+  aaa ###     === hhh ### ===         ###
+  hhh ### === ### kkk ***         === ###
+  kkk ooo     ### bbb aaa         ### *** ===                                                             === ===
+  bbb aaa     ### ddd hhh ###     ### ooo ###             ===                                             ### ###
+  ddd hhh     *** ppp kkk ###     ### aaa ###         === ###             ===                             ### ###
+  ppp kkk ### aaa qqq bbb ### === ooo kkk ###         ### ###             ###             ===         === ### ###
+  qqq ddd ### hhh www ddd *** ### aaa bbb ooo         ### ***         === ###             ### ===     ### ooo ooo
+  www ppp ### bbb mmm qqq ooo ### kkk ddd hhh         *** ooo         ### *** ===     === ### ###     ### hhh hhh
+  mmm qqq *** ddd ZZZ www hhh ### bbb qqq kkk === === aaa hhh ===     ### aaa ###     ### *** ### === *** kkk kkk
+  ZZZ mmm aaa qqq OOO mmm bbb ooo ppp www ddd ### ### kkk bbb ### === ooo kkk ###     ### aaa ooo ### aaa ddd ddd
+  OOO ZZZ kkk www 000 ZZZ ppp hhh qqq mmm ppp ### ### bbb ppp ### ### hhh bbb ooo === ooo kkk hhh ### kkk ppp ppp
+  QQQ OOO ddd mmm QQQ OOO qqq bbb mmm OOO www *** aaa ppp qqq *** *** bbb ppp kkk ### kkk ddd bbb aaa ddd www www
+  LLL 000 qqq OOO LLL QQQ mmm ppp ZZZ 000 ZZZ hhh kkk www mmm hhh hhh ppp www ddd ooo ddd qqq ppp kkk qqq ZZZ ZZZ
+  CCC LLL mmm 000 CCC LLL OOO www 000 QQQ OOO bbb ppp ZZZ OOO bbb bbb www ZZZ qqq kkk qqq mmm www ppp mmm OOO OOO
+  JJJ CCC OOO LLL JJJ CCC 000 ZZZ QQQ LLL QQQ qqq mmm 000 000 qqq qqq ZZZ 000 ZZZ ppp ZZZ OOO ZZZ mmm OOO QQQ QQQ
+  UUU JJJ QQQ CCC UUU JJJ LLL QQQ CCC JJJ CCC ZZZ OOO LLL LLL ZZZ ZZZ QQQ LLL 000 mmm 000 QQQ QQQ OOO QQQ CCC CCC
+  YYY UUU CCC UUU YYY UUU JJJ CCC JJJ UUU JJJ QQQ LLL JJJ JJJ QQQ QQQ CCC JJJ LLL 000 LLL CCC CCC LLL CCC JJJ JJJ
+  XXX XXX UUU YYY XXX XXX YYY UUU YYY YYY YYY JJJ JJJ UUU YYY JJJ JJJ UUU UUU JJJ CCC JJJ UUU UUU JJJ UUU YYY YYY
+  zzz zzz XXX zzz zzz zzz XXX XXX zzz zzz XXX YYY XXX XXX XXX YYY YYY XXX XXX XXX YYY XXX XXX XXX XXX XXX XXX XXX
+  ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc ccc
+________________________________________________________________________________________________________________________
+  ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ...
