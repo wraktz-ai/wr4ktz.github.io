@@ -525,3 +525,15 @@ html{scrollbar-color:#1d222c #000;scrollbar-width:thin}
   .stats div:hover{border-color:var(--line2);transform:translateY(-2px)}
 }
 @media (min-width:641px){.foot{padding-right:98px}}   /* clear the floating quick-actions button */
+
+/* Controller / TV ("Xbox friendly"): high-contrast focus ring for spatial navigation, plus
+   overscan-safe insets. Only applies once a gamepad is seen (pad.js adds html.gamepad). */
+html.gamepad :focus{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+html.gamepad button:focus,html.gamepad .chip:focus,html.gamepad .nav-links a:focus,html.gamepad .cbx input:focus+.box{outline:3px solid var(--acc);outline-offset:3px}
+html.gamepad .card:focus{outline:3px solid var(--acc);outline-offset:5px}
+html.gamepad .card:focus .card-like{opacity:1;transform:none}
+html.gamepad .card:focus .card-open{color:var(--acc)}
+html.gamepad body{padding-left:max(16px,2vmin);padding-right:max(16px,2vmin)}
+html.gamepad .nav{top:1.6vmin}
+html.gamepad .foot{padding-bottom:2.4vmin}
+html.gamepad .fab{right:calc(22px + 2vmin);bottom:calc(22px + 2vmin)}

@@ -473,7 +473,7 @@
   /* soundtrack: pieces that ship a song (iOS silent-switch-proof <audio>) */
   let vAudio = null, muted = localStorage.getItem('wr4ktz-muted') === '1';
   const ensureAudio = () => (vAudio ||= (() => {
-    const a = Object.assign(new Audio(), { loop: true, preload: 'auto' });
+    const a = Object.assign(new Audio(), { loop: false, preload: 'auto' });   // position is slaved to the video clock below
     a.hidden = true; a.setAttribute('aria-hidden', 'true'); document.body.appendChild(a); return a;
   })());
   function applyMute() {
@@ -484,11 +484,51 @@
       vMute.setAttribute('aria-pressed', muted ? 'false' : 'true'); vMute.classList.toggle('on', !muted);
     }
   }
-  function startAudio() { if (!current?.audio || !vAudio) return; try { vAudio.currentTime = 0; const pr = vAudio.play(); if (pr) pr.catch(() => {}); } catch {} }
-  function stopAudio() { if (vAudio) { try { vAudio.pause(); } catch {} } }
+  function startAudio() { if (!current?.audio || !vAudio) return; try { vAudio.currentTime = 0; const pr = vAudio.play(); if (pr) pr.catch(() => {}); } catch {} startAudioSync(); }
+  function stopAudio() { stopAudioSync(); if (vAudio) { try { vAudio.pause(); } catch {} } }
+
+  /* Keep the soundtrack locked to the video's own clock. A looping <audio> drifts against the
+     frame loop and gaps at its loop point ("skips near the end"); instead we read the video's
+     play position every frame and only re-seek when it has genuinely diverged — which in practice
+     is just once per loop, right at the seam. Scrubbing drags the audio along with the frames. */
+  let audioSyncRAF = 0;
+  /* Phase of the frame the viewer is ACTUALLY showing (0..1). We mirror the engine's own frame
+     math — pointer scrub, loop wrap, and the clamp that holds the newest frame while the clip is
+     still streaming — so the audio tracks what's on screen even mid-download, never racing the
+     buffer or the free-running clock. */
+  function videoPhase() {
+    if (!vPlayer || !vPlayer.def) return 0;
+    const loopT = vPlayer.def.loop; if (!loopT) return 0;
+    const I = vPlayer.input;
+    let frac;
+    if (I && I.down && I.over) frac = Math.min(1, Math.max(0, I.nx));   // scrubbing: follow the pointer
+    else { const t = ((vPlayer.t % loopT) + loopT) % loopT; frac = t / loopT; }
+    const info = vPlayer.def.src && ASCII.clipInfo ? ASCII.clipInfo(vPlayer.def.src) : null;
+    if (info && info.NF > 0) {
+      let fi = Math.floor(frac * info.NF);
+      if (fi < 0) fi = 0; else if (fi >= info.NF) fi = info.NF - 1;
+      if (info.loaded > 0 && fi >= info.loaded) fi = info.loaded - 1;   // match the engine's buffer clamp
+      return fi / info.NF;
+    }
+    return frac;
+  }
+  function syncAudio() {
+    audioSyncRAF = 0;
+    if (!dlg.open || muted || paused || !current?.audio || !vPlayer || !vAudio) return;
+    const dur = vAudio.duration;
+    if (isFinite(dur) && dur > 0) {
+      const want = Math.min(dur - 0.05, videoPhase() * dur);
+      if (vAudio.paused) { const pr = vAudio.play(); if (pr) pr.catch(() => {}); }
+      if (!vAudio.seeking && Math.abs(vAudio.currentTime - want) > 0.14) { try { vAudio.currentTime = want; } catch {} }
+    }
+    audioSyncRAF = requestAnimationFrame(syncAudio);
+  }
+  function startAudioSync() { if (!audioSyncRAF) audioSyncRAF = requestAnimationFrame(syncAudio); }
+  function stopAudioSync() { if (audioSyncRAF) cancelAnimationFrame(audioSyncRAF); audioSyncRAF = 0; }
   if (vMute) vMute.onclick = () => {
     muted = !muted; localStorage.setItem('wr4ktz-muted', muted ? '1' : '0'); applyMute();
-    if (!muted && current?.audio && vAudio && vAudio.paused) startAudio();
+    if (muted) { stopAudioSync(); if (vAudio) try { vAudio.pause(); } catch {} }
+    else if (current?.audio && vAudio && !paused) { try { const pr = vAudio.play(); if (pr) pr.catch(() => {}); } catch {} startAudioSync(); }
   };
   let renderFps = Math.max(60, +localStorage.getItem('wr4ktz-fps') || 60);
   function applyFps() {
@@ -506,10 +546,10 @@
     paused = on; vPause.setAttribute('aria-pressed', on);
     FX.swapIcon?.(vPause, on ? 'play' : 'pause');
     FX.swapText ? FX.swapText($('.lbl', vPause), on ? 'Play' : 'Pause') : ($('.lbl', vPause).textContent = on ? 'Play' : 'Pause');
-    if (on) { vPlayer._pauseT = performance.now(); vPlayer.stop(); if (vAudio) try { vAudio.pause(); } catch {} }
+    if (on) { vPlayer._pauseT = performance.now(); vPlayer.stop(); stopAudioSync(); if (vAudio) try { vAudio.pause(); } catch {} }
     else {
       if (vPlayer._pauseT) { vPlayer.t0 += performance.now() - vPlayer._pauseT; vPlayer._pauseT = 0; }
-      vPlayer.start(); if (!muted && current?.audio && vAudio && vAudio.paused) try { vAudio.play(); } catch {}
+      vPlayer.start(); if (!muted && current?.audio && vAudio && vAudio.paused) try { vAudio.play(); } catch {} startAudioSync();
     }
   }
   vPause.addEventListener('click', () => setPaused(!paused));

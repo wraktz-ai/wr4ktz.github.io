@@ -565,6 +565,8 @@
     register, load, defs, Grid, Player, snapshot, newInput, GLYPHS, KANA, gi, idx, ramp, RAMP, videoDef,
     // read-only view of the shared clip cache (handy in the console when a clip won't load)
     videoStats: () => [...VCACHE.values()].map((e) => ({ src: e.src, frames: `${e.loaded}/${e.NF}`, done: e.done, tries: e.tries, MB: +(e.bytes / 1048576).toFixed(1) })),
+    // buffer state for one clip, or null if not yet seen — lets callers slave to the frame actually on screen
+    clipInfo: (src) => { const e = VCACHE.get(src); return e && e.NF ? { loaded: e.loaded | 0, NF: e.NF | 0, done: !!e.done } : null; },
     util: { rng, hash, hash2, h01, clamp, mix, smooth, ease, easeInOut, noise, fbm, b64 },
   };
   if (typeof module !== 'undefined') module.exports = root.ASCII;
