@@ -2033,6 +2033,105 @@
     "scifi"
    ],
    "description": "The head of a battle machine, visor burning behind a scanning line, vents and antenna catching the glow. Move your pointer and the eyes track you; tap for a power surge."
+  },
+  {
+   "slug": "gears",
+   "title": "Gears",
+   "date": "2026-12-13",
+   "wide": true,
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "abstract",
+    "retro"
+   ],
+   "categories": [
+    "abstract",
+    "retro"
+   ],
+   "description": "A train of toothed wheels biting into each other and turning, hubs and spokes catching a raking light. Drag to crank them faster; tap to throw the train into reverse."
+  },
+  {
+   "slug": "hot-air-balloon",
+   "title": "Hot-Air Balloon",
+   "date": "2026-12-13",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "nature",
+    "sky"
+   ],
+   "categories": [
+    "nature"
+   ],
+   "description": "A striped balloon drifting over rolling hills at dawn, the burner throwing light up into the envelope. Drag to blow it on the wind; tap the burner to flare and climb."
+  },
+  {
+   "slug": "ramen",
+   "title": "Ramen",
+   "date": "2026-12-13",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "anime",
+    "food"
+   ],
+   "categories": [
+    "anime"
+   ],
+   "description": "A steaming bowl: broth, a soft egg, nori and chashu, chopsticks lifting a tangle of noodles while steam curls off the top. Drag the chopsticks up and down; tap to stir the steam."
+  },
+  {
+   "slug": "pinball",
+   "title": "Pinball",
+   "date": "2026-12-13",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "games",
+    "retro"
+   ],
+   "categories": [
+    "games",
+    "retro"
+   ],
+   "description": "A steel ball loose on a table, cracking off bumpers that flash and rack up the score, two flippers guarding the drain. Tap to fire the flippers; the ball relaunches itself."
+  },
+  {
+   "slug": "spider-web",
+   "title": "Spider Web",
+   "date": "2026-12-13",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "nature",
+    "night"
+   ],
+   "categories": [
+    "nature"
+   ],
+   "description": "A dew-beaded orb web strung between the dark, a spider waiting at the hub, the silk trembling in the night air. Tap to pluck a thread and send a ripple out; drag to tug the web."
+  },
+  {
+   "slug": "neon-sign",
+   "title": "Neon Sign",
+   "date": "2026-12-13",
+   "anim": true,
+   "tags": [
+    "animated",
+    "interactive",
+    "retro",
+    "neon"
+   ],
+   "categories": [
+    "retro"
+   ],
+   "description": "A buzzing cocktail sign on a dark wall: a glowing martini glass, a blinking arrow and the word OPEN flickering below, reflected on wet pavement. Tap to cut the power and relight it."
   }
  ]
 }
