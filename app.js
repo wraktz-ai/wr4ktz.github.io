@@ -114,32 +114,42 @@
     });
   });
 
-  /* ---------- background: gentle falling snow ---------- */
-  (function snow() {
+  /* ---------- background: a faint drift of characters (the site is made of them, so is the air) ---------- */
+  (function glyphDrift() {
     const c = $('#rain'); if (!c) return;
     const ctx = c.getContext('2d');
-    let w, h, dpr = 1, flakes = [];
-    const mk = () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      r: (0.6 + Math.random() * 1.6) * dpr, v: (5 + Math.random() * 11) * dpr,
-      ph: Math.random() * 6.2832, amp: (4 + Math.random() * 9) * dpr, a: 0.1 + Math.random() * 0.26,
-    });
+    const MONO = '"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace';
+    const G = '01<>/\\|=+*:.{}[]()#%&$@?!░▒▓';
+    const gl = () => G[(Math.random() * G.length) | 0];
+    let w, h, dpr = 1, motes = [];
+    const mk = () => {
+      const accent = Math.random() < 0.14;
+      return {
+        x: Math.random() * w, y: Math.random() * h,
+        sz: (11 + Math.random() * 8) * dpr, v: (7 + Math.random() * 15) * dpr,
+        ph: Math.random() * 6.2832, amp: (5 + Math.random() * 11) * dpr,
+        a: 0.06 + Math.random() * 0.2, ch: gl(), swap: 0.3 + Math.random() * 1.6,
+        col: accent ? '126,168,255' : (Math.random() < 0.08 ? '120,210,180' : '206,216,236'),
+      };
+    };
     const resize = () => {
       dpr = Math.min(2, devicePixelRatio || 1);
       w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
-      flakes = Array.from({ length: Math.round(innerWidth / 30) }, mk);
+      motes = Array.from({ length: Math.round(innerWidth / 24) }, mk);
     };
     resize(); addEventListener('resize', resize);
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
     let last = 0;
     const draw = (now) => {
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
       ctx.clearRect(0, 0, w, h);
-      for (const f of flakes) {
-        f.y += f.v * dt; f.ph += dt * 0.6;
-        if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
-        ctx.beginPath();
-        ctx.arc(f.x + Math.sin(f.ph) * f.amp, f.y, f.r, 0, 6.2832);
-        ctx.fillStyle = `rgba(228,237,246,${f.a})`; ctx.fill();
+      for (const m of motes) {
+        m.y += m.v * dt; m.ph += dt * 0.5;
+        m.swap -= dt; if (m.swap <= 0) { m.ch = gl(); m.swap = 0.3 + Math.random() * 1.8; }
+        if (m.y > h + 20) { m.y = -20; m.x = Math.random() * w; m.ch = gl(); }
+        ctx.font = `${m.sz}px ${MONO}`;
+        ctx.fillStyle = `rgba(${m.col},${m.a})`;
+        ctx.fillText(m.ch, m.x + Math.sin(m.ph) * m.amp, m.y);
       }
       if (!document.hidden) requestAnimationFrame(draw);
     };
