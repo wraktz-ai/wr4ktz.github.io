@@ -102,7 +102,8 @@
     host.querySelectorAll('.toast:not(.leaving)').forEach(leaveToast);
     const t = document.createElement('div');
     t.className = 'toast'; t.setAttribute('role', 'status');
-    t.innerHTML = `${TOAST_ICONS[icon] || ''}<span class="t-txt"></span>`;
+    const tHTML = `${TOAST_ICONS[icon] || ''}<span class="t-txt"></span>`;
+    window.wrSafe ? window.wrSafe.html(t, tHTML) : (t.innerHTML = tHTML);
     t.querySelector('.t-txt').textContent = text;
     host.appendChild(t);
     if (can(t)) t.animate([{ opacity: 0, transform: 'translateY(18px) scale(.94)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],

@@ -23,7 +23,7 @@
   }
 
   function fillRamps(sel, def) {
-    sel.innerHTML = Object.keys(RAMPS).map((k) => `<option value="${k}"${k === def ? ' selected' : ''}>${k}</option>`).join('');
+    sel.replaceChildren(...Object.keys(RAMPS).map((k) => { const o = document.createElement('option'); o.value = o.textContent = k; o.selected = k === def; return o; }));
   }
 
   // Sample a source canvas/image/video into ASCII cell data.
@@ -172,11 +172,11 @@
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * cols + c; if (grid[i] === ' ') continue; g.fillStyle = colors[i]; g.fillText(grid[i], c * cw + cw / 2, r * chh + chh / 2 + 1); }
     }
     // glyph picker
-    $('#dr-glyphs').innerHTML = GLYPHS.map((ch) => `<button data-g="${ch === '\\' ? '&#92;' : ch}" aria-pressed="${ch === glyph}">${ch === '<' ? '&lt;' : ch}</button>`).join('');
+    $('#dr-glyphs').replaceChildren(...GLYPHS.map((ch) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.g = ch; b.setAttribute('aria-pressed', ch === glyph); b.textContent = ch; return b; }));
     $$('#dr-glyphs button').forEach((b, idx) => b.addEventListener('click', () => { glyph = GLYPHS[idx]; erasing = false; $('#dr-erase').setAttribute('aria-pressed', 'false'); $('#dr-custom').value = ''; $$('#dr-glyphs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
     $('#dr-custom').addEventListener('input', (e) => { if (e.target.value) { glyph = e.target.value[0]; erasing = false; $('#dr-erase').setAttribute('aria-pressed', 'false'); $$('#dr-glyphs button').forEach((x) => x.setAttribute('aria-pressed', 'false')); } });
     // colors
-    $('#dr-colors').innerHTML = SW.map((c) => `<button data-c="${c}" style="background:${c}" aria-pressed="${c === color}"></button>`).join('');
+    $('#dr-colors').replaceChildren(...SW.map((c) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.c = c; b.style.background = c; b.setAttribute('aria-pressed', c === color); return b; }));
     $$('#dr-colors button').forEach((b) => b.addEventListener('click', () => { color = b.dataset.c; $('#dr-colorpick').value = color; $$('#dr-colors button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
     $('#dr-colorpick').addEventListener('input', (e) => { color = e.target.value; $$('#dr-colors button').forEach((x) => x.setAttribute('aria-pressed', 'false')); });
     // brush / size / tools

@@ -414,7 +414,10 @@
     if (defs[slug]) return Promise.resolve(defs[slug]);
     return pending[slug] ||= new Promise((ok, fail) => {
       const s = document.createElement('script');
-      s.src = src; s.async = true;
+      const safe = globalThis.wrSafe;   // page guard: checks the URL and wraps it for Trusted Types
+      if (safe && !safe.slug(slug)) { fail(new Error(`bad piece slug "${String(slug).slice(0, 64)}"`)); return; }
+      try { s.src = safe ? safe.scriptURL(src) : src; } catch (e) { fail(e); return; }
+      s.async = true;
       s.onload = () => defs[slug] ? ok(defs[slug]) : fail(new Error(`${src} did not register "${slug}"`));
       s.onerror = () => fail(new Error(`failed to load ${src}`));
       document.head.appendChild(s);

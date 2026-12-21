@@ -352,7 +352,7 @@
       vig.classList.remove('on'); setTimeout(() => vig.remove(), 900);
       unlock();
       const rb = document.createElement('button');
-      rb.type = 'button'; rb.className = 'egg-reset'; rb.innerHTML = '<span aria-hidden="true">↺</span> Reset page';
+      rb.type = 'button'; rb.className = 'egg-reset'; { const ic = document.createElement('span'); ic.setAttribute('aria-hidden', 'true'); ic.textContent = '↺'; rb.replaceChildren(ic, ' Reset page'); }
       document.body.appendChild(rb);
       requestAnimationFrame(() => requestAnimationFrame(() => rb.classList.add('show')));
       rb.focus({ preventScroll: true });
@@ -361,12 +361,12 @@
           if (!el.isConnected) continue;
           el.style.transition = 'transform .7s cubic-bezier(.3,1.25,.4,1), filter .6s';
           el.style.transform = s.tf; el.style.filter = s.fi;
-          if (s.html !== null) el.innerHTML = s.html;
+          if (s.html !== null) window.wrSafe ? window.wrSafe.html(el, s.html) : (el.innerHTML = s.html);
         }
         webC.style.opacity = '0';
         rb.classList.remove('show');
         setTimeout(() => {
-          for (const [el, s] of saved) { if (el.isConnected) s.css === null ? el.removeAttribute('style') : el.setAttribute('style', s.css); }
+          for (const [el, s] of saved) { if (el.isConnected) s.css === null ? el.removeAttribute('style') : (el.style.cssText = s.css); }
           saved.clear(); webC.remove(); rb.remove();
           document.body.classList.remove('egg-active');
           active = false;
