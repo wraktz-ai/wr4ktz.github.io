@@ -9,6 +9,9 @@
   const GLYPHS = '░▒▓█/\\|_-=+*#@%&$<>{}[]~^:;.';
   const rnd = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // HTML strings go through the page guard (Trusted Types + checks); fall back to plain innerHTML without it
+  const setHTML = (el, html) => window.wrSafe ? window.wrSafe.html(el, html) : (el.innerHTML = html);
+  const isSlug = (s) => typeof s === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(s);
   const fmtDate = (d) => d ? new Date(d + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '';
 
   if (!reduced) document.documentElement.classList.add('anim');   // gates [data-split] hide-until-reveal
@@ -161,7 +164,10 @@
   /* ---------- likes (localStorage) ---------- */
   const LIKES_KEY = 'wr4ktz-likes';
   let likes;
-  try { likes = new Set(JSON.parse(localStorage.getItem(LIKES_KEY) || '[]')); } catch { likes = new Set(); }
+  try {
+    const saved = JSON.parse(localStorage.getItem(LIKES_KEY) || '[]');
+    likes = new Set(Array.isArray(saved) ? saved.filter(isSlug).slice(0, 1000) : []);
+  } catch { likes = new Set(); }
   const isLiked = (slug) => likes.has(slug);
   function setLike(slug, on) {
     on ? likes.add(slug) : likes.delete(slug);
@@ -176,6 +182,7 @@
   const CATS = [['nature', 'Nature'], ['space', 'Space'], ['3d', '3D'], ['scifi', 'Sci-Fi'], ['abstract', 'Abstract'], ['retro', 'Retro'], ['games', 'Games'], ['cars', 'Cars'], ['guns', 'Guns'], ['faces', 'Faces'], ['anime', 'Anime'], ['banners', 'Banners'], ['classic', 'Classics'], ['holiday', 'Holiday']];
   const CAT_LABEL = Object.fromEntries(CATS);
   let activeCat = new URLSearchParams(location.search).get('c') || 'all';
+  if (activeCat !== 'all' && !CAT_LABEL[activeCat]) activeCat = 'all';
   const newestCmp = (a, b) => (b.date || '').localeCompare(a.date || '') || b.order - a.order;
   const catLine = (p) => {
     const cats = (p.categories || []).map((c) => CAT_LABEL[c] || c);
@@ -185,8 +192,8 @@
   };
 
   function skeletons(n = 6) {
-    grid.innerHTML = Array.from({ length: n }, () =>
-      '<div class="skeleton" aria-hidden="true"><div class="skel-in"><div class="skel-fr"></div><div class="skel-meta"></div></div></div>').join('');
+    setHTML(grid, Array.from({ length: n }, () =>
+      '<div class="skeleton" aria-hidden="true"><div class="skel-in"><div class="skel-fr"></div><div class="skel-meta"></div></div></div>').join(''));
   }
   skeletons();
 
@@ -194,7 +201,9 @@
     try {
       const r = await fetch('art/manifest.json', { cache: 'no-cache' });
       const m = await r.json();
-      const list = m.pieces || [];
+      // only well-formed entries: a safe slug, a title, and audio (if any) that is a local art/ file
+      const list = (Array.isArray(m.pieces) ? m.pieces : []).filter((p) => p && isSlug(p.slug) && typeof p.title === 'string')
+        .map((p) => (p.audio && !/^art\/[a-z0-9][a-z0-9._-]{0,80}\.(mp3|ogg|m4a|wav)$/.test(p.audio)) ? { ...p, audio: undefined } : p);
       const texts = await Promise.all(list.map((p) =>
         fetch(`art/${encodeURIComponent(p.slug)}.txt`, { cache: 'no-cache' }).then((r) => r.ok ? r.text() : '').catch(() => '')));
       const defs = await Promise.all(list.map((p) => p.anim
@@ -235,7 +244,7 @@
     for (const p of pieces) for (const c of (p.categories || [])) counts[c] = (counts[c] || 0) + 1;
     if (activeCat !== 'all' && !counts[activeCat]) activeCat = 'all';
     const chip = (slug, label, n) => `<button class="chip" type="button" data-cat="${esc(slug)}" aria-pressed="${activeCat === slug}">${esc(label)}<span class="n">${n}</span></button>`;
-    catsEl.innerHTML = chip('all', 'All', pieces.length) + CATS.filter(([s]) => counts[s]).map(([s, l]) => chip(s, l, counts[s])).join('');
+    setHTML(catsEl, chip('all', 'All', pieces.length) + CATS.filter(([s]) => counts[s]).map(([s, l]) => chip(s, l, counts[s])).join(''));
     $$('.chip', catsEl).forEach((b) => b.addEventListener('click', () => setCat(b.dataset.cat)));
   }
   function setCat(slug) {
@@ -254,7 +263,7 @@
     if (!row) return;
     const top = [...pieces].sort(newestCmp).slice(0, 6);
     if (!top.length) return;
-    row.innerHTML = '';
+    row.replaceChildren();
     const avs = top.map((p, i) => {
       const a = document.createElement('button');
       a.className = 'av'; a.type = 'button'; a.setAttribute('role', 'listitem');
@@ -287,7 +296,7 @@
     feat = feat.slice(0, 3);
     if (!feat.length) return;
     const focusMap = { 'moon-slash': [0.73, 0.3] };
-    stack.innerHTML = '';
+    stack.replaceChildren();
     feat.forEach((p) => {
       const d = document.createElement('div'); d.className = 'st'; d.title = p.title;
       const cv = document.createElement('canvas'); d.appendChild(cv); stack.appendChild(d);
@@ -349,7 +358,7 @@
       ? '<canvas aria-hidden="true"></canvas><span class="live">● LIVE</span>'
       : `<pre aria-hidden="true">${esc(p.art)}</pre>`;
     return `
-      <article class="card${p.wide ? ' wide' : ''}" data-slug="${esc(p.slug)}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" style="transition-delay:${Math.min(i, 8) * 55}ms">
+      <article class="card${p.wide ? ' wide' : ''}" data-slug="${esc(p.slug)}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}">
         <div class="card-in">
           ${p.slug === newestSlug ? '<span class="badge">NEW</span>' : ''}
           <div class="frame${p.def ? ' anim' : ''}">${inner}<span class="glare" aria-hidden="true"></span></div>
@@ -387,7 +396,7 @@
     const html = (pieces.length && !list.length)
       ? '<p class="no-results">no pieces match that search</p>'
       : list.map((p, i) => cardHTML(p, i, newestSlug)).join('');
-    const commit = () => { grid.innerHTML = html; wireCards(); };
+    const commit = () => { setHTML(grid, html); wireCards(); };
     const skel = grid.querySelector('.skeleton');
     if (firstCommit && skel) {
       firstCommit = false;
@@ -397,7 +406,8 @@
   }
 
   function wireCards() {
-    $$('.card', grid).forEach((card) => {
+    $$('.card', grid).forEach((card, i) => {
+      card.style.transitionDelay = `${Math.min(i, 8) * 55}ms`;   // staggered reveal (CSSOM: no inline style attributes under the CSP)
       const frame = $('.frame', card);
       const piece = pieces.find((x) => x.slug === card.dataset.slug);
       if (piece?.def) { frame._piece = piece; animIO.observe(frame); }
@@ -540,7 +550,7 @@
     if (muted) { stopAudioSync(); if (vAudio) try { vAudio.pause(); } catch {} }
     else if (current?.audio && vAudio && !paused) { try { const pr = vAudio.play(); if (pr) pr.catch(() => {}); } catch {} startAudioSync(); }
   };
-  let renderFps = Math.max(60, +localStorage.getItem('wr4ktz-fps') || 60);
+  let renderFps = +localStorage.getItem('wr4ktz-fps') === 120 ? 120 : 60;
   function applyFps() {
     if (vFps) {
       FX.swapText ? FX.swapText($('.lbl', vFps), `${renderFps} fps`) : ($('.lbl', vFps).textContent = `${renderFps} fps`);
@@ -827,8 +837,10 @@ ASCII.load(${JSON.stringify(p.slug).replace(/</g, '\\u003c')}).then(function (de
   };
 
   function openFromHash() {
-    const m = location.hash.match(/^#art\/(.+)$/);
-    if (m) openViewer(decodeURIComponent(m[1]));
+    const m = location.hash.match(/^#art\/([^/?#]{1,200})$/);
+    if (!m) return;
+    let slug; try { slug = decodeURIComponent(m[1]); } catch { return; }   // malformed escapes: ignore
+    if (isSlug(slug)) openViewer(slug);
   }
   addEventListener('hashchange', openFromHash);
 

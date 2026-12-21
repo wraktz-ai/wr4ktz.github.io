@@ -2,3 +2,7 @@
 exclude:
   - CLAUDE.md
   - README.md
+  - SECURITY.md
+# Jekyll skips dot-folders by default; publish the security contact file.
+include:
+  - .well-known
